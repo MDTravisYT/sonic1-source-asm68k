@@ -52,10 +52,10 @@
 	include	ACTSET.ASM	; Object layout loader
 	include	SJUMP.ASM	; Springs object
 	include	KAMERE.ASM	; Newtron object
+	include	ARUMA.ASM	; Roller object
 
 ;	Placeholder externs
 asettbl:	; ACTTBL.ASM
-aruma:		; ARUMA.ASM
 awa:		; AWA.ASM
 baria:		; BARIA.ASM
 bat:		; BAT.ASM
