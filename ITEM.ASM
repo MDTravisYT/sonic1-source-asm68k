@@ -88,7 +88,7 @@ itemmove:
 ?jump0:
 	move.w	#($1e+22)/2,d1		;xsize
 	move.w	#$1e/2,d2		;ysize
-	bsr.w	atariridechk
+	bsr.w	item.atariridechk
 	beq.w	?jump5
 	tst.w	yspeed(a1)
 	bmi.b	?jump1
@@ -300,7 +300,7 @@ item2die:
 	rts
 ;------------------------------------------------------------------------------
 *	comment				@
-atariridechk:
+item.atariridechk:
 	lea	playerwk,a1
 	move.w	xposi(a1),d0
 	sub.w	xposi(a0),d0

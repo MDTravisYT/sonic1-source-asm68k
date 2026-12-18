@@ -13,7 +13,7 @@ hashi.rideon_time	equ	$3e
 rideon_no	equ	$3f
 hashisuu	equ	userflag
 
-rideactwkno	equ	$3d		;1: ride action work no
+hashi.rideactwkno	equ	$3d		;1: ride action work no
 
 *	globals	on
 
@@ -148,7 +148,7 @@ rideonset:
 	btst.b	#cd_rideon,cddat(a1)
 	beq.b	?jump
 	moveq	#0,d0
-	move.b	rideactwkno(a1),d0
+	move.b	hashi.rideactwkno(a1),d0
 	lsl.w	#6,d0
 	addi.l	#actwk,d0
 	movea.l	d0,a2
@@ -162,7 +162,7 @@ rideonset:
 	subi.w	#actwk&$ffff,d0
 	lsr.w	#6,d0
 	andi.w	#$007f,d0
-	move.b	d0,rideactwkno(a1)
+	move.b	d0,hashi.rideactwkno(a1)
 	move.b	#0,direc(a1)
 	move.w	#0,yspeed(a1)
 *n1/24	asr.w	xspeed(a1)

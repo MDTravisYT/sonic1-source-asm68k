@@ -63,6 +63,7 @@
 	include	MUSI.ASM	; Motobug object
 	include	USA.ASM		; Splats object
 	include	YADO.ASM	; Yadrin object
+	include	RIDECHK.ASM	; Solid object collision routine
 
 ;	Placeholder externs
 asettbl:	; ACTTBL.ASM
@@ -131,8 +132,6 @@ awasintbl:	; PLAYSUB.ASM
 backto:		; PLAYSUB.ASM
 mizuhane:	; PLAYSUB.ASM
 plawa:		; PLAYSUB.ASM
-atariridechk_t:	; RIDECHK.ASM
-atariridesub:	; RIDECHK.ASM
 playload:	; SAVE.ASM
 save:		; SAVE.ASM
 contwrt:	; SCORE.ASM
