@@ -324,7 +324,7 @@ endplchg2:
 	dc.b	05,05,05,06,07,-2,01
 *------------------------------------------------------------------------------
 xposi_m		equ	$38
-yposi_m		equ	$3a
+ending.yposi_m	equ	$3a
 length		equ	$3c
 dirspeed	equ	$3e
 *------------------------------------------------------------------------------
@@ -357,7 +357,7 @@ edchaosinit:
 	move.b	#af_scra,actflg(a1)
 	move.b	#1,sprpri(a1)
 	move.w	xposi(a0),xposi_m(a1)
-	move.w	yposi(a0),yposi_m(a1)
+	move.w	yposi(a0),ending.yposi_m(a1)
 	move.b	d2,mstno(a1)
 	move.b	d2,patno(a1)
 	addq.b	#1,d2
@@ -378,7 +378,7 @@ edchaosmove:
 	muls	d4,d0
 	asr.l	#8,d0
 	add.w	xposi_m(a0),d1
-	add.w	yposi_m(a0),d0
+	add.w	ending.yposi_m(a0),d0
 	move.w	d1,xposi(a0)
 	move.w	d0,yposi(a0)
 	cmpi.w	#$2000,length(a0)
@@ -389,9 +389,9 @@ edchaosmove:
 	beq.b	?jump3
 	addi.w	#$20,dirspeed(a0)
 ?jump3:
-	cmpi.w	#$140,yposi_m(a0)
+	cmpi.w	#$140,ending.yposi_m(a0)
 	beq.b	?jump4
-	subi.w	#$1,yposi_m(a0)
+	subi.w	#$1,ending.yposi_m(a0)
 ?jump4:
 *	subq.b	#1,pattim(a0)
 *	bpl.b	?jump5

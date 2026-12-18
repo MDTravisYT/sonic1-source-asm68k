@@ -21,11 +21,14 @@
 	include	ENDDEMO.ASM	; Credits game mode
 	include	SCROLL.ASM	; Level sizes, parallax, camera code
 	include	SCRCHK.ASM	; Level events code
+	include	HASHI.ASM	; - GHZ bridge object
+				; - General platform object floor collision code
 
 ;	Placeholder externs
 action:		; ACTION.ASM
 actionsub:	; ACTION.ASM
 frameout:	; ACTION.ASM
+frameout2:	; ACTION.ASM
 patset:		; ACTION.ASM
 speedset2:	; ACTION.ASM
 actsetchk:	; ACTSET.ASM
@@ -37,6 +40,7 @@ efectwrt:	; EFECT.ASM
 scdcnv:		; FCOL.ASM
 zonemaptbl:	; MAPTBL.LIB
 patchgmain:	; PLAYER.ASM
+jumpcolsub:	; PLAYER.ASM
 playwrt:	; PLAYER.ASM
 awasintbl:	; PLAYSUB.ASM
 playload:	; SAVE.ASM
