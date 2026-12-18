@@ -40,6 +40,7 @@
 	include	FISH.ASM	; Chopper object, Jaws object
 	include	MOGURA.ASM	; Burrobot object
 	include	YUKA.ASM	; MZ large grass platforms, fireballs that sit on the grass
+	include	OCHI.ASM	; MZ tall grass platform
 
 ;	Placeholder externs
 action:		; ACTION.ASM

@@ -13,7 +13,7 @@ ringflag	equ	$34
 ring.patno_m	equ	$35
 ringtimer	equ	$36
 ringtimer2	equ	$38
-actwkadr	equ	$3c
+ring.actwkadr	equ	$3c
 
 *	globals	on
 ;------------------------------------------------------------------------------
@@ -329,7 +329,7 @@ bigringget:
 	move.b	#ebigring_act,actno(a1)
 	move.w	xposi(a0),xposi(a1)
 	move.w	yposi(a0),yposi(a1)
-	move.l	a0,actwkadr(a1)
+	move.l	a0,ring.actwkadr(a1)
 	move.w	playerwk+xposi,d0
 	cmp.w	xposi(a0),d0
 	bcs.b	?jump
@@ -380,7 +380,7 @@ ebigringmove:
 	bcc.b	?jump
 	cmpi.b	#3,patno(a0)
 	bne.b	?end
-	movea.l	actwkadr(a0),a1
+	movea.l	ring.actwkadr(a0),a1
 	move.b	#word*3,r_no0(a1)
 	move.b	#28,playerwk+mstno
 	move.b	#1,specflag
