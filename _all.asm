@@ -57,6 +57,7 @@
 	include	FIRE.ASM	; Fireball spawner object, fireball object, SBZ flamethrower object
 	include	FBLOCK.ASM	; MZ bricks object
 	include	SIGNAL.ASM	; SYZ lamp display object
+	include	BOBIN.ASM	; Bumper object
 
 ;	Placeholder externs
 asettbl:	; ACTTBL.ASM
@@ -67,7 +68,6 @@ belt:		; BELT.ASM
 beltc:		; BELTC.ASM
 brobo:		; BROBO.ASM
 bryuka:		; BRYUKA.ASM
-bobin:		; BOBIN.ASM
 boss1:		; BOSS1.ASM
 btama:		; BOSS1.ASM
 boss2:		; BOSS2.ASM
