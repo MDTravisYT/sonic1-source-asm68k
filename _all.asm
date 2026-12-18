@@ -54,6 +54,7 @@
 	include	KAMERE.ASM	; Newtron object
 	include	ARUMA.ASM	; Roller object
 	include	KAGEB.ASM	; GHZ solid wall sprite object
+	include	FIRE.ASM	; Fireball spawner object, fireball object, SBZ flamethrower object
 
 ;	Placeholder externs
 asettbl:	; ACTTBL.ASM
@@ -91,6 +92,7 @@ emycol_d:	; DIRCOL.ASM
 emycol_d2:	; DIRCOL.ASM
 emycol_l:	; DIRCOL.ASM
 emycol_r:	; DIRCOL.ASM
+emycol_u:	; DIRCOL.ASM
 efectwrt:	; EFECT.ASM
 ele:		; ELE.ASM
 elev:		; ELEV.ASM
@@ -102,9 +104,6 @@ fblock:		; FBLOCK.ASM
 scdcnv:		; FCOL.ASM
 fetama:		; FETAMA.ASM
 fetamapat:	; FETAMA.ASM
-mfire:		; FIRE.ASM
-fire:		; FIRE.ASM (also defined in ACT.ASM, which is uncompiled)
-fire6:		; FIRE.ASM
 fun:		; FUN.ASM
 gole:		; GOLE.ASM
 haguruma:	; HAGURUMA.ASM
