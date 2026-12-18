@@ -30,9 +30,10 @@
 	include	BGSPR.ASM	; Decorative sprite objects (GHZ bridge stump and SLZ fireball launcher)
 	include	SWITCH.ASM	; Hidden GHZ floor switch code (Unused)
 	include	DOOR.ASM	; SBZ vertical door, simplified solid object collision routine
-	include	BUTA.ASM	; Ball Hog, explosions
+	include	BUTA.ASM	; Ball Hog object, explosions object
 	include	FRIEND.ASM	; Critter object, points object
-	include	KANI.ASM	; Crabmeat enemy object
+	include	KANI.ASM	; Crabmeat object
+	include	HACHI.ASM	; Buzz Bomber object, Buzz Bomber & Newtron bullet object
 
 ;	Placeholder externs
 action:		; ACTION.ASM
