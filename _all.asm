@@ -21,20 +21,21 @@
 	include	ENDDEMO.ASM	; Credits game mode
 	include	SCROLL.ASM	; Level sizes, parallax, camera code
 	include	SCRCHK.ASM	; Level events code
-	include	HASHI.ASM	; - GHZ bridge object
-				; - General platform object floor collision code
-	include	BURANKO.ASM	; - Swinging platforms/spike balls
-				; - Moving player on platform object code
+	include	HASHI.ASM	; GHZ bridge object, general platform object floor collision code
+	include	BURANKO.ASM	; Swinging platforms/spike balls, Moving player on platform object code
 	include	THASHI.ASM	; GHZ roating spike log
 	include	SHIMA.ASM	; Basic top solid platform object
 	include	BALL.ASM	; Scrapped rolling ball obstacle in GHZ
+	include	BREAK.ASM	; GHZ collapsing ledge object and MZ/SBZ collapsing floors
 
 ;	Placeholder externs
 action:		; ACTION.ASM
 actionsub:	; ACTION.ASM
+actionsub2:	; ACTION.ASM
 frameout:	; ACTION.ASM
 frameout2:	; ACTION.ASM
 patset:		; ACTION.ASM
+speedset:	; ACTION.ASM
 speedset2:	; ACTION.ASM
 actsetchk:	; ACTSET.ASM
 actwkchk:	; ACTSET.ASM
@@ -45,6 +46,7 @@ efectwrt:	; EFECT.ASM
 scdcnv:		; FCOL.ASM
 fetamapat:	; FETAMA.ASM
 zonemaptbl:	; MAPTBL.LIB
+frameoutchk:	; MUSI.ASM
 patchgmain:	; PLAYER.ASM
 jumpcolsub:	; PLAYER.ASM
 playwrt:	; PLAYER.ASM
