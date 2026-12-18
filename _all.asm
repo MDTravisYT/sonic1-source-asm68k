@@ -16,12 +16,16 @@
 	include	ADVA.ASM	; Title screen
 	include	GAME.ASM	; Level game mode
 	include	SPGAME.ASM	; Special Stage game mode
+	include	CONT.ASM	; Continue screen
 
 ;	Placeholder externs
 action:		; ACTION.ASM
+actionsub:	; ACTION.ASM
+frameout:	; ACTION.ASM
 patset:		; ACTION.ASM
+speedset2:	; ACTION.ASM
 actsetchk:	; ACTSET.ASM
-continue:	; CONT.ASM
+patchg:		; ADVASP.ASM
 divdevtbl:	; DEVTBL.ASM
 mapinittbl:	; DEVTBL.ASM
 efectwrt:	; EFECT.ASM
@@ -36,6 +40,9 @@ end6demo:	; ENDDEMO.ASM
 end7demo:	; ENDDEMO.ASM
 ending:		; ENDING.ASM
 scdcnv:		; FCOL.ASM
+patchgmain:	; PLAYER.ASM
+playwrt:	; PLAYER.ASM
+contwrt:	; SCORE.ASM
 scoreinit:	; SCORE.ASM
 scoreset:	; SCORE.ASM
 mapinit:	; SCROLL.ASM
@@ -57,7 +64,10 @@ zone6scd:	; ZONESCD.LIB
 
 spawamap:	; DATA/AWACG.ASM
 staffcg:	; DATA/ENDCG.ASM
+contcg:		; DATA/ETCCG.ASM
+sdsoniccg:	; DATA/ETCCG.ASM
 zonecg:		; DATA/ETCCG.ASM
+playpat:	; DATA/PLAYPAT.ASM
 logocg:		; DATA/SEGA.ASM
 logomap:	; DATA/SEGA.ASM
 tilemap:	; DATA/TILECG.ASM
