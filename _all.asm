@@ -53,6 +53,7 @@
 	include	SJUMP.ASM	; Springs object
 	include	KAMERE.ASM	; Newtron object
 	include	ARUMA.ASM	; Roller object
+	include	KAGEB.ASM	; GHZ solid wall sprite object
 
 ;	Placeholder externs
 asettbl:	; ACTTBL.ASM
@@ -110,7 +111,6 @@ haguruma:	; HAGURUMA.ASM
 imo:		; IMO.ASM
 kassya:		; KASSYA.ASM
 kazari:		; KAZARI.ASM
-kageb:		; KAGEB.ASM
 lamp:		; LAMP.ASM
 zonemaptbl:	; MAPTBL.LIB
 masin:		; MASIN.ASM
