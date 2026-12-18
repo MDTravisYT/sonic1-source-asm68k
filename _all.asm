@@ -49,11 +49,10 @@
 	include	JYAMA.ASM	; GHZ purple rock, GHZ waterfall sound player
 	include	BRKABE.ASM	; GHZ breakable wall
 	include	ACTION.ASM	; Actor related functions
+	include	ACTSET.ASM	; Object layout loader
 
 ;	Placeholder externs
-actsetchk:	; ACTSET.ASM
-actwkchk:	; ACTSET.ASM
-actwkchk2:	; ACTSET.ASM
+asettbl:	; ACTTBL.ASM
 aruma:		; ARUMA.ASM
 awa:		; AWA.ASM
 baria:		; BARIA.ASM
