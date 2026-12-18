@@ -257,7 +257,7 @@ endplwait:
 	rts
 endplwait2:
 *カオスエメラルドが開ききったらフラッシュアウトする
-	cmpi.w	#$2000,actwk10+length
+	cmpi.w	#$2000,actwk10+ending.length
 	bne.b	?jump2
 	move.w	#1,gameflag
 	move.w	#30*3,endpl_timer(a0)
@@ -325,7 +325,7 @@ endplchg2:
 *------------------------------------------------------------------------------
 ending.xposi_m	equ	$38
 ending.yposi_m	equ	$3a
-length		equ	$3c
+ending.length	equ	$3c
 ending.dirspeed	equ	$3e
 *------------------------------------------------------------------------------
 edchaos:
@@ -372,7 +372,7 @@ edchaosmove:
 	move.b	direc(a0),d0
 	jsr	sinset
 	moveq	#0,d4
-	move.b	length(a0),d4
+	move.b	ending.length(a0),d4
 	muls	d4,d1
 	asr.l	#8,d1
 	muls	d4,d0
@@ -381,9 +381,9 @@ edchaosmove:
 	add.w	ending.yposi_m(a0),d0
 	move.w	d1,xposi(a0)
 	move.w	d0,yposi(a0)
-	cmpi.w	#$2000,length(a0)
+	cmpi.w	#$2000,ending.length(a0)
 	beq.b	?jump2
-	addi.w	#$20,length(a0)
+	addi.w	#$20,ending.length(a0)
 ?jump2:
 	cmpi.w	#$2000,ending.dirspeed(a0)
 	beq.b	?jump3

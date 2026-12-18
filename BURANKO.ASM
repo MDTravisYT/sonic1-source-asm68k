@@ -10,7 +10,7 @@
 
 buranko.yposi_m	equ	$38
 buranko.xposi_m	equ	$3a
-length		equ	$3c
+buranko.length	equ	$3c
 buranko_flag	equ	$3d
 buranko.dirspeed	equ	$3e
 kusarisuu	equ	userflag
@@ -68,7 +68,7 @@ burankoinit:
 	move.w	d1,d3
 	lsl.w	#4,d3
 	addi.b	#$08,d3
-	move.b	d3,length(a0)
+	move.b	d3,buranko.length(a0)
 	subi.b	#$08,d3
 	tst.b	patno(a0)
 	beq.b	?jump1
@@ -93,7 +93,7 @@ burankoinit:
 	move.b	#4,sprpri(a1)
 	move.b	#$10/2,sprhsize(a1)
 	move.b	#1,patno(a1)
-	move.b	d3,length(a1)
+	move.b	d3,buranko.length(a1)
 	subi.b	#$10,d3
 	bcc.b	?jump
 	move.b	#2,patno(a1)
@@ -224,7 +224,7 @@ burankoposiset2:
 	addi.l	#actwk,d4
 	movea.l	d4,a1
 	moveq	#0,d4
-	move.b	length(a1),d4
+	move.b	buranko.length(a1),d4
 	move.l	d4,d5
 	muls	d0,d4
 	asr.l	#8,d4

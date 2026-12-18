@@ -238,7 +238,7 @@ endbosschg2:
 *------------------------------------------------------------------------------
 enddemo.hposi_m		equ	$38
 vposi_m		equ	$3a
-length		equ	$3c
+enddemo.length	equ	$3c
 enddemo.dirspeed	equ	$3e
 *------------------------------------------------------------------------------
 edchaos2:
@@ -267,7 +267,7 @@ edchaos2init:
 	move.w	#$120,enddemo.hposi_m(a1)
 	move.w	#$00ec,vposi(a1)
 	move.w	vposi(a1),vposi_m(a1)
-	move.b	#$1c,length(a1)
+	move.b	#$1c,enddemo.length(a1)
 	lea	chaosflag,a3
 ?loop1:
 	moveq	#0,d0
@@ -312,7 +312,7 @@ edchaos2move:
 ?jump3:
 	jsr	sinset
 	moveq	#0,d4
-	move.b	length(a0),d4
+	move.b	enddemo.length(a0),d4
 	muls	d4,d1
 	asr.l	#8,d1
 	muls	d4,d0

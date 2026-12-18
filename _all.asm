@@ -68,6 +68,7 @@
 	include	DAI.ASM		; MZ/LZ/SBZ moving blocks
 	include	BAT.ASM		; Batbrain object
 	include	DAI2.ASM	; SYZ/SLZ floating blocks, LZ door blocks
+	include	TEKYU.ASM	; SYZ/LZ small spiked balls on chain
 
 ;	Placeholder externs
 asettbl:	; ACTTBL.ASM
@@ -147,7 +148,6 @@ sprmapset:	; SPRSCR.ASM
 sprscr:		; SPRSCR.ASM
 staff:		; STAFF.ASM
 step:		; STEP.ASM
-tekyu:		; TEKYU.ASM
 uni:		; UNI.ASM
 water:		; WATER.ASM (also defined in ACT.ASM, which is uncompiled)
 yari:		; YARI.ASM
