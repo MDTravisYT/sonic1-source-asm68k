@@ -64,6 +64,7 @@
 	include	USA.ASM		; Splats object
 	include	YADO.ASM	; Yadrin object
 	include	RIDECHK.ASM	; Solid object collision routine
+	include	BRYUKA.ASM	; Smashable MZ block
 
 ;	Placeholder externs
 asettbl:	; ACTTBL.ASM
@@ -73,7 +74,6 @@ bat:		; BAT.ASM
 belt:		; BELT.ASM
 beltc:		; BELTC.ASM
 brobo:		; BROBO.ASM
-bryuka:		; BRYUKA.ASM
 boss1:		; BOSS1.ASM
 btama:		; BOSS1.ASM
 boss2:		; BOSS2.ASM
