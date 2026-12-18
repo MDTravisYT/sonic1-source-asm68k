@@ -30,6 +30,7 @@
 	include	BGSPR.ASM	; Decorative sprite objects (GHZ bridge stump and SLZ fireball launcher)
 	include	SWITCH.ASM	; Hidden GHZ floor switch code (Unused)
 	include	DOOR.ASM	; SBZ vertical door, simplified solid object collision routine
+	include	BUTA.ASM	; Ball Hog, explosions
 
 ;	Placeholder externs
 action:		; ACTION.ASM
@@ -45,6 +46,7 @@ actwkchk:	; ACTSET.ASM
 patchg:		; ADVASP.ASM
 divdevtbl:	; DEVTBL.ASM
 mapinittbl:	; DEVTBL.ASM
+emycol_d:	; DIRCOL.ASM
 efectwrt:	; EFECT.ASM
 scdcnv:		; FCOL.ASM
 fetamapat:	; FETAMA.ASM
