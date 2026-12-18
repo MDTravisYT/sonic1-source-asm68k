@@ -25,6 +25,7 @@
 				; - General platform object floor collision code
 	include	BURANKO.ASM	; - Swinging platforms/spike balls
 				; - Moving player on platform object code
+	include	THASHI.ASM	; GHZ roating spike log
 
 ;	Placeholder externs
 action:		; ACTION.ASM
