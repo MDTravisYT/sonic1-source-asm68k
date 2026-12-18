@@ -27,6 +27,7 @@
 				; - Moving player on platform object code
 	include	THASHI.ASM	; GHZ roating spike log
 	include	SHIMA.ASM	; Basic top solid platform object
+	include	BALL.ASM	; Scrapped rolling ball obstacle in GHZ
 
 ;	Placeholder externs
 action:		; ACTION.ASM
@@ -38,7 +39,6 @@ speedset2:	; ACTION.ASM
 actsetchk:	; ACTSET.ASM
 actwkchk:	; ACTSET.ASM
 patchg:		; ADVASP.ASM
-ballpat:	; BALL.ASM
 divdevtbl:	; DEVTBL.ASM
 mapinittbl:	; DEVTBL.ASM
 efectwrt:	; EFECT.ASM
