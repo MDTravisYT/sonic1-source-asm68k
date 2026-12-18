@@ -73,6 +73,7 @@
 	include	ELEV.ASM	; SYZ large moving blocks (elevators)
 	include	PEDAL.ASM	; SYZ circling platforms
 	include	STEP.ASM	; SLZ stairs
+	include	ETCSPR.ASM	; SYZ pylon, LZ water surface, LZ grabbable pole, LZ water current door, invisible blocks
 
 ;	Placeholder externs
 asettbl:	; ACTTBL.ASM
@@ -108,10 +109,6 @@ emycol_r:	; DIRCOL.ASM
 emycol_u:	; DIRCOL.ASM
 efectwrt:	; EFECT.ASM
 ele:		; ELE.ASM
-ben:		; ETCSPR.ASM
-bou:		; ETCSPR.ASM
-hashira:	; ETCSPR.ASM
-scoli:		; ETCSPR.ASM
 scdcnv:		; FCOL.ASM
 fun:		; FUN.ASM
 haguruma:	; HAGURUMA.ASM
@@ -148,7 +145,6 @@ sprmapset:	; SPRSCR.ASM
 sprscr:		; SPRSCR.ASM
 staff:		; STAFF.ASM
 uni:		; UNI.ASM
-water:		; WATER.ASM (also defined in ACT.ASM, which is uncompiled)
 yari:		; YARI.ASM
 yukae:		; YUKAE.ASM
 yukai:		; YUKAI.ASM
