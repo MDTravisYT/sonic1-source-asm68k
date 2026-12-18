@@ -3,7 +3,7 @@
 	include	_newmacro.asm	; ASM68K replicas of built-in 2500 A.D. macros
 
 	include	EQU.LIB		; Original equates from the source code
-	include	MACRO.LIB	; Original macros from the source code
+	include	MACRO.LIB	; Original macros from the source code, with modifications from Sonic 2's source code
 
 	include	MAIN.ASM	; Header, initialization, checksum, and game loop code
 	; ^ Includes ICD_BLK4.PRG (System initialization library)
@@ -46,6 +46,8 @@
 	include	BOX.ASM		; MZ pushable blocks
 	include	ZONE.ASM	; Title card, game over card, and results card objects
 	include	TOGE.ASM	; Spikes object
+	include	JYAMA.ASM	; GHZ purple rock, GHZ waterfall sound player
+	include	BRKABE.ASM	; GHZ breakable wall
 
 ;	Placeholder externs
 action:		; ACTION.ASM
