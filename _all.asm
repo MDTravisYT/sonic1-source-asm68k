@@ -41,6 +41,7 @@
 	include	MOGURA.ASM	; Burrobot object
 	include	YUKA.ASM	; MZ large grass platforms, fireballs that sit on the grass
 	include	OCHI.ASM	; MZ tall grass platform
+	include	TURI.ASM	; MZ spiked crushers
 
 ;	Placeholder externs
 action:		; ACTION.ASM
@@ -54,6 +55,7 @@ speedset2:	; ACTION.ASM
 actsetchk:	; ACTSET.ASM
 actwkchk:	; ACTSET.ASM
 actwkchk2:	; ACTSET.ASM
+playdieset:	; COLI.ASM
 divdevtbl:	; DEVTBL.ASM
 mapinittbl:	; DEVTBL.ASM
 emycol_d:	; DIRCOL.ASM
