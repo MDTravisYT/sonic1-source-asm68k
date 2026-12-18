@@ -35,6 +35,7 @@
 	include	KANI.ASM	; Crabmeat object
 	include	HACHI.ASM	; Buzz Bomber object, Buzz Bomber & Newtron bullet object
 	include	RING.ASM	; Static ring object, lost ring object, big ring object, big ring flash object
+	include	ITEM.ASM	; Monitor objects
 
 ;	Placeholder externs
 action:		; ACTION.ASM

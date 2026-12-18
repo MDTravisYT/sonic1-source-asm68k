@@ -7,7 +7,7 @@
 ;	.extern	actionsub,frameout,speedset,speedset2,sinset,emycol_d
 ;	.extern	fcol,jumpcolchk,atariridesub,pcole
 
-nocolitimer	equ	$30
+ball.nocolitimer	equ	$30
 
 *	globals	on
 
@@ -74,7 +74,7 @@ ball:
 ;	bsr.w	ballpatchg
 ;	bsr.w	speedsub
 ;	bsr.w	speedset2
-;*	tst.w	playerwk+nocolitimer
+;*	tst.w	playerwk+ball.nocolitimer
 ;*	bne.w	?jump
 ;	move.w	#($30+22)/2,d1
 ;	move.w	#$30/2,d2
