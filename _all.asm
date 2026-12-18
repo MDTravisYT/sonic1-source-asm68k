@@ -11,6 +11,7 @@
 	include	INT.ASM		; VBlank and HBlank interrupt handlers
 	include	IO.ASM		; Misc. functions like joypads, VDP setups, and decompression
 	include	COLOR.ASM	; Palette routines and data
+	include	ETC.ASM		; Interrupt synchronisation, random number generation, sin/cosine tables, square root, atan
 	
 ;	Placeholder externs
 logo:		; LOGO.ASM
@@ -25,5 +26,4 @@ scrollwrt:	; SCROLL.ASM
 efectwrt:	; EFECT.ASM
 scoreset:	; SCORE.ASM
 spbgcnt:	; SPGAME.ASM
-sync:		; ETC.ASM
 divdevtbl:	; DEVTBL.ASM
