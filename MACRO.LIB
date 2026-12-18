@@ -35,7 +35,7 @@ tv_off	macro
 ;-------------------------------------------------------
 boxset	macro	xx,yy,zz,nn
 	lea	xx,a1
-	move.l	#(($3fff.and.yy)+$4000)*$10000+(($1c000.and.yy).shr.14),d0
+	move.l	#($40000000+(((\yy)&$3FFF)<<16)+(((\yy)&$C000)>>14)),d0
 	moveq	#zz-1,d1
 	moveq	#nn-1,d2
 	bsr	boxwrt

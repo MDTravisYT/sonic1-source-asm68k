@@ -12,18 +12,21 @@
 	include	IO.ASM		; Misc. functions like joypads, VDP setups, and decompression
 	include	COLOR.ASM	; Palette routines and data
 	include	ETC.ASM		; Interrupt synchronisation, random number generation, sin/cosine tables, square root, atan
-	
+	include	LOGO.ASM	; SEGA screen
+
 ;	Placeholder externs
-logo:		; LOGO.ASM
 adva:		; ADVA.ASM
-game:		; GAME.ASM
-spgame:		; SPGAME.ASM
 continue:	; CONT.ASM
-ending:		; ENDING.ASM
-enddemo:	; ENDDEMO.ASM
-scrollwrtadva:	; SCROLL.ASM
-scrollwrt:	; SCROLL.ASM
-efectwrt:	; EFECT.ASM
-scoreset:	; SCORE.ASM
-spbgcnt:	; SPGAME.ASM
 divdevtbl:	; DEVTBL.ASM
+efectwrt:	; EFECT.ASM
+enddemo:	; ENDDEMO.ASM
+ending:		; ENDING.ASM
+game:		; GAME.ASM
+scoreset:	; SCORE.ASM
+scrollwrt:	; SCROLL.ASM
+scrollwrtadva:	; SCROLL.ASM
+spbgcnt:	; SPGAME.ASM
+spgame:		; SPGAME.ASM
+
+logocg:		; DATA/SEGA.ASM
+logomap:	; DATA/SEGA.ASM
