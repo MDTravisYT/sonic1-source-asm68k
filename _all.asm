@@ -72,6 +72,7 @@
 	include	FETAMA.ASM	; SYZ large spiked ball
 	include	ELEV.ASM	; SYZ large moving blocks (elevators)
 	include	PEDAL.ASM	; SYZ circling platforms
+	include	STEP.ASM	; SLZ stairs
 
 ;	Placeholder externs
 asettbl:	; ACTTBL.ASM
@@ -146,7 +147,6 @@ play02:		; SPACT.ASM
 sprmapset:	; SPRSCR.ASM
 sprscr:		; SPRSCR.ASM
 staff:		; STAFF.ASM
-step:		; STEP.ASM
 uni:		; UNI.ASM
 water:		; WATER.ASM (also defined in ACT.ASM, which is uncompiled)
 yari:		; YARI.ASM

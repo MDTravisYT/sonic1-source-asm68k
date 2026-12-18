@@ -13,7 +13,7 @@ dai2.yposi_mm	equ	$32
 dai2.xposi_m	equ	$34
 dai2timer	equ	$36
 dai2flag	equ	$38
-moveoffset	equ	$3a
+dai2.moveoffset	equ	$3a
 switchno	equ	$3c
 
 *	globals	on
@@ -62,7 +62,7 @@ dai2init:
 	moveq	#0,d0
 	move.b	(a2),d0
 	add.w	d0,d0
-	move.w	d0,moveoffset(a0)
+	move.w	d0,dai2.moveoffset(a0)
 
 	cmpi.b	#$37,userflag(a0)
 	bne.b	?jump1
@@ -99,7 +99,7 @@ dai2init:
 	cmpi.b	#7,patno(a0)
 	bne.b	?jump3
 	move.b	#$c,userflag(a0)
-	move.w	#$80,moveoffset(a0)
+	move.w	#$80,dai2.moveoffset(a0)
 ?jump3:
 	lea	flagworkcnt,a2
 	moveq	#0,d0
@@ -109,7 +109,7 @@ dai2init:
 	btst.b	#0,2(a2,d0.w)
 	beq.b	?end
 	addq.b	#1,userflag(a0)
-	clr.w	moveoffset(a0)
+	clr.w	dai2.moveoffset(a0)
 ?end:
 dai2move:
 	move.w	xposi(a0),-(sp)
@@ -232,11 +232,11 @@ dai2_swu:
 ?jump0:
 	move.b	#1,dai2flag(a0)
 ?jump2:
-	tst.w	moveoffset(a0)
+	tst.w	dai2.moveoffset(a0)
 	beq.b	?jump3
-	subq.w	#2,moveoffset(a0)
+	subq.w	#2,dai2.moveoffset(a0)
 ?end:
-	move.w	moveoffset(a0),d0
+	move.w	dai2.moveoffset(a0),d0
 	btst.b	#cd_right,cddat(a0)
 	beq.b	?jump
 	neg.w	d0
@@ -278,11 +278,11 @@ dai2_swd:
 	moveq	#0,d0
 	move.b	sprvsize(a0),d0
 	add.w	d0,d0
-	cmp.w	moveoffset(a0),d0
+	cmp.w	dai2.moveoffset(a0),d0
 	beq.b	?jump3
-	addq.w	#2,moveoffset(a0)
+	addq.w	#2,dai2.moveoffset(a0)
 ?end:
-	move.w	moveoffset(a0),d0
+	move.w	dai2.moveoffset(a0),d0
 	btst.b	#cd_right,cddat(a0)
 	beq.b	?jump
 	neg.w	d0
@@ -306,12 +306,12 @@ dai2_rmv:
 	tst.b	switchflag+15
 	beq.b	?end
 	move.b	#1,dai2flag(a0)
-	clr.w	moveoffset(a0)
+	clr.w	dai2.moveoffset(a0)
 ?jump2:
 	addq.w	#1,xposi(a0)
 	move.w	xposi(a0),dai2.xposi_m(a0)
-	addq.w	#1,moveoffset(a0)
-	cmpi.w	#56*16,moveoffset(a0)
+	addq.w	#1,dai2.moveoffset(a0)
+	cmpi.w	#56*16,dai2.moveoffset(a0)
 	bne.b	?end
 	move.b	#1,dai2rmvflag
 	clr.b	dai2flag(a0)
@@ -329,11 +329,11 @@ dai2_swl:
 	beq.b	?end
 	move.b	#1,dai2flag(a0)
 ?jump2:
-	tst.w	moveoffset(a0)
+	tst.w	dai2.moveoffset(a0)
 	beq.b	?jump3
-	subq.w	#2,moveoffset(a0)
+	subq.w	#2,dai2.moveoffset(a0)
 ?end:
-	move.w	moveoffset(a0),d0
+	move.w	dai2.moveoffset(a0),d0
 	btst.b	#cd_right,cddat(a0)
 	beq.b	?jump
 	neg.w	d0
@@ -367,11 +367,11 @@ dai2_swr:
 *	move.b	sprvsize(a0),d0
 *	add.w	d0,d0
 	move.w	#$80,d0
-	cmp.w	moveoffset(a0),d0
+	cmp.w	dai2.moveoffset(a0),d0
 	beq.b	?jump3
-	addq.w	#2,moveoffset(a0)
+	addq.w	#2,dai2.moveoffset(a0)
 ?end:
-	move.w	moveoffset(a0),d0
+	move.w	dai2.moveoffset(a0),d0
 	btst.b	#cd_right,cddat(a0)
 	beq.b	?jump
 	neg.w	d0
