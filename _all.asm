@@ -15,6 +15,7 @@
 	include	LOGO.ASM	; SEGA screen
 	include	ADVA.ASM	; Title screen
 	include	GAME.ASM	; Level game mode
+	include	SPGAME.ASM	; Special Stage game mode
 
 ;	Placeholder externs
 action:		; ACTION.ASM
@@ -45,8 +46,8 @@ scroll:		; SCROLL.ASM
 scrollwrt:	; SCROLL.ASM
 scrollwrtadva:	; SCROLL.ASM
 scr_set:	; SCROLL.ASM
-spbgcnt:	; SPGAME.ASM
-spgame:		; SPGAME.ASM
+sprmapset:	; SPRSCR.ASM
+sprscr:		; SPRSCR.ASM
 zone1scd:	; ZONESCD.LIB
 zone2scd:	; ZONESCD.LIB
 zone3scd:	; ZONESCD.LIB
@@ -54,10 +55,12 @@ zone4scd:	; ZONESCD.LIB
 zone5scd:	; ZONESCD.LIB
 zone6scd:	; ZONESCD.LIB
 
+spawamap:	; DATA/AWACG.ASM
 staffcg:	; DATA/ENDCG.ASM
 zonecg:		; DATA/ETCCG.ASM
 logocg:		; DATA/SEGA.ASM
 logomap:	; DATA/SEGA.ASM
+tilemap:	; DATA/TILECG.ASM
 titlecg:	; DATA/TITLECG.ASM
 titlemap:	; DATA/TITLECG.ASM
 titlesp:	; DATA/TITLECG.ASM
