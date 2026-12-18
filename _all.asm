@@ -62,6 +62,7 @@
 	include	YOGAN.ASM	; MZ lava geyser spawner, MZ lava geyser, MZ lava wall, MZ lava tag
 	include	MUSI.ASM	; Motobug object
 	include	USA.ASM		; Splats object
+	include	YADO.ASM	; Yadrin object
 
 ;	Placeholder externs
 asettbl:	; ACTTBL.ASM
@@ -150,7 +151,6 @@ step:		; STEP.ASM
 tekyu:		; TEKYU.ASM
 uni:		; UNI.ASM
 water:		; WATER.ASM (also defined in ACT.ASM, which is uncompiled)
-yado:		; YADO.ASM
 yari:		; YARI.ASM
 yukae:		; YUKAE.ASM
 yukai:		; YUKAI.ASM
