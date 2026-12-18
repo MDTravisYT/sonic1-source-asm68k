@@ -20,6 +20,7 @@
 	include	ENDING.ASM	; Ending cutscene game mode
 	include	ENDDEMO.ASM	; Credits game mode
 	include	SCROLL.ASM	; Level sizes, parallax, camera code
+	include	SCRCHK.ASM	; Level events code
 
 ;	Placeholder externs
 action:		; ACTION.ASM
@@ -28,6 +29,7 @@ frameout:	; ACTION.ASM
 patset:		; ACTION.ASM
 speedset2:	; ACTION.ASM
 actsetchk:	; ACTSET.ASM
+actwkchk:	; ACTSET.ASM
 patchg:		; ADVASP.ASM
 divdevtbl:	; DEVTBL.ASM
 mapinittbl:	; DEVTBL.ASM
@@ -43,7 +45,6 @@ scoreinit:	; SCORE.ASM
 scoreset:	; SCORE.ASM
 sprmapset:	; SPRSCR.ASM
 sprscr:		; SPRSCR.ASM
-scrchk:		; SCRCHK.ASM
 zone1scd:	; ZONESCD.LIB
 zone2scd:	; ZONESCD.LIB
 zone3scd:	; ZONESCD.LIB
