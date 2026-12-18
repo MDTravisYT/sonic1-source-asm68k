@@ -32,6 +32,7 @@
 	include	DOOR.ASM	; SBZ vertical door, simplified solid object collision routine
 	include	BUTA.ASM	; Ball Hog, explosions
 	include	FRIEND.ASM	; Critter object, points object
+	include	KANI.ASM	; Crabmeat enemy object
 
 ;	Placeholder externs
 action:		; ACTION.ASM
@@ -48,6 +49,7 @@ patchg:		; ADVASP.ASM
 divdevtbl:	; DEVTBL.ASM
 mapinittbl:	; DEVTBL.ASM
 emycol_d:	; DIRCOL.ASM
+emycol_d2:	; DIRCOL.ASM
 efectwrt:	; EFECT.ASM
 scdcnv:		; FCOL.ASM
 fetamapat:	; FETAMA.ASM
