@@ -69,6 +69,7 @@
 	include	BAT.ASM		; Batbrain object
 	include	DAI2.ASM	; SYZ/SLZ floating blocks, LZ door blocks
 	include	TEKYU.ASM	; SYZ/LZ small spiked balls on chain
+	include	FETAMA.ASM	; SYZ large spiked ball
 
 ;	Placeholder externs
 asettbl:	; ACTTBL.ASM
@@ -110,8 +111,6 @@ bou:		; ETCSPR.ASM
 hashira:	; ETCSPR.ASM
 scoli:		; ETCSPR.ASM
 scdcnv:		; FCOL.ASM
-fetama:		; FETAMA.ASM
-fetamapat:	; FETAMA.ASM
 fun:		; FUN.ASM
 haguruma:	; HAGURUMA.ASM
 imo:		; IMO.ASM
