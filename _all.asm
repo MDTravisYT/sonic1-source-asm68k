@@ -13,9 +13,11 @@
 	include	COLOR.ASM	; Palette routines and data
 	include	ETC.ASM		; Interrupt synchronisation, random number generation, sin/cosine tables, square root, atan
 	include	LOGO.ASM	; SEGA screen
+	include	ADVA.ASM	; Title screen
 
 ;	Placeholder externs
-adva:		; ADVA.ASM
+action:		; ACTION.ASM
+patset:		; ACTION.ASM
 continue:	; CONT.ASM
 divdevtbl:	; DEVTBL.ASM
 efectwrt:	; EFECT.ASM
@@ -23,10 +25,24 @@ enddemo:	; ENDDEMO.ASM
 ending:		; ENDING.ASM
 game:		; GAME.ASM
 scoreset:	; SCORE.ASM
+mapset:		; SCROLL.ASM
+mapwrt2:	; SCROLL.ASM
+scroll:		; SCROLL.ASM
 scrollwrt:	; SCROLL.ASM
 scrollwrtadva:	; SCROLL.ASM
+scr_set:	; SCROLL.ASM
 spbgcnt:	; SPGAME.ASM
 spgame:		; SPGAME.ASM
 
+staffcg:	; DATA/ENDCG.ASM
 logocg:		; DATA/SEGA.ASM
 logomap:	; DATA/SEGA.ASM
+titlecg:	; DATA/TITLECG.ASM
+titlemap:	; DATA/TITLECG.ASM
+titlesp:	; DATA/TITLECG.ASM
+tmcg:		; DATA/TITLECG.ASM
+tonderucg:	; DATA/TITLECG.ASM
+tonderumap:	; DATA/TITLECG.ASM
+enkeicg:	; DATA/ZONE1BLK.ASM (also exists in DATA/SPR3CG.ASM but not public)
+zone1blk:	; DATA/ZONE1BLK.ASM
+zone1map:	; DATA/ZONE1MAP.ASM

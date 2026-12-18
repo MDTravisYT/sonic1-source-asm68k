@@ -35,7 +35,7 @@ tv_off	macro
 ;-------------------------------------------------------
 boxset	macro	xx,yy,zz,nn
 	lea	xx,a1
-	move.l	#($40000000+(((\yy)&$3FFF)<<16)+(((\yy)&$C000)>>14)),d0
+	move.l	#(($3fff&(yy))+$4000)*$10000+(($1c000&(yy))>>14),d0
 	moveq	#zz-1,d1
 	moveq	#nn-1,d2
 	bsr	boxwrt
@@ -49,7 +49,7 @@ boxset	macro	xx,yy,zz,nn
 ;		nn = v_size (byte)
 ;-------------------------------------------------------
 boxfil	macro	xx,yy,zz,nn
-	move.l	#(($3fff.and.yy)+$4000)*$10000+(($1c000.and.yy).shr.14),d0
+	move.l	#(($3fff&(yy))+$4000)*$10000+(($1c000&(yy))>>14),d0
 	moveq	#zz-1,d1
 	moveq	#nn-1,d2
 	move.w	#xx,d4
@@ -65,12 +65,12 @@ boxfil	macro	xx,yy,zz,nn
 
 ldirvm	macro	xx,yy,zz
 	lea	vdp_data,a6
-	move.l	#(($3fff.and.yy)+$4000)*$10000+(($1c000.and.yy).shr.14),4(a6)
+	move.l	#(($3fff&(yy))+$4000)*$10000+(($1c000&(yy))>>14),4(a6)
 	lea	xx,a5
 	move.w	#zz-1,d1
-loop	defl	$
+?loop\@:
 	move.w	(a5)+,(a6)
-	dbra	d1,loop
+	dbra	d1,?loop\@
 	endm
 
 ;-------------------------------------------------------
@@ -85,9 +85,9 @@ ldircm	macro	xx,yy,zz
 	move.l	#($c000+yy)*$10000,4(a6)
 	lea	xx,a5
 	move.w	#zz-1,d1
-loop	defl	$
+?loop\@:
 	move.w	(a5)+,(a6)
-	dbra	d1,loop
+	dbra	d1,?loop
 	endm
 
 ;-------------------------------------------------------
@@ -99,12 +99,12 @@ loop	defl	$
 
 filvram macro	xx,yy,zz
 	lea	vdp_data,a6
-	move.l	#($40000000+(((\loc)&$3FFF)<<16)+(((\loc)&$C000)>>14)),4(a6)
+	move.l	#(($3fff.and.xx)+$4000)*$10000+(($1c000.and.xx).shr.14),4(a6)
 	move.w	#zz,d0
 	move.w	#yy-1,d1
-loop	defl	$
+?loop\@:
 	move.w	d0,(a6)
-	dbra	d1,loop
+	dbra	d1,?loop
 	endm
 
 ;-------------------------------------------------------
@@ -117,9 +117,9 @@ memclr	macro	xx,yy
 	lea	xx,a1
 	moveq	#0,d0
 	move.w	#yy,d1
-.loop\@:
+?loop\@:
 	move.l	d0,(a1)+
-	dbra	d1,.loop\@
+	dbra	d1,?loop\@
 	endm
 
 ;-------------------------------------------------------
@@ -133,9 +133,9 @@ memcopy	macro	xx,yy,zz
 	lea	xx,a1
 	lea	yy,a2
 	move.w	#zz-1,d1
-loop	defl	$
+?loop\@:
 	move.l	(a1)+,(a2)+
-	dbra	d1,loop
+	dbra	d1,?loop\@
 	endm
 
 ;-------------------------------------------------------
@@ -147,16 +147,19 @@ loop	defl	$
 ;-------------------------------------------------------
 ravdma	macro	xx,yy,zz,nn
 	lea	vdp_cmd,a5
-	ifeq (nn=2)
+	ifne	(nn=2)
 	move.w	#($80+15)*256+nn,(a5)
 	endif
-	move.l	#$94009300|((((\zz)>>1)&$FF00)<<8)|(((\zz)>>1)&$FF),(a5)
-	move.l	#$96009500|((((\xx)>>1)&$FF00)<<8)|(((\xx)>>1)&$FF),(a5)
-	move.w	#$9700|(((((\xx)>>1)&$FF0000)>>16)&$7F),(a5)
-	move.w	#$4000+((\yy)&$3FFF),(a5)
-	move.w	#$80+(((\yy)&$C000)>>14),dmastack.w
-	move.w	dmastack.w,(a5)
-	ifeq (nn=2)
+	move.l	#(($80+20)*$100+((zz)/$100))*$10000+($80+19)*$100+(((zz))&$ff),(a5)
+		;					; 20
+?ww	set	((xx)>>1)&$ffff
+	move.l	#(($80+22)*$100+?ww/$100)*$10000+(80h+21)*$100+(?ww&$ff),(a5)
+	move.w	#($80+23)*$100+(((xx)>>17)&$7f),(a5)		; 20+12
+
+	move.w	#$4000+($3fff&((yy))),(a5)
+	move.w	#$80+(((yy))>>14),dmastack
+	move.w	dmastack,(a5)
+	ifne	(nn=2)
 	move.w	#($80+15)*256+2,(a5)
 	endif
 	endm
@@ -171,16 +174,18 @@ ravdma	macro	xx,yy,zz,nn
 
 racdma	macro	xx,yy,zz,nn
 	lea	vdp_cmd,a5
-	ifeq (nn=2)
+	ifne	(nn=2)
 	move.w	#($80+15)*256+nn,(a5)
 	endif
-	move.l	#$94009300|((((\zz)>>1)&$FF00)<<8)|(((\zz)>>1)&$FF),(a5)
-	move.l	#$96009500|((((\xx)>>1)&$FF00)<<8)|(((\xx)>>1)&$FF),(a5)
-	move.w	#$9700|(((((\xx)>>1)&$FF0000)>>16)&$7F),(a5)
-	move.w	#$C000+((\yy)&$3FFF),(a5)
-	move.w	#$80+(((\yy)&$C000)>>14),dmastack.w
-	move.w	dmastack.w,(a5)
-	ifeq (nn=2)
+	move.l	#(($80+20)*$100+((zz)/$100))*$10000+($80+19)*$100+(((zz))&$ff),(a5)
+?ww	set	((xx)>>1)&$ffff
+	move.l	#(($80+22)*$100+?ww/$100)*$10000+($80+21)*$100+(?ww&$ff),(a5)
+	move.w	#($80+23)*$100+(((xx)>>17)&$7f),(a5)
+
+	move.w	#$c000+yy,(a5)
+	move.w	#$0080,dmastack
+	move.w	dmastack,(a5)
+	ifne	(nn=2)
 	move.w	#($80+15)*256+2,(a5)
 	endif
 	endm
@@ -195,18 +200,18 @@ racdma	macro	xx,yy,zz,nn
 
 filldma	macro	xx,yy,zz,nn
 	lea	vdp_cmd,a5
-	ifeq (nn=2)
+	ifne	(nn=2)
 	move.w	#($80+15)*256+nn,(a5)
 	endif
-	move.l	#$94009300|((((\yy)-1)&$FF00)<<8)|(((\yy)-1)&$FF),(a5)
+	move.l	#(($80+20)*$100+(((yy)-1)/$100))*$10000+($80+19)*$100+(((yy)-1)&$ff),(a5)
 	move.w	#($80+23)*$100+%10000000,(a5)
-	move.l	#$40000080+(((\xx)&$3FFF)<<16)+(((\xx)&$C000)>>14),(a5)
+	move.l	#($4000+($3fff&(xx)))*$10000+($80+((xx)>>14)),(a5)
 	move.w	#zz,vdp_data
-.loop\@:
+?loop\@:
 	move.w	(a5),d1
 	btst.l	#1,d1
-	bne.b	.loop\@
-	ifeq (nn=2)
+	bne.b	?loop\@
+	ifne	(nn=2)
 	move.w	#($80+15)*256+2,(a5)
 	endif
 	endm
@@ -220,22 +225,22 @@ filldma	macro	xx,yy,zz,nn
 ;-------------------------------------------------------
 copydma	macro	xx,yy,zz,nn
 	lea	vdp_cmd,a5
-	ifeq (nn=2)
+	ifne	(nn=2)
 	move.w	#($80+15)*256+nn,(a5)
 	endif
-	move.l	#(($80+20)*$100+(.high.(zz)))*$10000+($80+19)*$100+((zz).and.$ff),(a5)
+	move.l	#(($80+20)*$100+((zz)/$100))*$10000+($80+19)*$100+(((zz))&$ff),(a5)
 
 	move.l	#(($80+22)*$100+.high.xx)*$10000+($80+21)*$100+(xx.and.$ff),(a5)
 	move.w	#($80+23)*$100+$c0,(a5)
 
 	move.l	#($4000.or.($3fff.and.yy))*$10000+($c0.or.((yy).shr.14)),(a5)
 
-loop	defl	$
+?loop\@:
 	move.w	(a5),d1
 	btst.l	#1,d1
-	bne.b	loop
+	bne.b	?loop\@
 
-	ifeq (nn=2)
+	ifne	(nn=2)
 	move.w	#($80+15)*256+2,(a5)
 	endif
 	endm
@@ -246,11 +251,11 @@ loop	defl	$
 ;-------------------------------------------------------
 
 svram	macro	xx
-	move.l	#($40000000+(((\xx)&$3FFF)<<16)+(((\xx)&$C000)>>14)),vdp_cmd
+	move.l	#(($3fff&(xx))+$4000)*$10000+(($1c000&(xx))>>14),vdp_cmd
 	endm
 
 svreg	macro	xx,yy
-	move.l	#($40000000+(((\xx)&$3FFF)<<16)+(((\xx)&$C000)>>14)),yy
+	move.l	#(($3fff&(xx))+$4000)*$10000+(($1c000&(xx))>>14),\yy
 	endm
 
 scram	macro	xx
@@ -258,7 +263,5 @@ scram	macro	xx
 	endm
 
 svsram	macro	xx
-	move.l	#($40000010+(((\xx)&$3FFF)<<16)+(((\xx)&$C000)>>14)),vdp_cmd
+	move.l	#(($3fff&(xx))+$4000)*$10000+$10,vdp_cmd
 	endm
-
-
