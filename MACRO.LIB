@@ -150,15 +150,12 @@ ravdma	macro	xx,yy,zz,nn
 	ifeq (nn=2)
 	move.w	#($80+15)*256+nn,(a5)
 	endif
-	move.l	#(($80+20)*$100+(.high.(zz)))*$10000+($80+19)*$100+((zz).and.$ff),(a5)
-		;					; 20
-ww	set	((xx).shr.1).and.$ffff
-	move.l	#(($80+22)*$100+.high.ww)*$10000+(80h+21)*100h+(ww.and.$ff),(a5)
-	move.w	#($80+23)*$100+(((xx).shr.17).and.$7f),(a5)		; 20+12
-
-	move.w	#$4000.or.($3fff.and.(yy)),(a5)
-	move.w	#$80.or.((yy).shr.14),dmastack
-	move.w	dmastack,(a5)
+	move.l	#$94009300|((((\zz)>>1)&$FF00)<<8)|(((\zz)>>1)&$FF),(a5)
+	move.l	#$96009500|((((\xx)>>1)&$FF00)<<8)|(((\xx)>>1)&$FF),(a5)
+	move.w	#$9700|(((((\xx)>>1)&$FF0000)>>16)&$7F),(a5)
+	move.w	#$4000+((\yy)&$3FFF),(a5)
+	move.w	#$80+(((\yy)&$C000)>>14),dmastack.w
+	move.w	dmastack.w,(a5)
 	ifeq (nn=2)
 	move.w	#($80+15)*256+2,(a5)
 	endif
@@ -177,14 +174,12 @@ racdma	macro	xx,yy,zz,nn
 	ifeq (nn=2)
 	move.w	#($80+15)*256+nn,(a5)
 	endif
-	move.l	#(($80+20)*$100+(.high.(zz)))*$10000+($80+19)*$100+((zz).and.$ff),(a5)
-ww	set	((xx).shr.1).and.$ffff
-	move.l	#(($80+22)*$100+.high.ww)*$10000+($80+21)*$100+(ww.and.$ff),(a5)
-	move.w	#($80+23)*$100+(((xx).shr.17).and.$7f),(a5)
-
-	move.w	#$c000+yy,(a5)
-	move.w	#$0080,dmastack
-	move.w	dmastack,(a5)
+	move.l	#$94009300|((((\zz)>>1)&$FF00)<<8)|(((\zz)>>1)&$FF),(a5)
+	move.l	#$96009500|((((\xx)>>1)&$FF00)<<8)|(((\xx)>>1)&$FF),(a5)
+	move.w	#$9700|(((((\xx)>>1)&$FF0000)>>16)&$7F),(a5)
+	move.w	#$C000+((\yy)&$3FFF),(a5)
+	move.w	#$80+(((\yy)&$C000)>>14),dmastack.w
+	move.w	dmastack.w,(a5)
 	ifeq (nn=2)
 	move.w	#($80+15)*256+2,(a5)
 	endif
@@ -263,7 +258,7 @@ scram	macro	xx
 	endm
 
 svsram	macro	xx
-	move.l	#(($3fff.and.xx)+$4000)*$10000+$10,vdp_cmd
+	move.l	#($40000010+(((\xx)&$3FFF)<<16)+(((\xx)&$C000)>>14)),vdp_cmd
 	endm
 
 

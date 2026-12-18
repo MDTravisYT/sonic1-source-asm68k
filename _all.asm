@@ -8,10 +8,9 @@
 	include	MAIN.ASM	; Header, initialization, checksum, and game loop code
 	; ^ Includes ICD_BLK4.PRG (System initialization library)
 	; ^ Includes MDICE.ASM (Exception handler)
+	include	INT.ASM		; VBlank and HBlank interrupt handlers
 	
 ;	Placeholder externs
-h_int:
-v_int:
 vdpinit:
 soundinit:
 ioinit:
@@ -23,3 +22,10 @@ continue:
 ending:
 enddemo:
 swread:
+scrollwrtadva:
+bitdevi2:
+scrollwrt:
+efectwrt:
+scoreset:
+bitdevi:
+spbgcnt:
