@@ -51,6 +51,7 @@
 	include	ACTION.ASM	; Actor related functions
 	include	ACTSET.ASM	; Object layout loader
 	include	SJUMP.ASM	; Springs object
+	include	KAMERE.ASM	; Newtron object
 
 ;	Placeholder externs
 asettbl:	; ACTTBL.ASM
@@ -106,7 +107,6 @@ fire6:		; FIRE.ASM
 fun:		; FUN.ASM
 gole:		; GOLE.ASM
 haguruma:	; HAGURUMA.ASM
-kamere:		; KAMERE.ASM
 imo:		; IMO.ASM
 kassya:		; KASSYA.ASM
 kazari:		; KAZARI.ASM
