@@ -50,6 +50,7 @@
 	include	BRKABE.ASM	; GHZ breakable wall
 	include	ACTION.ASM	; Actor related functions
 	include	ACTSET.ASM	; Object layout loader
+	include	SJUMP.ASM	; Springs object
 
 ;	Placeholder externs
 asettbl:	; ACTTBL.ASM
@@ -140,7 +141,6 @@ scoreup:	; SCORE.ASM
 signal:		; SIGNAL.ASM
 shooter:	; SHOOTER.ASM
 sisoo:		; SISOO.ASM
-sjump:		; SJUMP.ASM
 play01:		; SPACT.ASM
 play02:		; SPACT.ASM
 sprmapset:	; SPRSCR.ASM

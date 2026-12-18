@@ -9,7 +9,7 @@
 
 *	globals	on
 
-speed_m		equ	$30
+brkabe.speed_m		equ	$30
 ;------------------------------------------------------------------------------
 brkabe:
 	moveq	#0,d0
@@ -30,7 +30,7 @@ brkabeinit:
 	move.b	#4,sprpri(a0)
 	move.b	userflag(a0),patno(a0)
 brkabemove:
-	move.w	playerwk+xspeed,speed_m(a0)
+	move.w	playerwk+xspeed,brkabe.speed_m(a0)
 	move.w	#($20+22)/2,d1
 	move.w	#$40/2,d2
 	move.w	#$20,d3
@@ -43,14 +43,14 @@ brkabemove:
 ?jump:
 	cmpi.b	#2,mstno(a1)
 	bne.b	?end
-	move.w	speed_m(a0),d0
+	move.w	brkabe.speed_m(a0),d0
 	bpl.b	?jump1
 	neg.w	d0
 ?jump1:
 	cmpi.w	#$480,d0		*$520,d0
 	bcs.b	?end
 *	addq.b	#word,r_no0(a0)
-	move.w	speed_m(a0),xspeed(a1)
+	move.w	brkabe.speed_m(a0),xspeed(a1)
 	addq.w	#4,xposi(a1)
 	lea	brkabespdtbl,a4
 	move.w	xposi(a0),d0
