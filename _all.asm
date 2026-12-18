@@ -56,6 +56,7 @@
 	include	KAGEB.ASM	; GHZ solid wall sprite object
 	include	FIRE.ASM	; Fireball spawner object, fireball object, SBZ flamethrower object
 	include	FBLOCK.ASM	; MZ bricks object
+	include	SIGNAL.ASM	; SYZ lamp display object
 
 ;	Placeholder externs
 asettbl:	; ACTTBL.ASM
@@ -137,7 +138,6 @@ score:		; SCORE.ASM
 scoreinit:	; SCORE.ASM
 scoreset:	; SCORE.ASM
 scoreup:	; SCORE.ASM
-signal:		; SIGNAL.ASM
 shooter:	; SHOOTER.ASM
 sisoo:		; SISOO.ASM
 play01:		; SPACT.ASM
