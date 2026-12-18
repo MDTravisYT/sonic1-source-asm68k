@@ -14,18 +14,32 @@
 	include	ETC.ASM		; Interrupt synchronisation, random number generation, sin/cosine tables, square root, atan
 	include	LOGO.ASM	; SEGA screen
 	include	ADVA.ASM	; Title screen
+	include	GAME.ASM	; Level game mode
 
 ;	Placeholder externs
 action:		; ACTION.ASM
 patset:		; ACTION.ASM
+actsetchk:	; ACTSET.ASM
 continue:	; CONT.ASM
 divdevtbl:	; DEVTBL.ASM
+mapinittbl:	; DEVTBL.ASM
 efectwrt:	; EFECT.ASM
 enddemo:	; ENDDEMO.ASM
+end0demo:	; ENDDEMO.ASM
+end1demo:	; ENDDEMO.ASM
+end2demo:	; ENDDEMO.ASM
+end3demo:	; ENDDEMO.ASM
+end4demo:	; ENDDEMO.ASM
+end5demo:	; ENDDEMO.ASM
+end6demo:	; ENDDEMO.ASM
+end7demo:	; ENDDEMO.ASM
 ending:		; ENDING.ASM
-game:		; GAME.ASM
+scdcnv:		; FCOL.ASM
+scoreinit:	; SCORE.ASM
 scoreset:	; SCORE.ASM
+mapinit:	; SCROLL.ASM
 mapset:		; SCROLL.ASM
+mapwrt:		; SCROLL.ASM
 mapwrt2:	; SCROLL.ASM
 scroll:		; SCROLL.ASM
 scrollwrt:	; SCROLL.ASM
@@ -33,8 +47,15 @@ scrollwrtadva:	; SCROLL.ASM
 scr_set:	; SCROLL.ASM
 spbgcnt:	; SPGAME.ASM
 spgame:		; SPGAME.ASM
+zone1scd:	; ZONESCD.LIB
+zone2scd:	; ZONESCD.LIB
+zone3scd:	; ZONESCD.LIB
+zone4scd:	; ZONESCD.LIB
+zone5scd:	; ZONESCD.LIB
+zone6scd:	; ZONESCD.LIB
 
 staffcg:	; DATA/ENDCG.ASM
+zonecg:		; DATA/ETCCG.ASM
 logocg:		; DATA/SEGA.ASM
 logomap:	; DATA/SEGA.ASM
 titlecg:	; DATA/TITLECG.ASM

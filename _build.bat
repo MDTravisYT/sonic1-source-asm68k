@@ -2,4 +2,4 @@
 
 if not exist _built mkdir _built
 IF EXIST "_built\SONIC.BIN" DEL "_built\SONIC.BIN" >NUL
-"_buildtools\asm68k.exe" /k /p /o an+,oz+,c+,l? _all.asm, "_built\SONIC.BIN", , "_built\SONIC.LST" > "_built\SONIC.LOG"
+"_buildtools\asm68k.exe" /k /p /o an+,oz+,ow+,c+,l? _all.asm, "_built\SONIC.BIN", , "_built\SONIC.LST" > "_built\SONIC.LOG"
