@@ -10,6 +10,7 @@
 	; ^ Includes MDICE.ASM (Exception handler)
 	include	INT.ASM		; VBlank and HBlank interrupt handlers
 	include	IO.ASM		; Misc. functions like joypads, VDP setups, and decompression
+	include	COLOR.ASM	; Palette routines and data
 	
 ;	Placeholder externs
 logo:		; LOGO.ASM
