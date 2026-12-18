@@ -9,7 +9,7 @@
 
 shima.yposi_m	equ	$2c
 shima.xposi_m	equ	$32
-yposi_mm	equ	$34
+shima.yposi_mm	equ	$34
 shima.dirspeed	equ	$36
 shima.rideon_time	equ	$38
 shima_timer	equ	$3a
@@ -55,7 +55,7 @@ shimainit:
 	move.b	#af_scra,actflg(a0)
 	move.b	#4,sprpri(a0)
 	move.w	yposi(a0),shima.yposi_m(a0)
-	move.w	yposi(a0),yposi_mm(a0)
+	move.w	yposi(a0),shima.yposi_mm(a0)
 	move.w	xposi(a0),shima.xposi_m(a0)
 	move.w	#$0080,direc(a0)
 	moveq	#0,d1
@@ -146,24 +146,24 @@ shima_lrs:
 	move.w	d0,xposi(a0)
 	bra.w	shimakindsub
 shima_ud4:
-	move.w	yposi_mm(a0),d0
+	move.w	shima.yposi_mm(a0),d0
 	move.b	sysdirec3,d1
 	neg.b	d1
 	addi.b	#$60-$30,d1
 	bra.b	shima_uds
 shima_ud3:
-	move.w	yposi_mm(a0),d0
+	move.w	shima.yposi_mm(a0),d0
 	move.b	sysdirec3,d1
 	subi.b	#$30,d1
 	bra.b	shima_uds
 shima_ud2:
-	move.w	yposi_mm(a0),d0
+	move.w	shima.yposi_mm(a0),d0
 	move.b	direc(a0),d1
 	neg.b	d1
 	addi.b	#$80-$40,d1
 	bra.b	shima_uds
 shima_ud:
-	move.w	yposi_mm(a0),d0
+	move.w	shima.yposi_mm(a0),d0
 	move.b	direc(a0),d1
 	subi.b	#$40,d1
 shima_uds:
@@ -234,7 +234,7 @@ shima_wt:
 	rts
 shima_up:
 	subq.w	#2,shima.yposi_m(a0)
-	move.w	yposi_mm(a0),d0
+	move.w	shima.yposi_mm(a0),d0
 	subi.w	#$200,d0
 	cmp.w	shima.yposi_m(a0),d0
 	bne.b	?end
@@ -250,7 +250,7 @@ shima_up:
 ;	ext.w	d1
 ;	add.w	d1,d0
 ;	move.w	d0,xposi(a0)
-;	move.w	yposi_mm(a0),d0
+;	move.w	shima.yposi_mm(a0),d0
 ;	move.b	direc(a0),d1
 ;	subi.b	#$40,d1
 ;	ext.w	d1
@@ -265,7 +265,7 @@ shima_up:
 ;	ext.w	d1
 ;	add.w	d1,d0
 ;	move.w	d0,xposi(a0)
-;	move.w	yposi_mm(a0),d0
+;	move.w	shima.yposi_mm(a0),d0
 ;	move.b	direc(a0),d1
 ;	subi.b	#$40,d1
 ;	ext.w	d1
@@ -274,7 +274,7 @@ shima_up:
 ;	bra.w	shimakindsub
 ;					@
 shima2_ud:
-	move.w	yposi_mm(a0),d0
+	move.w	shima.yposi_mm(a0),d0
 	move.b	direc(a0),d1
 	subi.b	#$40,d1
 	ext.w	d1

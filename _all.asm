@@ -55,6 +55,7 @@
 	include	ARUMA.ASM	; Roller object
 	include	KAGEB.ASM	; GHZ solid wall sprite object
 	include	FIRE.ASM	; Fireball spawner object, fireball object, SBZ flamethrower object
+	include	FBLOCK.ASM	; MZ bricks object
 
 ;	Placeholder externs
 asettbl:	; ACTTBL.ASM
@@ -100,7 +101,6 @@ ben:		; ETCSPR.ASM
 bou:		; ETCSPR.ASM
 hashira:	; ETCSPR.ASM
 scoli:		; ETCSPR.ASM
-fblock:		; FBLOCK.ASM
 scdcnv:		; FCOL.ASM
 fetama:		; FETAMA.ASM
 fetamapat:	; FETAMA.ASM
