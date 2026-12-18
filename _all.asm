@@ -38,6 +38,7 @@
 	include	ITEM.ASM	; Monitor objects
 	include	ADVASP.ASM	; Title screen objects
 	include	FISH.ASM	; Chopper object, Jaws object
+	include	MOGURA.ASM	; Burrobot object
 
 ;	Placeholder externs
 action:		; ACTION.ASM
