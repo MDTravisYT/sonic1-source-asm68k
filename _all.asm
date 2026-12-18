@@ -36,6 +36,7 @@
 	include	HACHI.ASM	; Buzz Bomber object, Buzz Bomber & Newtron bullet object
 	include	RING.ASM	; Static ring object, lost ring object, big ring object, big ring flash object
 	include	ITEM.ASM	; Monitor objects
+	include	ADVASP.ASM	; Title screen objects
 
 ;	Placeholder externs
 action:		; ACTION.ASM
@@ -48,7 +49,6 @@ speedset:	; ACTION.ASM
 speedset2:	; ACTION.ASM
 actsetchk:	; ACTSET.ASM
 actwkchk:	; ACTSET.ASM
-patchg:		; ADVASP.ASM
 divdevtbl:	; DEVTBL.ASM
 mapinittbl:	; DEVTBL.ASM
 emycol_d:	; DIRCOL.ASM
