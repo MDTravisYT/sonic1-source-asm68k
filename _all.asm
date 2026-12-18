@@ -42,6 +42,7 @@
 	include	YUKA.ASM	; MZ large grass platforms, fireballs that sit on the grass
 	include	OCHI.ASM	; MZ tall grass platform
 	include	TURI.ASM	; MZ spiked crushers
+	include	SWITCH2.ASM	; Switch object code
 
 ;	Placeholder externs
 action:		; ACTION.ASM
