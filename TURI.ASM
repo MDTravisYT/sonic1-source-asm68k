@@ -9,7 +9,7 @@
 ;	.extern	playdieset,soundset
 
 turi.yposi_m	equ	$30
-ylength		equ	$32
+turi.ylength	equ	$32
 ylength_m	equ	$34
 turi_flag	equ	$36
 turi_timer	equ	$38
@@ -55,7 +55,7 @@ turiinit:
 	move.w	turiinittbl2(pc,d0.w),d2
 	tst.w	d0
 	bne.b	?jump00
-	move.w	d2,ylength(a0)
+	move.w	d2,turi.ylength(a0)
 ?jump00:
 	lea	turiinittbl,a2
 	movea.l	a0,a1
@@ -121,7 +121,7 @@ turimove:
 	bsr.w	atariridesub
 	btst.b	#cd_rideon,cddat(a0)
 	beq.b	?jump
-	cmpi.b	#$10,ylength(a0)
+	cmpi.b	#$10,turi.ylength(a0)
 	bcc.b	?jump
 	movea.l	a0,a2
 	lea	playerwk,a0
@@ -135,14 +135,14 @@ turimove4:
 	bset.b	#af_sprvsize,actflg(a0)
 *kusari
 	move.l	turi.actwkadr(a0),a1
-	move.b	ylength(a1),d0		*$00~$70
+	move.b	turi.ylength(a1),d0		*$00~$70
 	lsr.b	#5,d0
 	addq.b	#3,d0
 	move.b	d0,patno(a0)
 turimove2:
 	move.l	turi.actwkadr(a0),a1
 	moveq	#0,d0
-	move.b	ylength(a1),d0
+	move.b	turi.ylength(a1),d0
 	add.w	turi.yposi_m(a0),d0
 	move.w	d0,yposi(a0)
 turimove3:
@@ -182,10 +182,10 @@ turi_swi:
 	beq.b	?jump3
 	tst.w	rideposi
 	bpl.b	?jump1
-	cmpi.b	#$10,ylength(a0)
+	cmpi.b	#$10,turi.ylength(a0)
 	beq.b	?jump2
 ?jump1:
-	tst.w	ylength(a0)
+	tst.w	turi.ylength(a0)
 	beq.b	?jump2
 	move.b	systemtimer+3,d0
 	andi.b	#$0f,d0
@@ -195,22 +195,22 @@ turi_swi:
 	move.w	#$c7,d0
 	jsr	soundset
 ?jump_sd:
-	sub.w	#$080,ylength(a0)
+	sub.w	#$080,turi.ylength(a0)
 	bcc.b	?end
-	move.w	#$000,ylength(a0)
+	move.w	#$000,turi.ylength(a0)
 ?jump2:
 	move.w	#0,yspeed(a0)
 	bra.b	?end
 ?jump3:
 	move.w	ylength_m(a0),d1
-	cmp.w	ylength(a0),d1
+	cmp.w	turi.ylength(a0),d1
 	beq.b	?end
 	move.w	yspeed(a0),d0
 	addi.w	#$70,yspeed(a0)
-	add.w	d0,ylength(a0)
-	cmp.w	ylength(a0),d1
+	add.w	d0,turi.ylength(a0)
+	cmp.w	turi.ylength(a0),d1
 	bhi.b	?end
-	move.w	d1,ylength(a0)
+	move.w	d1,turi.ylength(a0)
 	move.w	#0,yspeed(a0)
 	tst.b	actflg(a0)
 	bpl.b	?end
@@ -219,7 +219,7 @@ turi_swi:
 ?end:
 turikindsub:
 	moveq	#0,d0
-	move.b	ylength(a0),d0
+	move.b	turi.ylength(a0),d0
 	add.w	turi.yposi_m(a0),d0
 	move.w	d0,yposi(a0)
 	rts
@@ -239,22 +239,22 @@ turi_tim:
 	move.w	#$c7,d0
 	jsr	soundset
 ?jump_sd:
-	sub.w	#$080,ylength(a0)
+	sub.w	#$080,turi.ylength(a0)
 	bcc.b	?end
-	move.w	#$000,ylength(a0)
+	move.w	#$000,turi.ylength(a0)
 	move.w	#0,yspeed(a0)
 	move.w	#0,turi_flag(a0)
 	bra.b	?end
 ?jump2:
 	move.w	ylength_m(a0),d1
-	cmp.w	ylength(a0),d1
+	cmp.w	turi.ylength(a0),d1
 	beq.b	?end
 	move.w	yspeed(a0),d0
 	addi.w	#$70,yspeed(a0)
-	add.w	d0,ylength(a0)
-	cmp.w	ylength(a0),d1
+	add.w	d0,turi.ylength(a0)
+	cmp.w	turi.ylength(a0),d1
 	bhi.b	?end
-	move.w	d1,ylength(a0)
+	move.w	d1,turi.ylength(a0)
 	move.w	#0,yspeed(a0)
 	move.w	#1,turi_flag(a0)
 	move.w	#1*60,turi_timer(a0)

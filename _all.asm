@@ -44,7 +44,8 @@
 	include	TURI.ASM	; MZ spiked crushers
 	include	SWITCH2.ASM	; Switch object
 	include	BOX.ASM		; MZ pushable blocks
-	include	ZONE.ASM	; Title card, game over card, and results card objects code
+	include	ZONE.ASM	; Title card, game over card, and results card objects
+	include	TOGE.ASM	; Spikes object
 
 ;	Placeholder externs
 action:		; ACTION.ASM
@@ -59,6 +60,7 @@ speedset2:	; ACTION.ASM
 actsetchk:	; ACTSET.ASM
 actwkchk:	; ACTSET.ASM
 actwkchk2:	; ACTSET.ASM
+playdamageset:	; COLI.ASM
 playdieset:	; COLI.ASM
 divdevtbl:	; DEVTBL.ASM
 mapinittbl:	; DEVTBL.ASM
