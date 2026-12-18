@@ -9,23 +9,20 @@
 	; ^ Includes ICD_BLK4.PRG (System initialization library)
 	; ^ Includes MDICE.ASM (Exception handler)
 	include	INT.ASM		; VBlank and HBlank interrupt handlers
+	include	IO.ASM		; Misc. functions like joypads, VDP setups, and decompression
 	
 ;	Placeholder externs
-vdpinit:
-soundinit:
-ioinit:
-logo:
-adva:
-game:
-spgame:
-continue:
-ending:
-enddemo:
-swread:
-scrollwrtadva:
-bitdevi2:
-scrollwrt:
-efectwrt:
-scoreset:
-bitdevi:
-spbgcnt:
+logo:		; LOGO.ASM
+adva:		; ADVA.ASM
+game:		; GAME.ASM
+spgame:		; SPGAME.ASM
+continue:	; CONT.ASM
+ending:		; ENDING.ASM
+enddemo:	; ENDDEMO.ASM
+scrollwrtadva:	; SCROLL.ASM
+scrollwrt:	; SCROLL.ASM
+efectwrt:	; EFECT.ASM
+scoreset:	; SCORE.ASM
+spbgcnt:	; SPGAME.ASM
+sync:		; ETC.ASM
+divdevtbl:	; DEVTBL.ASM

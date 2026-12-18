@@ -117,9 +117,9 @@ memclr	macro	xx,yy
 	lea	xx,a1
 	moveq	#0,d0
 	move.w	#yy,d1
-loop	defl	$
+.loop\@:
 	move.l	d0,(a1)+
-	dbra	d1,loop
+	dbra	d1,.loop\@
 	endm
 
 ;-------------------------------------------------------
@@ -198,14 +198,14 @@ filldma	macro	xx,yy,zz,nn
 	ifeq (nn=2)
 	move.w	#($80+15)*256+nn,(a5)
 	endif
-	move.l	#(($80+20)*$100+(.high.(yy-1)))*$10000+($80+19)*$100+((yy-1).and.$ff),(a5)
+	move.l	#$94009300|((((\yy)-1)&$FF00)<<8)|(((\yy)-1)&$FF),(a5)
 	move.w	#($80+23)*$100+%10000000,(a5)
-	move.l	#($4000.or.($3fff.and.xx))*$10000+($80.or.((xx).shr.14)),(a5)
+	move.l	#$40000080+(((\xx)&$3FFF)<<16)+(((\xx)&$C000)>>14),(a5)
 	move.w	#zz,vdp_data
-loop	defl	$
+.loop\@:
 	move.w	(a5),d1
 	btst.l	#1,d1
-	bne.b	loop
+	bne.b	.loop\@
 	ifeq (nn=2)
 	move.w	#($80+15)*256+2,(a5)
 	endif
