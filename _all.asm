@@ -29,6 +29,7 @@
 	include	BREAK.ASM	; GHZ collapsing ledge object and MZ/SBZ collapsing floors
 	include	BGSPR.ASM	; Decorative sprite objects (GHZ bridge stump and SLZ fireball launcher)
 	include	SWITCH.ASM	; Hidden GHZ floor switch code (Unused)
+	include	DOOR.ASM	; SBZ vertical door, simplified solid object collision routine
 
 ;	Placeholder externs
 action:		; ACTION.ASM
@@ -53,6 +54,7 @@ patchgmain:	; PLAYER.ASM
 jumpcolsub:	; PLAYER.ASM
 playwrt:	; PLAYER.ASM
 awasintbl:	; PLAYSUB.ASM
+atariridesub:	; RIDECHK.ASM
 playload:	; SAVE.ASM
 contwrt:	; SCORE.ASM
 scoreinit:	; SCORE.ASM
