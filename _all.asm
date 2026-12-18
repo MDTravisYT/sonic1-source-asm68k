@@ -67,6 +67,7 @@
 	include	BRYUKA.ASM	; Smashable MZ block
 	include	DAI.ASM		; MZ/LZ/SBZ moving blocks
 	include	BAT.ASM		; Batbrain object
+	include	DAI2.ASM	; SYZ/SLZ floating blocks, LZ door blocks
 
 ;	Placeholder externs
 asettbl:	; ACTTBL.ASM
@@ -91,7 +92,6 @@ bten:		; BTEN.ASM
 piston:		; B7ETC.ASM
 playdamageset:	; COLI.ASM
 playdieset:	; COLI.ASM
-dai2:		; DAI2.ASM
 dai3:		; DAI3.ASM
 dai4:		; DAI4.ASM
 divdevtbl:	; DEVTBL.ASM
