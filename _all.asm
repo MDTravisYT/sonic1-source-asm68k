@@ -37,6 +37,7 @@
 	include	RING.ASM	; Static ring object, lost ring object, big ring object, big ring flash object
 	include	ITEM.ASM	; Monitor objects
 	include	ADVASP.ASM	; Title screen objects
+	include	FISH.ASM	; Chopper object, Jaws object
 
 ;	Placeholder externs
 action:		; ACTION.ASM
