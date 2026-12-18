@@ -205,7 +205,7 @@ endboss_move2:
 	lea	actwk20,a1
 	moveq	#6-1,d1
 ?loop:
-	move.b	d0,dirspeed(a1)
+	move.b	d0,enddemo.dirspeed(a1)
 	move.w	d0,d2
 	asl.w	#3,d2
 	add.b	d2,direc(a1)
@@ -239,7 +239,7 @@ endbosschg2:
 hposi_m		equ	$38
 vposi_m		equ	$3a
 length		equ	$3c
-dirspeed	equ	$3e
+enddemo.dirspeed	equ	$3e
 *------------------------------------------------------------------------------
 edchaos2:
 	moveq	#0,d0
@@ -292,14 +292,14 @@ edchaos2init:
 	lea	actwide(a1),a1
 	dbra	d1,?loop
 edchaos2move:
-	tst.w	dirspeed(a0)
+	tst.w	enddemo.dirspeed(a0)
 	beq.b	?end
 	tst.b	pattim(a0)
 	beq.b	?jump
 	subq.b	#1,pattim(a0)
 	bne.b	?jump1
 ?jump:
-	move.w	dirspeed(a0),d0
+	move.w	enddemo.dirspeed(a0),d0
 	add.w	d0,direc(a0)
 ?jump1:
 	move.b	direc(a0),d0
@@ -307,7 +307,7 @@ edchaos2move:
 	cmpi.b	#$80,d0
 	bne.b	?jump3
 ?jump2:
-	clr.w	dirspeed(a0)
+	clr.w	enddemo.dirspeed(a0)
 	move.b	pattimm(a0),pattim(a0)
 ?jump3:
 	jsr	sinset

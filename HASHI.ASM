@@ -9,7 +9,7 @@
 ;	.extern	actionsub,actwkchk,jumpcolsub
 
 hashi.yposi_m	equ	$3c
-rideon_time	equ	$3e
+hashi.rideon_time	equ	$3e
 rideon_no	equ	$3f
 hashisuu	equ	userflag
 
@@ -87,9 +87,9 @@ hashiinit:
 ?worknai:
 hashimove:
 	bsr.b	?sub
-	tst.b	rideon_time(a0)
+	tst.b	hashi.rideon_time(a0)
 	beq.b	?jump2
-	subq.b	#4,rideon_time(a0)
+	subq.b	#4,hashi.rideon_time(a0)
 	bsr.w	hashiposiset
 ?jump2:
 	bsr.w	actionsub
@@ -234,10 +234,10 @@ hashiride:
 	bcc.b	?end
 	lsr.w	#4,d0
 	move.b	d0,rideon_no(a0)
-	move.b	rideon_time(a0),d0
+	move.b	hashi.rideon_time(a0),d0
 	cmpi.b	#$40,d0
 	beq.b	?jump2
-	addq.b	#4,rideon_time(a0)
+	addq.b	#4,hashi.rideon_time(a0)
 ?jump2:
 	bsr.w	hashiposiset
 	bsr.w	hashirideplayset
@@ -282,7 +282,7 @@ hashirideplayset:
 	rts
 
 hashiposiset:
-	move.b	rideon_time(a0),d0
+	move.b	hashi.rideon_time(a0),d0
 	bsr.w	sinset
 	move.w	d0,d4
 	lea	hashitbl2,a4
@@ -553,7 +553,7 @@ hashisp3:
 ;	bset.b	#cd_rideon,cddat(a1)
 ;
 ;	move.w	#$0000,xspeed(a0)
-;	move.w	#$0000,rideon_time(a0)
+;	move.w	#$0000,hashi.rideon_time(a0)
 ;	addq.b	#word,r_no0(a0)
 ;?end:
 ;	rts
@@ -572,10 +572,10 @@ hashisp3:
 ;	bcc.b	?jump
 ;	lsr.w	#4,d0
 ;	move.b	d0,rideon_no(a0)
-;	move.b	rideon_time(a0),d0
+;	move.b	hashi.rideon_time(a0),d0
 ;	cmpi.b	#$40,d0
 ;	beq.b	?jump2
-;	addq.b	#4,rideon_time(a0)
+;	addq.b	#4,hashi.rideon_time(a0)
 ;?jump2:
 ;	bsr.w	hashiposiset
 ;	bsr.w	hashirideplayset

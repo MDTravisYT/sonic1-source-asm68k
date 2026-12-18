@@ -26,6 +26,7 @@
 	include	BURANKO.ASM	; - Swinging platforms/spike balls
 				; - Moving player on platform object code
 	include	THASHI.ASM	; GHZ roating spike log
+	include	SHIMA.ASM	; Basic top solid platform object
 
 ;	Placeholder externs
 action:		; ACTION.ASM

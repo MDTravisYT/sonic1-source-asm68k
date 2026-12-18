@@ -326,7 +326,7 @@ endplchg2:
 ending.xposi_m	equ	$38
 ending.yposi_m	equ	$3a
 length		equ	$3c
-dirspeed	equ	$3e
+ending.dirspeed	equ	$3e
 *------------------------------------------------------------------------------
 edchaos:
 	moveq	#0,d0
@@ -367,7 +367,7 @@ edchaosinit:
 	dbra	d1,?loop
 ?worknai:
 edchaosmove:
-	move.w	dirspeed(a0),d0
+	move.w	ending.dirspeed(a0),d0
 	add.w	d0,direc(a0)
 	move.b	direc(a0),d0
 	jsr	sinset
@@ -385,9 +385,9 @@ edchaosmove:
 	beq.b	?jump2
 	addi.w	#$20,length(a0)
 ?jump2:
-	cmpi.w	#$2000,dirspeed(a0)
+	cmpi.w	#$2000,ending.dirspeed(a0)
 	beq.b	?jump3
-	addi.w	#$20,dirspeed(a0)
+	addi.w	#$20,ending.dirspeed(a0)
 ?jump3:
 	cmpi.w	#$140,ending.yposi_m(a0)
 	beq.b	?jump4

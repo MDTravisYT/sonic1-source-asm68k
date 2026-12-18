@@ -12,7 +12,7 @@ buranko.yposi_m	equ	$38
 buranko.xposi_m	equ	$3a
 length		equ	$3c
 buranko_flag	equ	$3d
-dirspeed	equ	$3e
+buranko.dirspeed	equ	$3e
 kusarisuu	equ	userflag
 
 *	globals	on
@@ -110,7 +110,7 @@ burankoinit:
 	andi.w	#$007f,d5
 	move.b	d5,(a2)+
 	move.w	#$4080,direc(a0)
-	move.w	#-$200,dirspeed(a0)
+	move.w	#-$200,buranko.dirspeed(a0)
 
 	move.w	(sp)+,d1
 	btst.l	#4,d1
@@ -188,9 +188,9 @@ burankoposiset1:
 burankoposiset:
 	tst.b	buranko_flag(a0)
 	bne.b	?jump
-	move.w	dirspeed(a0),d0
+	move.w	buranko.dirspeed(a0),d0
 	addi.w	#$0008,d0
-	move.w	d0,dirspeed(a0)
+	move.w	d0,buranko.dirspeed(a0)
 	add.w	d0,direc(a0)
 	cmpi.w	#$200,d0
 	bne.b	?jump2
@@ -199,9 +199,9 @@ burankoposiset:
 	move.b	#1,buranko_flag(a0)
 	bra.b	?jump2
 ?jump:
-	move.w	dirspeed(a0),d0
+	move.w	buranko.dirspeed(a0),d0
 	subi.w	#$0008,d0
-	move.w	d0,dirspeed(a0)
+	move.w	d0,buranko.dirspeed(a0)
 	add.w	d0,direc(a0)
 	cmpi.w	#-$200,d0
 	bne.b	?jump2
