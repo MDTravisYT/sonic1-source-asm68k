@@ -58,6 +58,7 @@
 	include	FBLOCK.ASM	; MZ bricks object
 	include	SIGNAL.ASM	; SYZ lamp display object
 	include	BOBIN.ASM	; Bumper object
+	include	GOLE.ASM	; Signpost object
 
 ;	Placeholder externs
 asettbl:	; ACTTBL.ASM
@@ -106,7 +107,6 @@ scdcnv:		; FCOL.ASM
 fetama:		; FETAMA.ASM
 fetamapat:	; FETAMA.ASM
 fun:		; FUN.ASM
-gole:		; GOLE.ASM
 haguruma:	; HAGURUMA.ASM
 imo:		; IMO.ASM
 kassya:		; KASSYA.ASM
