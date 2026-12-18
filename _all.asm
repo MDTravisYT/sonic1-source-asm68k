@@ -65,6 +65,7 @@
 	include	YADO.ASM	; Yadrin object
 	include	RIDECHK.ASM	; Solid object collision routine
 	include	BRYUKA.ASM	; Smashable MZ block
+	include	DAI.ASM		; MZ/LZ/SBZ moving blocks
 
 ;	Placeholder externs
 asettbl:	; ACTTBL.ASM
@@ -90,7 +91,6 @@ bten:		; BTEN.ASM
 piston:		; B7ETC.ASM
 playdamageset:	; COLI.ASM
 playdieset:	; COLI.ASM
-dai:		; DAI.ASM
 dai2:		; DAI2.ASM
 dai3:		; DAI3.ASM
 dai4:		; DAI4.ASM
