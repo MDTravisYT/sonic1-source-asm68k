@@ -19,16 +19,16 @@
 	include	CONT.ASM	; Continue screen
 	include	ENDING.ASM	; Ending cutscene game mode
 	include	ENDDEMO.ASM	; Credits game mode
-	include	SCROLL.ASM	; Level sizes, parallax, camera code
-	include	SCRCHK.ASM	; Level events code
-	include	HASHI.ASM	; GHZ bridge object, general platform object floor collision code
-	include	BURANKO.ASM	; Swinging platforms/spike balls, Moving player on platform object code
+	include	SCROLL.ASM	; Level sizes, parallax, camera
+	include	SCRCHK.ASM	; Level events
+	include	HASHI.ASM	; GHZ bridge object, general platform object floor collision
+	include	BURANKO.ASM	; Swinging platforms/spike balls, Moving player on platform object
 	include	THASHI.ASM	; GHZ roating spike log
 	include	SHIMA.ASM	; Basic top solid platform object
 	include	BALL.ASM	; Scrapped rolling ball obstacle in GHZ
 	include	BREAK.ASM	; GHZ collapsing ledge object and MZ/SBZ collapsing floors
 	include	BGSPR.ASM	; Decorative sprite objects (GHZ bridge stump and SLZ fireball launcher)
-	include	SWITCH.ASM	; Hidden GHZ floor switch code (Unused)
+	include	SWITCH.ASM	; Hidden GHZ floor switch (Unused)
 	include	DOOR.ASM	; SBZ vertical door, simplified solid object collision routine
 	include	BUTA.ASM	; Ball Hog object, explosions object
 	include	FRIEND.ASM	; Critter object, points object
@@ -39,6 +39,7 @@
 	include	ADVASP.ASM	; Title screen objects
 	include	FISH.ASM	; Chopper object, Jaws object
 	include	MOGURA.ASM	; Burrobot object
+	include	YUKA.ASM	; MZ large grass platforms, fireballs that sit on the grass
 
 ;	Placeholder externs
 action:		; ACTION.ASM
@@ -51,6 +52,7 @@ speedset:	; ACTION.ASM
 speedset2:	; ACTION.ASM
 actsetchk:	; ACTSET.ASM
 actwkchk:	; ACTSET.ASM
+actwkchk2:	; ACTSET.ASM
 divdevtbl:	; DEVTBL.ASM
 mapinittbl:	; DEVTBL.ASM
 emycol_d:	; DIRCOL.ASM
@@ -64,6 +66,7 @@ patchgmain:	; PLAYER.ASM
 jumpcolsub:	; PLAYER.ASM
 playwrt:	; PLAYER.ASM
 awasintbl:	; PLAYSUB.ASM
+atariridechk_t:	; RIDECHK.ASM
 atariridesub:	; RIDECHK.ASM
 playload:	; SAVE.ASM
 contwrt:	; SCORE.ASM
