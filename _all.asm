@@ -17,6 +17,7 @@
 	include	GAME.ASM	; Level game mode
 	include	SPGAME.ASM	; Special Stage game mode
 	include	CONT.ASM	; Continue screen
+	include	ENDING.ASM	; Ending cutscene game mode
 
 ;	Placeholder externs
 action:		; ACTION.ASM
@@ -38,7 +39,6 @@ end4demo:	; ENDDEMO.ASM
 end5demo:	; ENDDEMO.ASM
 end6demo:	; ENDDEMO.ASM
 end7demo:	; ENDDEMO.ASM
-ending:		; ENDING.ASM
 scdcnv:		; FCOL.ASM
 patchgmain:	; PLAYER.ASM
 playwrt:	; PLAYER.ASM
@@ -63,6 +63,7 @@ zone5scd:	; ZONESCD.LIB
 zone6scd:	; ZONESCD.LIB
 
 spawamap:	; DATA/AWACG.ASM
+endhanacg:	; DATA/ENDCG.ASM
 staffcg:	; DATA/ENDCG.ASM
 contcg:		; DATA/ETCCG.ASM
 sdsoniccg:	; DATA/ETCCG.ASM
