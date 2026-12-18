@@ -66,12 +66,12 @@
 	include	RIDECHK.ASM	; Solid object collision routine
 	include	BRYUKA.ASM	; Smashable MZ block
 	include	DAI.ASM		; MZ/LZ/SBZ moving blocks
+	include	BAT.ASM		; Batbrain object
 
 ;	Placeholder externs
 asettbl:	; ACTTBL.ASM
 awa:		; AWA.ASM
 baria:		; BARIA.ASM
-bat:		; BAT.ASM
 belt:		; BELT.ASM
 beltc:		; BELTC.ASM
 brobo:		; BROBO.ASM
