@@ -59,6 +59,7 @@
 	include	SIGNAL.ASM	; SYZ lamp display object
 	include	BOBIN.ASM	; Bumper object
 	include	GOLE.ASM	; Signpost object
+	include	YOGAN.ASM	; MZ lava geyser spawner, MZ lava geyser, MZ lava wall, MZ lava tag
 
 ;	Placeholder externs
 asettbl:	; ACTTBL.ASM
@@ -152,10 +153,6 @@ usa:		; USA.ASM
 water:		; WATER.ASM (also defined in ACT.ASM, which is uncompiled)
 yado:		; YADO.ASM
 yari:		; YARI.ASM
-myogan:		; YOGAN.ASM
-yogan:		; YOGAN.ASM
-yoganc:		; YOGAN.ASM
-yogan2:		; YOGAN.ASM
 yukae:		; YUKAE.ASM
 yukai:		; YUKAI.ASM
 zone1scd:	; ZONESCD.LIB
