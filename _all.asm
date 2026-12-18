@@ -70,6 +70,7 @@
 	include	DAI2.ASM	; SYZ/SLZ floating blocks, LZ door blocks
 	include	TEKYU.ASM	; SYZ/LZ small spiked balls on chain
 	include	FETAMA.ASM	; SYZ large spiked ball
+	include	ELEV.ASM	; SYZ large moving blocks (elevators)
 
 ;	Placeholder externs
 asettbl:	; ACTTBL.ASM
@@ -105,7 +106,6 @@ emycol_r:	; DIRCOL.ASM
 emycol_u:	; DIRCOL.ASM
 efectwrt:	; EFECT.ASM
 ele:		; ELE.ASM
-elev:		; ELEV.ASM
 ben:		; ETCSPR.ASM
 bou:		; ETCSPR.ASM
 hashira:	; ETCSPR.ASM
