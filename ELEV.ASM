@@ -10,9 +10,9 @@
 elev.yposi_m	equ	$30
 elev.xposi_m	equ	$32
 elev.length	equ	$34
-lenspeed	equ	$38
-lenflag		equ	$3a
-length_m	equ	$3c
+elev.lenspeed	equ	$38
+elev.lenflag	equ	$3a
+elev.length_m	equ	$3c
 elevtimer	equ	$3c
 elevtimer_m	equ	$3e
 
@@ -72,7 +72,7 @@ elevinit:
 	lea	elevinittbl2(pc,d0.w),a2
 	move.b	(a2)+,d0
 	lsl.w	#2,d0		* *8/2
-	move.w	d0,length_m(a0)
+	move.w	d0,elev.length_m(a0)
 	move.b	(a2)+,userflag(a0)
 	move.l	#elevpat,patbase(a0)
 *	move.w	#$4480,sproffset(a0)
@@ -179,8 +179,8 @@ elev_up:
 ?jump2:
 	bra.w	frameout
 elevsub:
-	move.w	lenspeed(a0),d0
-	tst.b	lenflag(a0)
+	move.w	elev.lenspeed(a0),d0
+	tst.b	elev.lenflag(a0)
 	bne.b	?jump2
 	cmpi.w	#$800,d0
 	bcc.b	?jump3
@@ -191,16 +191,16 @@ elevsub:
 	beq.b	?jump3
 	subi.w	#16,d0
 ?jump3:
-	move.w	d0,lenspeed(a0)
+	move.w	d0,elev.lenspeed(a0)
 	ext.l	d0
 	asl.l	#8,d0
 	add.l	elev.length(a0),d0
 	move.l	d0,elev.length(a0)
 	swap	d0
-	move.w	length_m(a0),d2
+	move.w	elev.length_m(a0),d2
 	cmp.w	d2,d0
 	bls.b	?jump4
-	move.b	#1,lenflag(a0)
+	move.b	#1,elev.lenflag(a0)
 ?jump4:
 	add.w	d2,d2
 	cmp.w	d2,d0

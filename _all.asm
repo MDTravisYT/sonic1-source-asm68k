@@ -71,6 +71,7 @@
 	include	TEKYU.ASM	; SYZ/LZ small spiked balls on chain
 	include	FETAMA.ASM	; SYZ large spiked ball
 	include	ELEV.ASM	; SYZ large moving blocks (elevators)
+	include	PEDAL.ASM	; SYZ circling platforms
 
 ;	Placeholder externs
 asettbl:	; ACTTBL.ASM
@@ -123,7 +124,6 @@ mawaru:		; MAWARU.ASM
 mizu:		; MIZU.ASM
 noko:		; NOKO.ASM
 pata:		; PATA.ASM
-pedal:		; PEDAL.ASM
 jumpcolsub:	; PLAYER.ASM
 patchgmain:	; PLAYER.ASM
 playwrt:	; PLAYER.ASM
