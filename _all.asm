@@ -28,6 +28,7 @@
 	include	BALL.ASM	; Scrapped rolling ball obstacle in GHZ
 	include	BREAK.ASM	; GHZ collapsing ledge object and MZ/SBZ collapsing floors
 	include	BGSPR.ASM	; Decorative sprite objects (GHZ bridge stump and SLZ fireball launcher)
+	include	SWITCH.ASM	; Hidden GHZ floor switch code (Unused)
 
 ;	Placeholder externs
 action:		; ACTION.ASM
