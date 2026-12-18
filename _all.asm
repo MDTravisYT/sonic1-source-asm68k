@@ -34,6 +34,7 @@
 	include	FRIEND.ASM	; Critter object, points object
 	include	KANI.ASM	; Crabmeat object
 	include	HACHI.ASM	; Buzz Bomber object, Buzz Bomber & Newtron bullet object
+	include	RING.ASM	; Static ring object, lost ring object, big ring object, big ring flash object
 
 ;	Placeholder externs
 action:		; ACTION.ASM

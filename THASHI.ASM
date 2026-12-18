@@ -7,7 +7,7 @@
 ;	.extern	frameout,frameout2,speedset2,sinset
 ;	.extern	actionsub,actwkchk,rideonchk2,ridechk2	*,hashirideplayset
 
-patno_m		equ	$3e
+thashi.patno_m	equ	$3e
 rideon_no	equ	$3f
 thashisuu	equ	userflag
 
@@ -69,13 +69,13 @@ thashiinit:
 	move.b	#af_scra,actflg(a1)
 	move.b	#3,sprpri(a1)
 	move.b	#$10/2,sprhsize(a1)
-	move.b	d6,patno_m(a1)
+	move.b	d6,thashi.patno_m(a1)
 	addq.b	#1,d6
 	andi.b	#7,d6
 	addi.w	#$10,d3
 	cmp.w	xposi(a0),d3
 	bne.b	?jump
-	move.b	d6,patno_m(a0)
+	move.b	d6,thashi.patno_m(a0)
 	addq.b	#1,d6
 	andi.b	#7,d6
 	addi.w	#$10,d3
@@ -119,7 +119,7 @@ thashiride:
 thashipatchg:
 	move.b	sys_patno,d0
 	move.b	#0,colino(a0)
-	add.b	patno_m(a0),d0
+	add.b	thashi.patno_m(a0),d0
 	andi.b	#7,d0
 	move.b	d0,patno(a0)
 	bne.b	?end
