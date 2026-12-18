@@ -43,6 +43,7 @@
 	include	OCHI.ASM	; MZ tall grass platform
 	include	TURI.ASM	; MZ spiked crushers
 	include	SWITCH2.ASM	; Switch object code
+	include	BOX.ASM		; MZ pushable blocks
 
 ;	Placeholder externs
 action:		; ACTION.ASM
@@ -51,6 +52,7 @@ actionsub2:	; ACTION.ASM
 frameout:	; ACTION.ASM
 frameout2:	; ACTION.ASM
 patset:		; ACTION.ASM
+scronchk2:	; ACTION.ASM
 speedset:	; ACTION.ASM
 speedset2:	; ACTION.ASM
 actsetchk:	; ACTSET.ASM
@@ -61,6 +63,8 @@ divdevtbl:	; DEVTBL.ASM
 mapinittbl:	; DEVTBL.ASM
 emycol_d:	; DIRCOL.ASM
 emycol_d2:	; DIRCOL.ASM
+emycol_l:	; DIRCOL.ASM
+emycol_r:	; DIRCOL.ASM
 efectwrt:	; EFECT.ASM
 scdcnv:		; FCOL.ASM
 fetamapat:	; FETAMA.ASM

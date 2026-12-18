@@ -10,7 +10,7 @@
 ;	.extern	actwkchk,emycol_d,soundset,random,frameoutchk
 
 friend_no	equ	$30	;2
-xspeed_m	equ	$32	;2
+friend.xspeed_m	equ	$32	;2
 yspeed_m	equ	$34	;2
 runaway_tm	equ	$36	;2	see masin.asm
 
@@ -128,7 +128,7 @@ usagiinit:
 		add.w	d0,d0		;*2
 		move.l	endmap(pc,d0.w),patbase(a0)
 		lea	endspdtbl(pc),a1
-		move.w	(a1,d0.w),xspeed_m(a0)		;
+		move.w	(a1,d0.w),friend.xspeed_m(a0)		;
 		move.w	(a1,d0.w),xspeed(a0)		;スピードを
 		move.w	+2(a1,d0.w),yspeed_m(a0)	;設定。
 		move.w	+2(a1,d0.w),yspeed(a0)	;
@@ -156,7 +156,7 @@ usagiinit:
 	lsl.w	#3,d0				;各動物ごとのステータスをセット
 	lea	friendtbl(pc),a1		;
 	adda.w	d0,a1				;
-	move.w	(a1)+,xspeed_m(a0)		;
+	move.w	(a1)+,friend.xspeed_m(a0)		;
 	move.w	(a1)+,yspeed_m(a0)		;
 	move.l	(a1)+,patbase(a0)		;
 	move.w	#$0580,sproffset(a0)		;
@@ -201,7 +201,7 @@ usagimove:	;落下中の判定
 	bpl.b	usagimove_e
 	add.w	d1,yposi(a0)
 usagisub:	;落下終了。
-	move.w	xspeed_m(a0),xspeed(a0)	;移動スピードをセット。
+	move.w	friend.xspeed_m(a0),xspeed(a0)	;移動スピードをセット。
 	move.w	yspeed_m(a0),yspeed(a0)	;
 	move.b	#1,patno(a0)		;
 	move.b	friend_no(a0),d0	;
@@ -302,7 +302,7 @@ endfleky_00:	;$0a+00	通常のフリッキー
 endfleky_01:	;$0a+01	行ったり来たりのフリッキー
 		bsr	where_is_sonic
 		bcc.s	?wait
-		move.w	xspeed_m(a0),xspeed(a0)
+		move.w	friend.xspeed_m(a0),xspeed(a0)
 		move.w	yspeed_m(a0),yspeed(a0)
 		move.b	#word*7,r_no0(a0)
 		bra	usagimove7		;フリッキー
@@ -313,7 +313,7 @@ endfleky_02:	;$0a+02	垂直ジャンプ。フリッキー
 		bsr	where_is_sonic
 		bpl.s	?jump2
 		clr.w	xspeed(a0)
-		clr.w	xspeed_m(a0)
+		clr.w	friend.xspeed_m(a0)
 		bsr.w	speedset2		;自由落下をしない。
 		addi.w	#$0018,yspeed(a0)	;ゆっくり自由落下をさせる。
 		bsr	vjump_common
@@ -329,7 +329,7 @@ endfleky_02:	;$0a+02	垂直ジャンプ。フリッキー
 endusagi_00:	;$0a+03	２回ジャンプのウサギ
 		bsr	where_is_sonic
 		bpl.s	xjump
-		move.w	xspeed_m(a0),xspeed(a0)
+		move.w	friend.xspeed_m(a0),xspeed(a0)
 		move.w	yspeed_m(a0),yspeed(a0)
 		move.b	#word*2,r_no0(a0)
 		bra	usagimove2
@@ -360,7 +360,7 @@ endazarashi:	;$0a+08	垂直ジャンプのアザラシ
 		bsr	where_is_sonic
 		bpl.s	?jump
 		clr.w	xspeed(a0)
-		clr.w	xspeed_m(a0)
+		clr.w	friend.xspeed_m(a0)
 		bsr.w	speedset	
 		bsr	vjump_common
 		bsr	look_sonic
