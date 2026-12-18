@@ -9,7 +9,7 @@
 
 aruma_time	equ	$30
 aruma_flag	equ	$32
-kemuri_timer	equ	$33
+aruma.kemuri_timer	equ	$33
 
 *	globals	on
 ;------------------------------------------------------------------------------

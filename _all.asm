@@ -60,6 +60,7 @@
 	include	BOBIN.ASM	; Bumper object
 	include	GOLE.ASM	; Signpost object
 	include	YOGAN.ASM	; MZ lava geyser spawner, MZ lava geyser, MZ lava wall, MZ lava tag
+	include	MUSI.ASM	; Motobug object
 
 ;	Placeholder externs
 asettbl:	; ACTTBL.ASM
@@ -117,8 +118,6 @@ zonemaptbl:	; MAPTBL.LIB
 masin:		; MASIN.ASM
 mawaru:		; MAWARU.ASM
 mizu:		; MIZU.ASM
-musi:		; MUSI.ASM
-frameoutchk:	; MUSI.ASM
 noko:		; NOKO.ASM
 pata:		; PATA.ASM
 pedal:		; PEDAL.ASM
