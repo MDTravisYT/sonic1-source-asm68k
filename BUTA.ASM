@@ -12,7 +12,7 @@ buta_flag	equ	$32
 
 bbomb_time	equ	$30
 
-emytensuu	equ	$3e
+buta.emytensuu	equ	$3e
 
 *	globals	on
 ;------------------------------------------------------------------------------
@@ -188,7 +188,7 @@ yarareinit:
 	move.b	#usagi_act,actno(a1)
 	move.w	xposi(a0),xposi(a1)
 	move.w	yposi(a0),yposi(a1)
-	move.w	emytensuu(a0),emytensuu(a1)
+	move.w	buta.emytensuu(a0),buta.emytensuu(a1)
 ?worknai:
 yarareinit2:
 	addq.b	#word,r_no0(a0)

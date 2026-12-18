@@ -31,6 +31,7 @@
 	include	SWITCH.ASM	; Hidden GHZ floor switch code (Unused)
 	include	DOOR.ASM	; SBZ vertical door, simplified solid object collision routine
 	include	BUTA.ASM	; Ball Hog, explosions
+	include	FRIEND.ASM	; Critter object, points object
 
 ;	Placeholder externs
 action:		; ACTION.ASM
