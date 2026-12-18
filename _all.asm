@@ -23,6 +23,8 @@
 	include	SCRCHK.ASM	; Level events code
 	include	HASHI.ASM	; - GHZ bridge object
 				; - General platform object floor collision code
+	include	BURANKO.ASM	; - Swinging platforms/spike balls
+				; - Moving player on platform object code
 
 ;	Placeholder externs
 action:		; ACTION.ASM
@@ -34,10 +36,12 @@ speedset2:	; ACTION.ASM
 actsetchk:	; ACTSET.ASM
 actwkchk:	; ACTSET.ASM
 patchg:		; ADVASP.ASM
+ballpat:	; BALL.ASM
 divdevtbl:	; DEVTBL.ASM
 mapinittbl:	; DEVTBL.ASM
 efectwrt:	; EFECT.ASM
 scdcnv:		; FCOL.ASM
+fetamapat:	; FETAMA.ASM
 zonemaptbl:	; MAPTBL.LIB
 patchgmain:	; PLAYER.ASM
 jumpcolsub:	; PLAYER.ASM
