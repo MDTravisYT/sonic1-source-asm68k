@@ -19,6 +19,7 @@
 	include	CONT.ASM	; Continue screen
 	include	ENDING.ASM	; Ending cutscene game mode
 	include	ENDDEMO.ASM	; Credits game mode
+	include	SCROLL.ASM	; Level sizes, parallax, camera code
 
 ;	Placeholder externs
 action:		; ACTION.ASM
@@ -32,21 +33,17 @@ divdevtbl:	; DEVTBL.ASM
 mapinittbl:	; DEVTBL.ASM
 efectwrt:	; EFECT.ASM
 scdcnv:		; FCOL.ASM
+zonemaptbl:	; MAPTBL.LIB
 patchgmain:	; PLAYER.ASM
 playwrt:	; PLAYER.ASM
+awasintbl:	; PLAYSUB.ASM
+playload:	; SAVE.ASM
 contwrt:	; SCORE.ASM
 scoreinit:	; SCORE.ASM
 scoreset:	; SCORE.ASM
-mapinit:	; SCROLL.ASM
-mapset:		; SCROLL.ASM
-mapwrt:		; SCROLL.ASM
-mapwrt2:	; SCROLL.ASM
-scroll:		; SCROLL.ASM
-scrollwrt:	; SCROLL.ASM
-scrollwrtadva:	; SCROLL.ASM
-scr_set:	; SCROLL.ASM
 sprmapset:	; SPRSCR.ASM
 sprscr:		; SPRSCR.ASM
+scrchk:		; SCRCHK.ASM
 zone1scd:	; ZONESCD.LIB
 zone2scd:	; ZONESCD.LIB
 zone3scd:	; ZONESCD.LIB
