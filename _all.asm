@@ -18,6 +18,7 @@
 	include	SPGAME.ASM	; Special Stage game mode
 	include	CONT.ASM	; Continue screen
 	include	ENDING.ASM	; Ending cutscene game mode
+	include	ENDDEMO.ASM	; Credits game mode
 
 ;	Placeholder externs
 action:		; ACTION.ASM
@@ -30,15 +31,6 @@ patchg:		; ADVASP.ASM
 divdevtbl:	; DEVTBL.ASM
 mapinittbl:	; DEVTBL.ASM
 efectwrt:	; EFECT.ASM
-enddemo:	; ENDDEMO.ASM
-end0demo:	; ENDDEMO.ASM
-end1demo:	; ENDDEMO.ASM
-end2demo:	; ENDDEMO.ASM
-end3demo:	; ENDDEMO.ASM
-end4demo:	; ENDDEMO.ASM
-end5demo:	; ENDDEMO.ASM
-end6demo:	; ENDDEMO.ASM
-end7demo:	; ENDDEMO.ASM
 scdcnv:		; FCOL.ASM
 patchgmain:	; PLAYER.ASM
 playwrt:	; PLAYER.ASM
