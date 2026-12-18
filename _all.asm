@@ -61,6 +61,7 @@
 	include	GOLE.ASM	; Signpost object
 	include	YOGAN.ASM	; MZ lava geyser spawner, MZ lava geyser, MZ lava wall, MZ lava tag
 	include	MUSI.ASM	; Motobug object
+	include	USA.ASM		; Splats object
 
 ;	Placeholder externs
 asettbl:	; ACTTBL.ASM
@@ -148,7 +149,6 @@ staff:		; STAFF.ASM
 step:		; STEP.ASM
 tekyu:		; TEKYU.ASM
 uni:		; UNI.ASM
-usa:		; USA.ASM
 water:		; WATER.ASM (also defined in ACT.ASM, which is uncompiled)
 yado:		; YADO.ASM
 yari:		; YARI.ASM
