@@ -42,8 +42,9 @@
 	include	YUKA.ASM	; MZ large grass platforms, fireballs that sit on the grass
 	include	OCHI.ASM	; MZ tall grass platform
 	include	TURI.ASM	; MZ spiked crushers
-	include	SWITCH2.ASM	; Switch object code
+	include	SWITCH2.ASM	; Switch object
 	include	BOX.ASM		; MZ pushable blocks
+	include	ZONE.ASM	; Title card, game over card, and results card objects code
 
 ;	Placeholder externs
 action:		; ACTION.ASM
@@ -80,6 +81,7 @@ playload:	; SAVE.ASM
 contwrt:	; SCORE.ASM
 scoreinit:	; SCORE.ASM
 scoreset:	; SCORE.ASM
+scoreup:	; SCORE.ASM
 sprmapset:	; SPRSCR.ASM
 sprscr:		; SPRSCR.ASM
 zone1scd:	; ZONESCD.LIB

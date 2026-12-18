@@ -236,7 +236,7 @@ endbosschg2:
 	dc.b	04,05,06,05,04,05,06,05,04,05,06,05,07,05,06,05,-1
 
 *------------------------------------------------------------------------------
-hposi_m		equ	$38
+enddemo.hposi_m		equ	$38
 vposi_m		equ	$3a
 length		equ	$3c
 enddemo.dirspeed	equ	$3e
@@ -264,7 +264,7 @@ edchaos2init:
 	move.b	#af_nomal,actflg(a1)
 	move.b	#1,sprpri(a1)
 	move.w	#$120-$1c,hposi(a1)
-	move.w	#$120,hposi_m(a1)
+	move.w	#$120,enddemo.hposi_m(a1)
 	move.w	#$00ec,vposi(a1)
 	move.w	vposi(a1),vposi_m(a1)
 	move.b	#$1c,length(a1)
@@ -317,7 +317,7 @@ edchaos2move:
 	asr.l	#8,d1
 	muls	d4,d0
 	asr.l	#8,d0
-	add.w	hposi_m(a0),d1
+	add.w	enddemo.hposi_m(a0),d1
 	add.w	vposi_m(a0),d0
 	move.w	d1,hposi(a0)
 	move.w	d0,vposi(a0)
