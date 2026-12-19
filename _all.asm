@@ -74,6 +74,7 @@
 	include	PEDAL.ASM	; SYZ circling platforms
 	include	STEP.ASM	; SLZ stairs
 	include	ETCSPR.ASM	; SYZ pylon, LZ water surface, LZ grabbable pole, LZ water current door, invisible blocks
+	include	FUN.ASM		; SYZ fan
 
 ;	Placeholder externs
 asettbl:	; ACTTBL.ASM
@@ -110,7 +111,6 @@ emycol_u:	; DIRCOL.ASM
 efectwrt:	; EFECT.ASM
 ele:		; ELE.ASM
 scdcnv:		; FCOL.ASM
-fun:		; FUN.ASM
 haguruma:	; HAGURUMA.ASM
 imo:		; IMO.ASM
 kassya:		; KASSYA.ASM
