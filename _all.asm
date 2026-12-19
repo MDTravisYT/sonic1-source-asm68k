@@ -129,11 +129,21 @@
 	include	DATA/DATA5.ASM	; Level data assets part 2
 	include	DATA/DATA6.ASM	; Character graphics
 
-	include	TBL.ASM		; 
-;	org	$6b000
-;	include	ACTTBL.ASM	; 
+	include	TBL.ASM		; Various tables and asset includes
+	; ^ Includes SCDTBL.LIB
+	; ^ Includes ZONESCD.LIB
+	; ^ Includes SPRSCR.LIB
+	; ^ Includes EFECTTBL.LIB
+	; ^ Includes MAPTBL.LIB
+	; ^ Includes RINGCG.LIB
+	include	ACTTBL.ASM	; Object layout definitions
+	; ^ Includes ACTEQU.LIB
+	; ^ Includes ZONE1ACT.LIB (GHZ object layout)
+	; ^ Includes ZONE2ACT.LIB (LZ object layout)
+	; ^ Includes ZONE3ACT.LIB (MZ object layout)
+	; ^ Includes ZONE4ACT.LIB (SLZ object layout)
+	; ^ Includes ZONE5ACT.LIB (SYZ object layout)
+	; ^ Includes ZONE6ACT.LIB (SBZ object layout)
 ;	org	$71990
 ;	include	_sound.asm	; Sound includes, normally a binary blob
 
-;	Placeholder externs
-asettbl:	; ACTTBL.ASM
