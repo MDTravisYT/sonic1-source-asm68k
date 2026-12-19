@@ -19,7 +19,7 @@ awatbladr	equ	$3c
 awa.jumpflag	equ	$3c		;1: jumpflag
 awa.falltimer	equ	$3e		;2: fall timer
 
-plawacounter	equ	$32
+awa.plawacounter	equ	$32
 
 *	globals	on
 ;------------------------------------------------------------------------------

@@ -81,8 +81,10 @@
 	include	YARI.ASM	; LZ Harpoon code
 	include	DAI3.ASM	; LZ water surface blocks
 	include	KAZARI.ASM	; LZ gargoyle that shoots fire
-	include	KASSYA.ASM	; 
-	include	AWA.ASM		; 
+	include	KASSYA.ASM	; LZ conveyors
+	include	AWA.ASM		; Bubble object
+	include	MIZU.ASM	; LZ waterfall decorations
+	include	PLAYER.ASM	; Sonic object
 
 ;	Placeholder externs
 asettbl:	; ACTTBL.ASM
@@ -103,18 +105,27 @@ b6blk:		; BOSS6.ASM
 boss7:		; BOSS7.ASM
 bten:		; BTEN.ASM
 piston:		; B7ETC.ASM
+pcol:		; COLI.ASM
 playdamageset:	; COLI.ASM
 playdieset:	; COLI.ASM
 dai4:		; DAI4.ASM
 divdevtbl:	; DEVTBL.ASM
 mapinittbl:	; DEVTBL.ASM
+dircolm:	; DIRCOL.ASM
+dircol2:	; DIRCOL.ASM
+dircol_d:	; DIRCOL.ASM
+dircol_l2:	; DIRCOL.ASM
+dircol_r2:	; DIRCOL.ASM
+dircol_u:	; DIRCOL.ASM
 emycol_d:	; DIRCOL.ASM
 emycol_d2:	; DIRCOL.ASM
 emycol_l:	; DIRCOL.ASM
 emycol_r:	; DIRCOL.ASM
 emycol_u:	; DIRCOL.ASM
+edit:		; EDIT.ASM
 efectwrt:	; EFECT.ASM
 ele:		; ELE.ASM
+fcol:		; FCOL.ASM
 scdcnv:		; FCOL.ASM
 haguruma:	; HAGURUMA.ASM
 imo:		; IMO.ASM
@@ -122,13 +133,8 @@ lamp:		; LAMP.ASM
 zonemaptbl:	; MAPTBL.LIB
 masin:		; MASIN.ASM
 mawaru:		; MAWARU.ASM
-mizu:		; MIZU.ASM
 noko:		; NOKO.ASM
 pata:		; PATA.ASM
-jumpcolsub:	; PLAYER.ASM
-patchgmain:	; PLAYER.ASM
-playwrt:	; PLAYER.ASM
-play00:		; PLAYER.ASM
 awasintbl:	; PLAYSUB.ASM
 backto:		; PLAYSUB.ASM
 mizuhane:	; PLAYSUB.ASM
@@ -162,7 +168,9 @@ staffcg:	; DATA/ENDCG.ASM
 contcg:		; DATA/ETCCG.ASM
 sdsoniccg:	; DATA/ETCCG.ASM
 zonecg:		; DATA/ETCCG.ASM
+playcg:		; DATA/PLAYCG.ASM
 playpat:	; DATA/PLAYPAT.ASM
+playwrtpat:	; DATA/PLAYWRT.ASM
 logocg:		; DATA/SEGA.ASM
 logomap:	; DATA/SEGA.ASM
 tilemap:	; DATA/TILECG.ASM

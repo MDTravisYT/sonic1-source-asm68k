@@ -8,13 +8,13 @@
 ;	.extern	speedset,emycol_d,actwkchk,rideonset,ridechk	*,atariridechk
 ;	.extern	rideplayset2
 
-plmaxspd	equ	$c00
-pladdspd	equ	$018
-plretspd	equ	$080
+item.plmaxspd	equ	$c00
+item.pladdspd	equ	$018
+item.plretspd	equ	$080
 
 item.nocolitimer	equ	$30
-mutekitimer	equ	$32
-speeduptimer	equ	$34
+item.mutekitimer	equ	$32
+item.speeduptimer	equ	$34
 
 *	globals	on
 ;------------------------------------------------------------------------------
@@ -229,10 +229,10 @@ item2move:
 	bne.b	?jump4
 *speed up
 	move.b	#1,plpower_s
-	move.w	#20*60,playerwk+speeduptimer
-	move.w	#plmaxspd,plmaxspdwk
-	move.w	#pladdspd,pladdspdwk
-	move.w	#plretspd,plretspdwk
+	move.w	#20*60,playerwk+item.speeduptimer
+	move.w	#item.plmaxspd,plmaxspdwk
+	move.w	#item.pladdspd,pladdspdwk
+	move.w	#item.plretspd,plretspdwk
 	move.w	#$e2,d0			*sound speed up
 	jmp	bgmset
 ?jump4:
@@ -248,7 +248,7 @@ item2move:
 	bne.b	?jump6
 *muteki
 	move.b	#1,plpower_m
-	move.w	#20*60,playerwk+mutekitimer
+	move.w	#20*60,playerwk+item.mutekitimer
 	move.b	#baria_act,actwk08
 	move.b	#1,actwk08+mstno
 	move.b	#baria_act,actwk09
