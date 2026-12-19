@@ -8,7 +8,7 @@
 ;	.extern	actionsub,soundset,atan,sinset,scoreup
 
 *	globals	on
-jumpflag	equ	$3c		;1: jumpflag
+bobin.jumpflag	equ	$3c		;1: jumpflag
 
 bobinjump	equ	$0700
 ;------------------------------------------------------------------------------
@@ -48,7 +48,7 @@ bobinmove:
 	bset.b	#cd_jump,cddat(a1)
 	bclr.b	#cd_ballj,cddat(a1)
 	bclr.b	#cd_push,cddat(a1)
-	clr.b	jumpflag(a1)
+	clr.b	bobin.jumpflag(a1)
 	move.b	#1,mstno(a0)
 	move.w	#$b4,d0
 	jsr	soundset

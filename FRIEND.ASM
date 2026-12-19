@@ -11,7 +11,7 @@
 
 friend_no	equ	$30	;2
 friend.xspeed_m	equ	$32	;2
-yspeed_m	equ	$34	;2
+friend.yspeed_m	equ	$34	;2
 runaway_tm	equ	$36	;2	see masin.asm
 
 friend.emytensuu	equ	$3e
@@ -130,7 +130,7 @@ usagiinit:
 		lea	endspdtbl(pc),a1
 		move.w	(a1,d0.w),friend.xspeed_m(a0)		;
 		move.w	(a1,d0.w),xspeed(a0)		;スピードを
-		move.w	+2(a1,d0.w),yspeed_m(a0)	;設定。
+		move.w	+2(a1,d0.w),friend.yspeed_m(a0)	;設定。
 		move.w	+2(a1,d0.w),yspeed(a0)	;
 		
 		move.b	#12,sprvs(a0)		;全ての動物に共通な
@@ -157,7 +157,7 @@ usagiinit:
 	lea	friendtbl(pc),a1		;
 	adda.w	d0,a1				;
 	move.w	(a1)+,friend.xspeed_m(a0)		;
-	move.w	(a1)+,yspeed_m(a0)		;
+	move.w	(a1)+,friend.yspeed_m(a0)		;
 	move.l	(a1)+,patbase(a0)		;
 	move.w	#$0580,sproffset(a0)		;
 	btst.b	#0,friend_no(a0)		;
@@ -202,7 +202,7 @@ usagimove:	;落下中の判定
 	add.w	d1,yposi(a0)
 usagisub:	;落下終了。
 	move.w	friend.xspeed_m(a0),xspeed(a0)	;移動スピードをセット。
-	move.w	yspeed_m(a0),yspeed(a0)	;
+	move.w	friend.yspeed_m(a0),yspeed(a0)	;
 	move.b	#1,patno(a0)		;
 	move.b	friend_no(a0),d0	;
 	add.b	d0,d0			;
@@ -232,7 +232,7 @@ usagimove8:	;リス
 	tst.w	d1
 	bpl.b	?jump
 	add.w	d1,yposi(a0)
-	move.w	yspeed_m(a0),yspeed(a0)	;ジャンプする。
+	move.w	friend.yspeed_m(a0),yspeed(a0)	;ジャンプする。
 ?jump:
 	tst.b	userflag(a0)
 	bne.s	ending_fout_chk
@@ -250,7 +250,7 @@ usagimove7:	;フリッキー
 	tst.w	d1
 	bpl.b	?jump
 	add.w	d1,yposi(a0)
-	move.w	yspeed_m(a0),yspeed(a0)
+	move.w	friend.yspeed_m(a0),yspeed(a0)
 	tst.b	userflag(a0)
 	beq.s	?jump
 	cmpi.b	#10,userflag(a0)
@@ -303,7 +303,7 @@ endfleky_01:	;$0a+01	行ったり来たりのフリッキー
 		bsr	where_is_sonic
 		bcc.s	?wait
 		move.w	friend.xspeed_m(a0),xspeed(a0)
-		move.w	yspeed_m(a0),yspeed(a0)
+		move.w	friend.yspeed_m(a0),yspeed(a0)
 		move.b	#word*7,r_no0(a0)
 		bra	usagimove7		;フリッキー
 	?wait:
@@ -330,7 +330,7 @@ endusagi_00:	;$0a+03	２回ジャンプのウサギ
 		bsr	where_is_sonic
 		bpl.s	xjump
 		move.w	friend.xspeed_m(a0),xspeed(a0)
-		move.w	yspeed_m(a0),yspeed(a0)
+		move.w	friend.yspeed_m(a0),yspeed(a0)
 		move.b	#word*2,r_no0(a0)
 		bra	usagimove2
 
@@ -349,7 +349,7 @@ endrisu:	;$0a+10	２回ジャンプのリス
 		bchg.b	#af_lrrev,actflg(a0)	;反対を向く。
 	?pass:
 		add.w	d1,yposi(a0)
-		move.w	yspeed_m(a0),yspeed(a0)	;ジャンプする。
+		move.w	friend.yspeed_m(a0),yspeed(a0)	;ジャンプする。
 	?jump:
 	xjump:
 		bra.w	ending_fout_chk
@@ -382,7 +382,7 @@ endpig:		;$0a+07	行ったり来たりのブタ
 		neg.w	xspeed(a0)
 		bchg.b	#af_lrrev,actflg(a0)	;反対を向く。
 		add.w	d1,yposi(a0)
-		move.w	yspeed_m(a0),yspeed(a0)	;ジャンプする。
+		move.w	friend.yspeed_m(a0),yspeed(a0)	;ジャンプする。
 	?jump:
 		bra.w	ending_fout_chk
 ;---------------------------------------
@@ -403,7 +403,7 @@ endpig:		;$0a+07	行ったり来たりのブタ
 		bchg.b	#af_lrrev,actflg(a0)	;反対を向く。
 	?pass:
 		add.w	d1,yposi(a0)
-		move.w	yspeed_m(a0),yspeed(a0)	;ジャンプする。
+		move.w	friend.yspeed_m(a0),yspeed(a0)	;ジャンプする。
 	?jump:
 		subq.b	#1,pattim(a0)	;羽をパタパタ・パターンチェンジ。
 		bpl.b	?jump2		
@@ -426,7 +426,7 @@ vjump_common:
 		tst.w	d1
 		bpl.b	?jump
 		add.w	d1,yposi(a0)
-		move.w	yspeed_m(a0),yspeed(a0)
+		move.w	friend.yspeed_m(a0),yspeed(a0)
 	?jump:
 		rts
 ;------------------------------------------------------------------------------

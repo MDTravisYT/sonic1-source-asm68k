@@ -75,6 +75,7 @@
 	include	STEP.ASM	; SLZ stairs
 	include	ETCSPR.ASM	; SYZ pylon, LZ water surface, LZ grabbable pole, LZ water current door, invisible blocks
 	include	FUN.ASM		; SYZ fan
+	include	SISOO.ASM	; SLZ seesaw
 
 ;	Placeholder externs
 asettbl:	; ACTTBL.ASM
@@ -138,7 +139,6 @@ scoreinit:	; SCORE.ASM
 scoreset:	; SCORE.ASM
 scoreup:	; SCORE.ASM
 shooter:	; SHOOTER.ASM
-sisoo:		; SISOO.ASM
 play01:		; SPACT.ASM
 play02:		; SPACT.ASM
 sprmapset:	; SPRSCR.ASM
