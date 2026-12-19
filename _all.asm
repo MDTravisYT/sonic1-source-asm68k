@@ -88,6 +88,7 @@
 	include	PLAYSUB.ASM	; Sonic's bubbles when underwater, drowning countdown, shield, invincible sparkles
 	include	FCOL.ASM	; General stage tile collision routine, "foot colition"
 	include	DIRCOL.ASM	; "direction colition"
+	include	MAWARU.ASM	; SBZ wheel that grabs Sonic
 
 ;	Placeholder externs
 asettbl:	; ACTTBL.ASM
@@ -121,7 +122,6 @@ imo:		; IMO.ASM
 lamp:		; LAMP.ASM
 zonemaptbl:	; MAPTBL.LIB
 masin:		; MASIN.ASM
-mawaru:		; MAWARU.ASM
 noko:		; NOKO.ASM
 pata:		; PATA.ASM
 playload:	; SAVE.ASM
