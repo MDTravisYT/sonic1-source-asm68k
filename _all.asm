@@ -124,6 +124,8 @@
 	include	DATA/DATA1.ASM	; Player assets
 	include	DATA/DATA2.ASM	; Special Stage assets
 	include	DATA/DATA3.ASM	; Level sprite assets
+	include	DATA/DATA4.ASM	; Level data assets part 1
+	include	DATA/DATA5.ASM	; Level data assets part 2
 
 ;	Placeholder externs
 asettbl:	; ACTTBL.ASM
@@ -145,28 +147,10 @@ zone4scd:	; ZONESCD.LIB
 zone5scd:	; ZONESCD.LIB
 zone6scd:	; ZONESCD.LIB
 
-zone2blk:
-zone2map:
-zone3blk:
-zone3map:
-zone4blk:
-zone4map:
-zone5blk:
-zone5map:
-zone6blk:
-zone6map:
-zone1blk:
-zone1map:
-zone2cg:
-zone3cg:
-zone4cg:
-zone5cg:
-zone6cg:
 boss1cg:
 boss2cg:
 masincg:
 bfirecg:
-zone1cg:
 endblkcg:
 endplaycg:
 rogocg:

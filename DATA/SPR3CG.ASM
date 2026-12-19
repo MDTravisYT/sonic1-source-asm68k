@@ -408,7 +408,7 @@ blockcg:
 	dc.b	$ae,$dd,$05,$a0,$c6,$c4,$17,$a5,$8a,$c6,$0b,$e9,$62,$b8,$b6,$a2
 	dc.b	$da,$b1,$82,$ec,$6d,$41,$a5,$6a,$d7,$49,$ad,$28,$a7,$f5,$2e,$00
 
-enkeicg:
+spr3cg.enkeicg:
 	dc.w	$0010
 	dc.b	$80
 	dc.b	$74,$0a
