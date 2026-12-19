@@ -122,6 +122,7 @@
 	
 	include	DATA/DATA0.ASM	; Branding graphics
 	include	DATA/DATA1.ASM	; Player assets
+	include	DATA/DATA2.ASM	; Special Stage assets
 
 ;	Placeholder externs
 asettbl:	; ACTTBL.ASM
@@ -143,14 +144,11 @@ zone4scd:	; ZONESCD.LIB
 zone5scd:	; ZONESCD.LIB
 zone6scd:	; ZONESCD.LIB
 
-spawamap:	; DATA/AWACG.ASM
 endhanacg:	; DATA/ENDCG.ASM
 staffcg:	; DATA/ENDCG.ASM
 contcg:		; DATA/ETCCG.ASM
 sdsoniccg:	; DATA/ETCCG.ASM
 zonecg:		; DATA/ETCCG.ASM
-metpat:		; DATA/METALCG.ASM
-tilemap:	; DATA/TILECG.ASM
 enkeicg:	; DATA/ZONE1BLK.ASM (also exists in DATA/SPR3CG.ASM but not public)
 zone1blk:	; DATA/ZONE1BLK.ASM
 zone1map:	; DATA/ZONE1MAP.ASM
@@ -267,25 +265,6 @@ bfirecg:
 golecg:
 btencg:
 ebigringcg:
-spawacg:
-tilecg:
-metalcg:
-spgolecg:
-spupcg:
-sprevcg:
-sp1upcg:
-spefeccg:
-sphashcg:
-derucg:
-warpcg:
-breakcg:
-sphouscg:
-spzon1cg:
-spzon2cg:
-spzon3cg:
-spzon4cg:
-spzon5cg:
-spzon6cg:
 usagicg:
 fliccg:
 pengcg:
@@ -293,7 +272,6 @@ azarcg:
 risucg:
 fbutacg:
 niwacg:
-chaoscg:
 edchaoscg:
 endplaycg:
 rogocg:
