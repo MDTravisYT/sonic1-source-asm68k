@@ -121,6 +121,7 @@
 	include	DEVTBL.ASM	; Art list scripts ("PLCs")
 	
 	include	DATA/DATA0.ASM	; Branding graphics
+;	org	$1e700
 	include	DATA/DATA1.ASM	; Player assets
 	include	DATA/DATA2.ASM	; Special Stage assets
 	include	DATA/DATA3.ASM	; Level sprite assets
@@ -128,31 +129,11 @@
 	include	DATA/DATA5.ASM	; Level data assets part 2
 	include	DATA/DATA6.ASM	; Character graphics
 
+	include	TBL.ASM		; 
+;	org	$6b000
+;	include	ACTTBL.ASM	; 
+;	org	$71990
+;	include	_sound.asm	; Sound includes, normally a binary blob
+
 ;	Placeholder externs
 asettbl:	; ACTTBL.ASM
-zonemaptbl:	; MAPTBL.LIB
-scddirtbl:	; SCDTBL.LIB
-scdtbl:		; SCDTBL.LIB
-scdtblwk:	; SCDTBL.LIB
-scdtblwk2:	; SCDTBL.LIB
-rotmaptbl0:	; SPRSCR.LIB
-rotmaptbl1:	; SPRSCR.LIB
-rotmaptbl2:	; SPRSCR.LIB
-rotmaptbl3:	; SPRSCR.LIB
-rotmaptbl4:	; SPRSCR.LIB
-rotmaptbl5:	; SPRSCR.LIB
-zone1scd:	; ZONESCD.LIB
-zone2scd:	; ZONESCD.LIB
-zone3scd:	; ZONESCD.LIB
-zone4scd:	; ZONESCD.LIB
-zone5scd:	; ZONESCD.LIB
-zone6scd:	; ZONESCD.LIB
-
-takicg:
-yogancg1:
-yogancg2:
-efirecg:
-bomcg:
-himawaricg:
-hanacg:
-bigringcg:
