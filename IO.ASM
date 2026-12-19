@@ -672,7 +672,7 @@ divdevcnt:
 	tst.w	bitdevcnt		;bit development counter
 	bne.b	?end
 	move.l	bitdev_a0,a0
-	lea.l	bitdevvdp,a3
+	lea.l	bitdevvdp.l,a3
 	lea.l	bitdevwk,a1
 	move.w	(a0)+,d2
 	bpl.b	?10
@@ -1088,7 +1088,7 @@ unlze8
 	move.b	(a1,d2.w),d0
 	move.b	d0,(a1)+
 	dbra	d3,unlze8
-	bra	unlze1
+	bra.s	unlze1
 unlze9
 	move.b	(a0)+,d1
 	beq.s	unlzeA
