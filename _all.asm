@@ -89,6 +89,7 @@
 	include	FCOL.ASM	; General stage tile collision routine, "foot colition"
 	include	DIRCOL.ASM	; "direction colition"
 	include	MAWARU.ASM	; SBZ wheel that grabs Sonic
+	include	HAGURUMA.ASM	; SBZ disk that Sonic runs around
 
 ;	Placeholder externs
 asettbl:	; ACTTBL.ASM
@@ -117,7 +118,6 @@ mapinittbl:	; DEVTBL.ASM
 edit:		; EDIT.ASM
 efectwrt:	; EFECT.ASM
 ele:		; ELE.ASM
-haguruma:	; HAGURUMA.ASM
 imo:		; IMO.ASM
 lamp:		; LAMP.ASM
 zonemaptbl:	; MAPTBL.LIB

@@ -17,7 +17,7 @@ fcol.rideonflag	equ	13		; ride on flag check
 fcol.udrevers	equ	12		; block up&down revers
 fcol.lrrevers	equ	11		; block left&right revers
 
-fcolflag	equ	$38		;1: foot colition flag
+fcol.fcolflag	equ	$38		;1: foot colition flag
 
 ;sprvo		equ	$1c		;1: v_offset
 ;sprho		equ	$1d		;1: h_offset
@@ -113,7 +113,7 @@ fcol_d:
 	add.w	d1,yposi(a0)
 	rts
 ?downmove:
-	tst.b	fcolflag(a0)
+	tst.b	fcol.fcolflag(a0)
 	bne.b	?down2
 	bset.b	#cd_jump,cddat(a0)
 	bclr.b	#cd_push,cddat(a0)
@@ -231,7 +231,7 @@ fcol_r:
 	add.w	d1,xposi(a0)
 	rts
 ?downmove:
-	tst.b	fcolflag(a0)
+	tst.b	fcol.fcolflag(a0)
 	bne.b	?down2
 	bset.b	#cd_jump,cddat(a0)
 	bclr.b	#cd_push,cddat(a0)
@@ -291,7 +291,7 @@ fcol_u:
 	sub.w	d1,yposi(a0)
 	rts
 ?downmove:
-	tst.b	fcolflag(a0)
+	tst.b	fcol.fcolflag(a0)
 	bne.b	?down2
 	bset.b	#cd_jump,cddat(a0)
 	bclr.b	#cd_push,cddat(a0)
@@ -350,7 +350,7 @@ fcol_l:
 	sub.w	d1,xposi(a0)
 	rts
 ?downmove:
-	tst.b	fcolflag(a0)
+	tst.b	fcol.fcolflag(a0)
 	bne.b	?down2
 	bset.b	#cd_jump,cddat(a0)
 	bclr.b	#cd_push,cddat(a0)
