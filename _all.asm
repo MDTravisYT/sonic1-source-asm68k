@@ -76,6 +76,8 @@
 	include	ETCSPR.ASM	; SYZ pylon, LZ water surface, LZ grabbable pole, LZ water current door, invisible blocks
 	include	FUN.ASM		; SYZ fan
 	include	SISOO.ASM	; SLZ seesaw
+	include	BROBO.ASM	; Walking bomb enemy
+	include	UNI.ASM		; Orbinaut enemy
 
 ;	Placeholder externs
 asettbl:	; ACTTBL.ASM
@@ -83,7 +85,6 @@ awa:		; AWA.ASM
 baria:		; BARIA.ASM
 belt:		; BELT.ASM
 beltc:		; BELTC.ASM
-brobo:		; BROBO.ASM
 boss1:		; BOSS1.ASM
 btama:		; BOSS1.ASM
 boss2:		; BOSS2.ASM
@@ -144,7 +145,6 @@ play02:		; SPACT.ASM
 sprmapset:	; SPRSCR.ASM
 sprscr:		; SPRSCR.ASM
 staff:		; STAFF.ASM
-uni:		; UNI.ASM
 yari:		; YARI.ASM
 yukae:		; YUKAE.ASM
 yukai:		; YUKAI.ASM
