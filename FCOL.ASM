@@ -12,10 +12,10 @@ updotmax	equ	-14
 downdotmax	equ	14
 fcol.jumpdotmax	equ	14
 
-hitcolflag	equ	14		; hit colition flag
-rideonflag	equ	13		; ride on flag check
-udrevers	equ	12		; block up&down revers
-lrrevers	equ	11		; block left&right revers
+fcol.hitcolflag	equ	14		; hit colition flag
+fcol.rideonflag	equ	13		; ride on flag check
+fcol.udrevers	equ	12		; block up&down revers
+fcol.lrrevers	equ	11		; block left&right revers
 
 fcolflag	equ	$38		;1: foot colition flag
 
@@ -75,7 +75,7 @@ fcol_d:
 	lea	dirstk,a4
 	move.w	#16,a3
 	move.w	#$0000,d6
-	moveq	#rideonflag,d5		; ride on flag
+	moveq	#fcol.rideonflag,d5		; ride on flag
 	bsr.w	scdchk
 	move.w	d1,-(sp)
 * down left check
@@ -92,7 +92,7 @@ fcol_d:
 	lea	dirstk+2,a4
 	move.w	#16,a3
 	move.w	#$0000,d6
-	moveq	#rideonflag,d5		; ride on flag
+	moveq	#fcol.rideonflag,d5		; ride on flag
 	bsr.w	scdchk
 	;
 	move.w	(sp)+,d0
@@ -195,7 +195,7 @@ fcol_r:
 	lea	dirstk,a4
 	move.w	#16,a3
 	move.w	#$0000,d6
-	moveq	#rideonflag,d5		; ride on flag
+	moveq	#fcol.rideonflag,d5		; ride on flag
 	bsr.w	scdchk_r
 	move.w	d1,-(sp)
 * right down check
@@ -211,7 +211,7 @@ fcol_r:
 	lea	dirstk+2,a4
 	move.w	#16,a3
 	move.w	#$0000,d6
-	moveq	#rideonflag,d5		; ride on flag
+	moveq	#fcol.rideonflag,d5		; ride on flag
 	bsr.w	scdchk_r
 	move.w	(sp)+,d0
 	bsr.w	dirchk
@@ -254,7 +254,7 @@ fcol_u:
 	lea	dirstk,a4
 	move.w	#-16,a3
 	move.w	#$1000,d6
-	moveq	#rideonflag,d5		; ride on flag
+	moveq	#fcol.rideonflag,d5		; ride on flag
 	bsr.w	scdchk
 	move.w	d1,-(sp)
 * up left check
@@ -271,7 +271,7 @@ fcol_u:
 	lea	dirstk+2,a4
 	move.w	#-16,a3
 	move.w	#$1000,d6
-	moveq	#rideonflag,d5		; ride on flag
+	moveq	#fcol.rideonflag,d5		; ride on flag
 	bsr.w	scdchk
 	move.w	(sp)+,d0
 	bsr.w	dirchk
@@ -313,7 +313,7 @@ fcol_l:
 	lea	dirstk,a4
 	move.w	#-16,a3
 	move.w	#$0800,d6
-	moveq	#rideonflag,d5		; ride on flag
+	moveq	#fcol.rideonflag,d5		; ride on flag
 	bsr.w	scdchk_r
 	move.w	d1,-(sp)
 * left down check
@@ -330,7 +330,7 @@ fcol_l:
 	lea	dirstk+2,a4
 	move.w	#-16,a3
 	move.w	#$0800,d6
-	moveq	#rideonflag,d5		; ride on flag
+	moveq	#fcol.rideonflag,d5		; ride on flag
 	bsr.w	scdchk_r
 	move.w	(sp)+,d0
 	bsr.w	dirchk
@@ -448,12 +448,12 @@ scdchk:
 	move.b	(a2,d0.w),(a4)		;dirstk
 	lsl.w	#4,d0
 	move.w	d3,d1			; xposi
-	btst.l	#lrrevers,d4		; block left&right revers check
+	btst.l	#fcol.lrrevers,d4		; block left&right revers check
 	beq.b	?jump2
 	not.w	d1
 	neg.b	(a4)
 ?jump2:
-	btst.l	#udrevers,d4		; block up&down revers check
+	btst.l	#fcol.udrevers,d4		; block up&down revers check
 	beq.b	?jump6
 	addi.b	#$40,(a4)
 	neg.b	(a4)
@@ -465,7 +465,7 @@ scdchk:
 	move.b	(a2,d1.w),d0
 	ext.w	d0
 	eor.w	d6,d4
-	btst.l	#udrevers,d4		; block up&down revers check
+	btst.l	#fcol.udrevers,d4		; block up&down revers check
 	beq.b	?jump3
 	neg.w	d0
 ?jump3:
@@ -514,12 +514,12 @@ scdchk2:
 	move.b	(a2,d0.w),(a4)		;dirstk
 	lsl.w	#4,d0
 	move.w	d3,d1			; xposi
-	btst.l	#lrrevers,d4		; block left&right revers check
+	btst.l	#fcol.lrrevers,d4		; block left&right revers check
 	beq.b	?jump2
 	not.w	d1
 	neg.b	(a4)
 ?jump2:
-	btst.l	#udrevers,d4		; block up&down revers check
+	btst.l	#fcol.udrevers,d4		; block up&down revers check
 	beq.b	?jump6
 	addi.b	#$40,(a4)
 	neg.b	(a4)
@@ -531,7 +531,7 @@ scdchk2:
 	move.b	(a2,d1.w),d0
 	ext.w	d0
 	eor.w	d6,d4
-	btst.l	#udrevers,d4		; block up&down revers check
+	btst.l	#fcol.udrevers,d4		; block up&down revers check
 	beq.b	?jump3
 	neg.w	d0
 ?jump3:
@@ -581,14 +581,14 @@ scdchk_r:
 	move.b	(a2,d0.w),(a4)		;dirstk
 	lsl.w	#4,d0
 	move.w	d2,d1			; yposi
-	btst.l	#udrevers,d4		; block up&down revers check
+	btst.l	#fcol.udrevers,d4		; block up&down revers check
 	beq.b	?jump2
 	not.w	d1
 	addi.b	#$40,(a4)
 	neg.b	(a4)
 	subi.b	#$40,(a4)
 ?jump2:
-	btst.l	#lrrevers,d4		; block left&right revers check
+	btst.l	#fcol.lrrevers,d4		; block left&right revers check
 	beq.b	?jump6
 	neg.b	(a4)
 ?jump6:
@@ -598,7 +598,7 @@ scdchk_r:
 	move.b	(a2,d1.w),d0
 	ext.w	d0
 	eor.w	d6,d4
-	btst.l	#lrrevers,d4		; block left&right revers check
+	btst.l	#fcol.lrrevers,d4		; block left&right revers check
 	beq.b	?jump3
 	neg.w	d0
 ?jump3:
@@ -647,14 +647,14 @@ scdchk2_r:
 	move.b	(a2,d0.w),(a4)		;dirstk
 	lsl.w	#4,d0
 	move.w	d2,d1			; yposi
-	btst.l	#udrevers,d4		; block up&down revers check
+	btst.l	#fcol.udrevers,d4		; block up&down revers check
 	beq.b	?jump2
 	not.w	d1
 	addi.b	#$40,(a4)
 	neg.b	(a4)
 	subi.b	#$40,(a4)
 ?jump2:
-	btst.l	#lrrevers,d4		; block left&right revers check
+	btst.l	#fcol.lrrevers,d4		; block left&right revers check
 	beq.b	?jump6
 	neg.b	(a4)
 ?jump6:
@@ -664,7 +664,7 @@ scdchk2_r:
 	move.b	(a2,d1.w),d0
 	ext.w	d0
 	eor.w	d6,d4
-	btst.l	#lrrevers,d4		; block left&right revers check
+	btst.l	#fcol.lrrevers,d4		; block left&right revers check
 	beq.b	?jump3
 	neg.w	d0
 ?jump3:

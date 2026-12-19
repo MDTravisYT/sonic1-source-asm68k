@@ -87,6 +87,7 @@
 	include	PLAYER.ASM	; Sonic object
 	include	PLAYSUB.ASM	; Sonic's bubbles when underwater, drowning countdown, shield, invincible sparkles
 	include	FCOL.ASM	; General stage tile collision routine, "foot colition"
+	include	DIRCOL.ASM	; "direction colition"
 
 ;	Placeholder externs
 asettbl:	; ACTTBL.ASM
@@ -112,17 +113,6 @@ playdieset:	; COLI.ASM
 dai4:		; DAI4.ASM
 divdevtbl:	; DEVTBL.ASM
 mapinittbl:	; DEVTBL.ASM
-dircolm:	; DIRCOL.ASM
-dircol2:	; DIRCOL.ASM
-dircol_d:	; DIRCOL.ASM
-dircol_l2:	; DIRCOL.ASM
-dircol_r2:	; DIRCOL.ASM
-dircol_u:	; DIRCOL.ASM
-emycol_d:	; DIRCOL.ASM
-emycol_d2:	; DIRCOL.ASM
-emycol_l:	; DIRCOL.ASM
-emycol_r:	; DIRCOL.ASM
-emycol_u:	; DIRCOL.ASM
 edit:		; EDIT.ASM
 efectwrt:	; EFECT.ASM
 ele:		; ELE.ASM
