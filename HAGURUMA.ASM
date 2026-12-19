@@ -11,7 +11,7 @@ hagurama.yposi_m	equ	$30
 hagurama.xposi_m	equ	$32
 hagurama.length		equ	$34
 hagurama.dirspeed	equ	$36
-colisize	equ	$38
+hagurama.colisize	equ	$38
 hagurumaflag	equ	$3a
 
 hagurama.fcolflag	equ	$38		;1: foot colition flag
@@ -38,12 +38,12 @@ hagurumainit:
 	move.w	xposi(a0),hagurama.xposi_m(a0)
 	move.w	yposi(a0),hagurama.yposi_m(a0)
 	move.b	#$18,hagurama.length(a0)
-	move.b	#$48,colisize(a0)
+	move.b	#$48,hagurama.colisize(a0)
 	move.b	userflag(a0),d1
 	andi.b	#$0f,d1
 	beq.b	?jump
 	move.b	#$10,hagurama.length(a0)
-	move.b	#$38,colisize(a0)
+	move.b	#$38,hagurama.colisize(a0)
 ?jump:
 	move.b	userflag(a0),d1
 	andi.b	#$f0,d1
@@ -61,7 +61,7 @@ hagurumamove:
 hagurumasub:
 *$730-$6ed=$043
 	moveq	#0,d2
-	move.b	colisize(a0),d2
+	move.b	hagurama.colisize(a0),d2
 	move.w	d2,d3
 	add.w	d3,d3
 	lea	playerwk,a1

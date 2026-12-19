@@ -90,10 +90,10 @@
 	include	DIRCOL.ASM	; "direction colition"
 	include	MAWARU.ASM	; SBZ wheel that grabs Sonic
 	include	HAGURUMA.ASM	; SBZ disk that Sonic runs around
+	include	BELT.ASM	; SBZ conveyor belt collision
 
 ;	Placeholder externs
 asettbl:	; ACTTBL.ASM
-belt:		; BELT.ASM
 beltc:		; BELTC.ASM
 boss1:		; BOSS1.ASM
 btama:		; BOSS1.ASM
