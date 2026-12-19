@@ -113,26 +113,20 @@
 	include	B7ETC.ASM	; Final Zone boss pistons & electric balls (internally called "lamp")
 	include	MASIN.ASM	; Capsule at the end of each zone
 	include	COLI.ASM	; Player sprite collision interactions
-	include	SPRSCR.ASM	; Special stage loading, drawing, VRAM pointers, sprite patterns
+	include	SPRSCR.ASM	; Special Stage loading, drawing, VRAM pointers, sprite patterns
+	include	SPACT.ASM	; Special Stage objects
+	include	EFECT.ASM	; Animated tile routines
+	include	SCORE.ASM	; HUD object
+	include	EDIT.ASM	; Item placement mode code
+	include	DEVTBL.ASM	; Art list scripts ("PLCs")
 
 ;	Placeholder externs
 asettbl:	; ACTTBL.ASM
-divdevtbl:	; DEVTBL.ASM
-mapinittbl:	; DEVTBL.ASM
-edit:		; EDIT.ASM
-efectwrt:	; EFECT.ASM
 zonemaptbl:	; MAPTBL.LIB
-contwrt:	; SCORE.ASM
-score:		; SCORE.ASM
-scoreinit:	; SCORE.ASM
-scoreset:	; SCORE.ASM
-scoreup:	; SCORE.ASM
 scddirtbl:	; SCDTBL.LIB
 scdtbl:		; SCDTBL.LIB
 scdtblwk:	; SCDTBL.LIB
 scdtblwk2:	; SCDTBL.LIB
-play01:		; SPACT.ASM
-play02:		; SPACT.ASM
 rotmaptbl0:	; SPRSCR.LIB
 rotmaptbl1:	; SPRSCR.LIB
 rotmaptbl2:	; SPRSCR.LIB
@@ -168,3 +162,153 @@ tonderumap:	; DATA/TITLECG.ASM
 enkeicg:	; DATA/ZONE1BLK.ASM (also exists in DATA/SPR3CG.ASM but not public)
 zone1blk:	; DATA/ZONE1BLK.ASM
 zone1map:	; DATA/ZONE1MAP.ASM
+takicg:
+himawaricg:
+hanacg:
+yogancg1:
+yogancg2:
+efirecg:
+bomcg:
+bigringcg:
+
+zone1cg:
+zone2cg:
+zone2blk:
+zone2map:
+zone3cg:
+zone3blk:
+zone3map:
+zone4cg:
+zone4blk:
+zone4map:
+zone5cg:
+zone5blk:
+zone5map:
+zone6cg:
+zone6blk:
+zone6map:
+savecg:
+scorecg:
+playnocg:
+ringcg:
+tencg:
+itemcg:
+bariacg:
+mutekicg:
+yararecg:
+overcg:
+greencg:
+jyamacg:
+kanicg:
+hachicg:
+fishcg:
+kamerecg:
+musicg:
+togecg:
+jumpcg:
+jump2cg:
+burankocg:
+hashicg:
+togehcg2:
+tamacg:
+brkabecg:
+kagebcg:
+iwacg:
+sekichyucg:
+mizucg:
+suimencg:
+tetsukyucg:
+bencg:
+awacg:
+ugokudaicg:
+tobiracg:
+yacg:
+moguracg:
+boucg:
+yukabcg:
+kassyacg:
+kazaricg:
+ukabuiwacg:
+unicg:
+fish2cg:
+switchcg:
+ukuishicg:
+fecg:
+firecg:
+ochicg:
+yogancg:
+yadocg:
+batcg:
+imocg:
+swichcg:
+blockcg:
+brobocg:
+break4:
+kowarecg:
+sisoocg:
+senpukicg:
+hashiracg:
+burancocg:
+hassyacg:
+sballcg:
+arumacg:
+bobincg:
+fetamacg:
+tekyucg:
+spcg:
+door6cg:
+yukaicg:
+butacg:
+rkagecg:
+mawaricg:
+nokocg:
+fire6cg:
+dai6cg:
+yukaecg:
+yukagcg:
+yukahcg:
+elecg:
+pyukacg:
+yukafcg:
+boss1cg:
+boss2cg:
+masincg:
+bfirecg:
+golecg:
+btencg:
+ebigringcg:
+spawacg:
+tilecg:
+metalcg:
+spgolecg:
+spupcg:
+sprevcg:
+sp1upcg:
+spefeccg:
+sphashcg:
+derucg:
+warpcg:
+breakcg:
+sphouscg:
+spzon1cg:
+spzon2cg:
+spzon3cg:
+spzon4cg:
+spzon5cg:
+spzon6cg:
+usagicg:
+fliccg:
+pengcg:
+azarcg:
+risucg:
+fbutacg:
+niwacg:
+chaoscg:
+edchaoscg:
+endplaycg:
+rogocg:
+endbosscg:
+boss7cg:
+b7legcg:
+pistoncg:
+endblkcg:

@@ -15,8 +15,8 @@ player.plmaxspd	equ	$600		*$c00		;$800
 player.pladdspd	equ	$00c		*$018		;$00c
 *pladdspd2	equ	$00c*2		*$018*2		;$00c*2
 player.plretspd	equ	$080	*$040		*$080		;$040
-plstaspd	equ	$080
-pljump		equ	$680		*$700
+player.plstaspd	equ	$080
+player.pljump	equ	$680		*$700
 pljump_w	equ	$380		*$700
 
 player.nocolitimer	equ	$30
@@ -470,7 +470,7 @@ plwalk_l:
 ?right:
 	sub.w	d4,d0			*	subi.w	#player.plretspd,d0
 	bcc.b	?right2
-	move.w	#-plstaspd,d0
+	move.w	#-player.plstaspd,d0
 ?right2:
 	move.w	d0,mspeed(a0)
 	move.b	direc(a0),d0
@@ -507,7 +507,7 @@ plwalk_r:
 ?left:
 	add.w	d4,d0			*	addi.w	#player.plretspd,d0
 	bcc.b	?left2
-	move.w	#plstaspd,d0
+	move.w	#player.plstaspd,d0
 ?left2:
 	move.w	d0,mspeed(a0)
 	move.b	direc(a0),d0
@@ -607,7 +607,7 @@ ballwalk_l:
 ?right:
 	sub.w	d4,d0			*	subi.w	#player.plretspd/4,d0
 	bcc.b	?right2
-	move.w	#-plstaspd,d0
+	move.w	#-player.plstaspd,d0
 ?right2:
 	move.w	d0,mspeed(a0)
 ?end:
@@ -623,7 +623,7 @@ ballwalk_r:
 ?left:
 	add.w	d4,d0			*	addi.w	#player.plretspd/4,d0
 	bcc.b	?left2
-	move.w	#plstaspd,d0
+	move.w	#player.plstaspd,d0
 ?left2:
 	move.w	d0,mspeed(a0)
 ?end:
@@ -825,7 +825,7 @@ jumpchk:
 	cmpi.w	#6,d1
 	blt.w	?end
 
-	move.w	#pljump,d2
+	move.w	#player.pljump,d2
 	btst.b	#cd_water,cddat(a0)
 	beq.b	?jump0
 	move.w	#pljump_w,d2

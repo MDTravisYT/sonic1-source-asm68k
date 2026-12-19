@@ -10,7 +10,7 @@
 *	globals	on
 bobin.jumpflag	equ	$3c		;1: jumpflag
 
-bobinjump	equ	$0700
+bobin.bobinjump	equ	$0700
 ;------------------------------------------------------------------------------
 bobin:
 	moveq	#0,d0
@@ -39,10 +39,10 @@ bobinmove:
 	sub.w	yposi(a1),d2
 	jsr	atan
 	jsr	sinset
-	muls	#-bobinjump,d1
+	muls	#-bobin.bobinjump,d1
 	asr.l	#8,d1
 	move.w	d1,xspeed(a1)
-	muls	#-bobinjump,d0
+	muls	#-bobin.bobinjump,d0
 	asr.l	#8,d0
 	move.w	d0,yspeed(a1)
 	bset.b	#cd_jump,cddat(a1)

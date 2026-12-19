@@ -23,7 +23,7 @@ ring:
 	move.w	ring_move_tbl(pc,d0.w),d1
 	jmp	ring_move_tbl(pc,d1.w)
 ring_move_tbl:
-	dc.w	ringinit-ring_move_tbl
+	dc.w	ring.ringinit-ring_move_tbl
 	dc.w	ringmove-ring_move_tbl
 	dc.w	ringget-ring_move_tbl
 	dc.w	ringdie-ring_move_tbl
@@ -47,7 +47,7 @@ ringtbl:
 	dc.b	-$10,$08	;e:
 	dc.b	-$18,$10	;f:
 
-ringinit:
+ring.ringinit:
 	lea	flagworkcnt,a2
 	moveq	#0,d0
 	move.b	cdsts(a0),d0
