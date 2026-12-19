@@ -85,10 +85,10 @@
 	include	AWA.ASM		; Bubble object
 	include	MIZU.ASM	; LZ waterfall decorations
 	include	PLAYER.ASM	; Sonic object
+	include	PLAYSUB.ASM	; Sonic's bubbles when underwater, drowning countdown, shield, invincible sparkles
 
 ;	Placeholder externs
 asettbl:	; ACTTBL.ASM
-baria:		; BARIA.ASM
 belt:		; BELT.ASM
 beltc:		; BELTC.ASM
 boss1:		; BOSS1.ASM
@@ -135,11 +135,6 @@ masin:		; MASIN.ASM
 mawaru:		; MAWARU.ASM
 noko:		; NOKO.ASM
 pata:		; PATA.ASM
-awasintbl:	; PLAYSUB.ASM
-backto:		; PLAYSUB.ASM
-mizuhane:	; PLAYSUB.ASM
-plairset:	; PLAYSUB.ASM
-plawa:		; PLAYSUB.ASM
 playload:	; SAVE.ASM
 save:		; SAVE.ASM
 contwrt:	; SCORE.ASM
