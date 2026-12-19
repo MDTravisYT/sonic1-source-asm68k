@@ -118,8 +118,8 @@ sdushmove:
 	subi.w	#8*2,xposi(a1)
 	neg.w	xspeed(a1)
 ?jump2:
-falltimer	equ	$3e		;2: fall timer
-	move.w	#1*15,falltimer(a1)
+sjump.falltimer	equ	$3e		;2: fall timer
+	move.w	#1*15,sjump.falltimer(a1)
 	move.w	xspeed(a1),mspeed(a1)
 	bchg.b	#cd_right,cddat(a1)
 	btst.b	#cd_ball,cddat(a1)

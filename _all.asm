@@ -80,10 +80,12 @@
 	include	UNI.ASM		; Orbinaut enemy
 	include	YARI.ASM	; LZ Harpoon code
 	include	DAI3.ASM	; LZ water surface blocks
+	include	KAZARI.ASM	; LZ gargoyle that shoots fire
+	include	KASSYA.ASM	; 
+	include	AWA.ASM		; 
 
 ;	Placeholder externs
 asettbl:	; ACTTBL.ASM
-awa:		; AWA.ASM
 baria:		; BARIA.ASM
 belt:		; BELT.ASM
 beltc:		; BELTC.ASM
@@ -116,8 +118,6 @@ ele:		; ELE.ASM
 scdcnv:		; FCOL.ASM
 haguruma:	; HAGURUMA.ASM
 imo:		; IMO.ASM
-kassya:		; KASSYA.ASM
-kazari:		; KAZARI.ASM
 lamp:		; LAMP.ASM
 zonemaptbl:	; MAPTBL.LIB
 masin:		; MASIN.ASM
@@ -132,6 +132,7 @@ play00:		; PLAYER.ASM
 awasintbl:	; PLAYSUB.ASM
 backto:		; PLAYSUB.ASM
 mizuhane:	; PLAYSUB.ASM
+plairset:	; PLAYSUB.ASM
 plawa:		; PLAYSUB.ASM
 playload:	; SAVE.ASM
 save:		; SAVE.ASM

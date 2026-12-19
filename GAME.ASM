@@ -19,7 +19,7 @@
 ;	.extern	end0demo,end1demo,end2demo,end3demo
 ;	.extern	end4demo,end5demo,end6demo,end7demo
 
-falltimer	equ	$3e		;2: fall timer
+game.falltimer	equ	$3e		;2: fall timer
 *	.public	game
 ;	globals	on
 
@@ -683,7 +683,7 @@ mizucoli:
 ?end:
 	tst.b	mizuflag
 	beq.b	?end2
-	move.w	#05,falltimer(a1)
+	move.w	#05,game.falltimer(a1)
 	clr.b	mizuflag
 ?end2:
 	rts
