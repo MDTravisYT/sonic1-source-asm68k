@@ -1,4 +1,4 @@
-	org	$62900
+;	org	$62900
 
 	include	scdtbl.lib
 	include	zonescd.lib

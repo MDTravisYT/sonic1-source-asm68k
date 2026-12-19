@@ -121,7 +121,6 @@
 	include	DEVTBL.ASM	; Art list scripts ("PLCs")
 	
 	include	DATA/DATA0.ASM	; Branding graphics
-;	org	$1e700
 	include	DATA/DATA1.ASM	; Player assets
 	include	DATA/DATA2.ASM	; Special Stage assets
 	include	DATA/DATA3.ASM	; Level sprite assets

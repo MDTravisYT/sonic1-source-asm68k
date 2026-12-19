@@ -1,4 +1,4 @@
-	org	$6b000
+;	org	$6b000
 
 	include	actequ.lib
 
