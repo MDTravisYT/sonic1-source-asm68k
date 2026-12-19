@@ -67,7 +67,7 @@ zone_init:
 	subq.b	#1,d0
 ?jump2:
 	move.b	d0,patno(a1)
-	move.l	#zonepat,patbase(a1)
+	move.l	#zone.zonepat,patbase(a1)
 	move.w	#$8580,sproffset(a1)
 	move.b	#$f0/2,sprhsize(a1)
 	move.b	#af_nomal,actflg(a1)
@@ -589,20 +589,20 @@ chaos_move:
 ;------------------------------------------------------------------------------
 
 ;------------------------------------------------------------------------------
-zonepat:
-	dc.w	zonesp00-zonepat
-	dc.w	zonesp01-zonepat
-	dc.w	zonesp02-zonepat
-*	dc.w	zonesp00-zonepat
-	dc.w	zonesp03-zonepat
-	dc.w	zonesp04-zonepat
-	dc.w	zonesp05-zonepat
-	dc.w	zonesp06-zonepat
-	dc.w	zonesp07-zonepat
-	dc.w	zonesp08-zonepat
-	dc.w	zonesp09-zonepat
-	dc.w	zonesp10-zonepat
-	dc.w	zonesp11-zonepat
+zone.zonepat:
+	dc.w	zonesp00-zone.zonepat
+	dc.w	zonesp01-zone.zonepat
+	dc.w	zonesp02-zone.zonepat
+*	dc.w	zonesp00-zone.zonepat
+	dc.w	zonesp03-zone.zonepat
+	dc.w	zonesp04-zone.zonepat
+	dc.w	zonesp05-zone.zonepat
+	dc.w	zonesp06-zone.zonepat
+	dc.w	zonesp07-zone.zonepat
+	dc.w	zonesp08-zone.zonepat
+	dc.w	zonesp09-zone.zonepat
+	dc.w	zonesp10-zone.zonepat
+	dc.w	zonesp11-zone.zonepat
 zonesp00:
 ; GREEN HILL
 	dc.b	$09

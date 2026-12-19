@@ -12,7 +12,7 @@
 friend_no	equ	$30	;2
 friend.xspeed_m	equ	$32	;2
 friend.yspeed_m	equ	$34	;2
-runaway_tm	equ	$36	;2	see masin.asm
+friend.runaway_tm	equ	$36	;2	see masin.asm
 
 friend.emytensuu	equ	$3e
 
@@ -287,7 +287,7 @@ ending_fout_chk:
 usagistay:		;マシンから逃げ出すとき。
 		tst.b	actflg(a0)	;表示範囲内に存在するか？
 		bpl.w	frameout	;
-		subq.w	#01,runaway_tm(a0)
+		subq.w	#01,friend.runaway_tm(a0)
 		bne.w	?exit
 	?fall:
 		move.b	#word*1,r_no0(a0)	;通常の落下をさせる。

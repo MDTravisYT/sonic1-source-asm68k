@@ -111,18 +111,17 @@
 	include	BOSS6.ASM	; SBZ2 cutscene + collapsing floor
 	include	BOSS7.ASM	; Final boss
 	include	B7ETC.ASM	; Final Zone boss pistons & electric balls (internally called "lamp")
+	include	MASIN.ASM	; Capsule at the end of each zone
+	include	COLI.ASM	; Player sprite collision interactions
+	include	SPRSCR.ASM	; Special stage loading, drawing, VRAM pointers, sprite patterns
 
 ;	Placeholder externs
 asettbl:	; ACTTBL.ASM
-pcol:		; COLI.ASM
-playdamageset:	; COLI.ASM
-playdieset:	; COLI.ASM
 divdevtbl:	; DEVTBL.ASM
 mapinittbl:	; DEVTBL.ASM
 edit:		; EDIT.ASM
 efectwrt:	; EFECT.ASM
 zonemaptbl:	; MAPTBL.LIB
-masin:		; MASIN.ASM
 contwrt:	; SCORE.ASM
 score:		; SCORE.ASM
 scoreinit:	; SCORE.ASM
@@ -134,8 +133,12 @@ scdtblwk:	; SCDTBL.LIB
 scdtblwk2:	; SCDTBL.LIB
 play01:		; SPACT.ASM
 play02:		; SPACT.ASM
-sprmapset:	; SPRSCR.ASM
-sprscr:		; SPRSCR.ASM
+rotmaptbl0:	; SPRSCR.LIB
+rotmaptbl1:	; SPRSCR.LIB
+rotmaptbl2:	; SPRSCR.LIB
+rotmaptbl3:	; SPRSCR.LIB
+rotmaptbl4:	; SPRSCR.LIB
+rotmaptbl5:	; SPRSCR.LIB
 zone1scd:	; ZONESCD.LIB
 zone2scd:	; ZONESCD.LIB
 zone3scd:	; ZONESCD.LIB
@@ -149,6 +152,7 @@ staffcg:	; DATA/ENDCG.ASM
 contcg:		; DATA/ETCCG.ASM
 sdsoniccg:	; DATA/ETCCG.ASM
 zonecg:		; DATA/ETCCG.ASM
+metpat:		; DATA/METALCG.ASM
 playcg:		; DATA/PLAYCG.ASM
 playpat:	; DATA/PLAYPAT.ASM
 playwrtpat:	; DATA/PLAYWRT.ASM

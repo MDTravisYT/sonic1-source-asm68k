@@ -3,7 +3,7 @@
 ;	include macro.lib
 ;	list on
 
-;	.public	gole,golepat,goleset
+;	.public	gole,gole.golepat,goleset
 ;	.extern	frameout,patchg,divdevset,divdevset2,actwkchk
 ;	.extern	actionsub,soundset,ringpat,bgmset
 
@@ -39,7 +39,7 @@ gole_move_tbl:
 	dc.w	golemove4-gole_move_tbl
 goleinit:
 	addq.b	#word,r_no0(a0)
-	move.l	#golepat,patbase(a0)
+	move.l	#gole.golepat,patbase(a0)
 	move.w	#$0680,sproffset(a0)
 	move.b	#af_scra,actflg(a0)
 	move.b	#$30/2,sprhsize(a0)
@@ -176,15 +176,15 @@ golechg3:
 	dc.b	04,-1
 
 ;------------------------------------------------------------------------------
-golepat:
-	dc.w	golesp0-golepat
-	dc.w	golesp1-golepat
-	dc.w	golesp2-golepat
-	dc.w	golesp3-golepat
+gole.golepat:
+	dc.w	gole.golesp0-gole.golepat
+	dc.w	gole.golesp1-gole.golepat
+	dc.w	golesp2-gole.golepat
+	dc.w	golesp3-gole.golepat
 
-	dc.w	golesp4-golepat
+	dc.w	golesp4-gole.golepat
 
-golesp0:
+gole.golesp0:
 ; K01              Ｈサイズ 048 Ｖサイズ 032
 	dc.b	$02+1
 
@@ -193,7 +193,7 @@ golesp0:
 ; K05              Ｈサイズ 008 Ｖサイズ 016
 	dc.b	$10,$01,$00,$38,$fc
 
-golesp1:
+gole.golesp1:
 ; K02              Ｈサイズ 032 Ｖサイズ 032
 	dc.b	$01+1
 

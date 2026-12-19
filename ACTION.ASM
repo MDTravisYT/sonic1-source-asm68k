@@ -296,7 +296,7 @@ frameout2:
 ;-------------------------------------------------------
 ;	pattern set
 ;-------------------------------------------------------
-sprmax		equ	80
+action.sprmax		equ	80
 patsettbl:
 	dc.l	0
 	dc.l	scra_h_posit
@@ -387,7 +387,7 @@ patsetend:
 	dbra	d7,patsetloop
 
 	move.b	d5,linkdata
-	cmpi.b	#sprmax,d5
+	cmpi.b	#action.sprmax,d5
 	beq.b	?end
 	move.l	#0,(a2)			;sprite end set
 	rts
@@ -424,7 +424,7 @@ spatset:
 	bne.w	spatsetv
 spatsetsub:
 ?loop:
-	cmpi.b	#sprmax,d5
+	cmpi.b	#action.sprmax,d5
 	beq.b	spend
 
 	move.b	(a1)+,d0		;read v_offset
@@ -460,7 +460,7 @@ spatseth:
 	btst.l	#af_udrev,d4
 	bne.w	spatsethv
 ?loop:
-	cmpi.b	#sprmax,d5
+	cmpi.b	#action.sprmax,d5
 	beq.b	spendh
 
 	move.b	(a1)+,d0		;read v_offset
@@ -502,7 +502,7 @@ spendh:
 ;		a3 = sprite no & color no
 spatsetv:
 ?loop:
-	cmpi.b	#sprmax,d5
+	cmpi.b	#action.sprmax,d5
 	beq.b	spendv
 
 	move.b	(a1)+,d0		;read v_offset
@@ -544,7 +544,7 @@ spendv:
 ;		a3 = sprite no & color no
 spatsethv:
 ?loop:
-	cmpi.b	#sprmax,d5
+	cmpi.b	#action.sprmax,d5
 	beq.b	spendhv
 
 	move.b	(a1)+,d0		;read v_offset
