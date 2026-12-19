@@ -11,9 +11,9 @@
 buranko.yposi_m	equ	$38
 buranko.xposi_m	equ	$3a
 buranko.length	equ	$3c
-buranko_flag	equ	$3d
+buranko.buranko_flag	equ	$3d
 buranko.dirspeed	equ	$3e
-kusarisuu	equ	userflag
+buranko.kusarisuu	equ	userflag
 
 *	globals	on
 
@@ -60,7 +60,7 @@ burankoinit:
 ?jump01:
 	move.b	actno(a0),d4
 	moveq	#0,d1
-	lea	kusarisuu(a0),a2
+	lea	buranko.kusarisuu(a0),a2
 	move.b	(a2),d1
 	move.w	d1,-(sp)
 	andi.w	#$0f,d1
@@ -78,7 +78,7 @@ burankoinit:
 ?loop:
 	bsr.w	actwkchk
 	bne.b	?worknai		;z=0:ok	z=1:no
-	addq.b	#1,kusarisuu(a0)
+	addq.b	#1,buranko.kusarisuu(a0)
 	move.w	a1,d5
 	subi.w	#actwk&$ffff,d5
 	lsr.w	#6,d5
@@ -114,14 +114,14 @@ burankoinit:
 
 	move.w	(sp)+,d1
 	btst.l	#4,d1
-*	btst.b	#4,kusarisuu(a0)
+*	btst.b	#4,buranko.kusarisuu(a0)
 	beq.b	?jump0
 	move.l	#ballpat,patbase(a0)
 	move.w	#$43aa,sproffset(a0)
 	move.b	#1,patno(a0)
 	move.b	#2,sprpri(a0)
 	move.b	#$81,colino(a0)
-*	andi.b	#$0f,kusarisuu(a0)
+*	andi.b	#$0f,buranko.kusarisuu(a0)
 ?jump0:
 	cmpi.b	#6-1,stageno
 	beq.b	burankomove3
@@ -186,7 +186,7 @@ burankoposiset1:
 ?jump:
 	bra.b	burankoposiset2
 burankoposiset:
-	tst.b	buranko_flag(a0)
+	tst.b	buranko.buranko_flag(a0)
 	bne.b	?jump
 	move.w	buranko.dirspeed(a0),d0
 	addi.w	#$0008,d0
@@ -196,7 +196,7 @@ burankoposiset:
 	bne.b	?jump2
 *	cmpi.b	#$40,direc(a0)
 *	bcs.b	?jump2
-	move.b	#1,buranko_flag(a0)
+	move.b	#1,buranko.buranko_flag(a0)
 	bra.b	?jump2
 ?jump:
 	move.w	buranko.dirspeed(a0),d0
@@ -207,14 +207,14 @@ burankoposiset:
 	bne.b	?jump2
 *	cmpi.b	#$40,direc(a0)
 *	bcc.b	?jump2
-	move.b	#0,buranko_flag(a0)
+	move.b	#0,buranko.buranko_flag(a0)
 ?jump2:
 	move.b	direc(a0),d0
 burankoposiset2:
 	bsr.w	sinset
 	move.w	buranko.yposi_m(a0),d2
 	move.w	buranko.xposi_m(a0),d3
-	lea	kusarisuu(a0),a2
+	lea	buranko.kusarisuu(a0),a2
 	moveq	#0,d6
 	move.b	(a2)+,d6
 ?loop:
@@ -250,7 +250,7 @@ burankofoutchk:
 	rts
 ?frameout:
 	moveq	#0,d2
-	lea	kusarisuu(a0),a2
+	lea	buranko.kusarisuu(a0),a2
 	move.b	(a2)+,d2
 ?loop:
 	moveq	#0,d0

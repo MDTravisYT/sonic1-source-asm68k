@@ -97,23 +97,23 @@
 	include	YUKAE.ASM	; SBZ vanishing block platform code
 	include	ELE.ASM		; SBZ zapper
 	include	BELTC.ASM	; SBZ conveyor platforms
+	include	YUKAI.ASM	; SBZ shifting metal girders
+	include	SHOOTER.ASM	; SBZ2 teleporter
+	include	IMO.ASM		; Caterkiller object
+	include	SAVE.ASM	; Checkpoint object
+	include	BTEN.ASM	; Hidden bonus at the end of levels
+	include	STAFF.ASM	; "SONIC TEAM PRESENTS" and credits text
+	include	BOSS1.ASM	; GHZ boss
+	include	BOSS2.ASM	; LZ boss
+	include	BOSS3.ASM	; MZ boss
+	include	BOSS4.ASM	; SLZ boss
+	include	BOSS5.ASM	; SYZ boss
+	include	BOSS6.ASM	; SBZ2 cutscene + collapsing floor
+	include	BOSS7.ASM	; Final boss
+	include	B7ETC.ASM	; Final Zone boss pistons & electric balls (internally called "lamp")
 
 ;	Placeholder externs
 asettbl:	; ACTTBL.ASM
-boss1:		; BOSS1.ASM
-btama:		; BOSS1.ASM
-boss2:		; BOSS2.ASM
-boss3:		; BOSS3.ASM
-b3fire:		; BOSS3.ASM
-boss4:		; BOSS4.ASM
-b4sball:	; BOSS4.ASM
-boss5:		; BOSS5.ASM
-b5blk:		; BOSS5.ASM
-boss6:		; BOSS6.ASM
-b6blk:		; BOSS6.ASM
-boss7:		; BOSS7.ASM
-bten:		; BTEN.ASM
-piston:		; B7ETC.ASM
 pcol:		; COLI.ASM
 playdamageset:	; COLI.ASM
 playdieset:	; COLI.ASM
@@ -121,12 +121,8 @@ divdevtbl:	; DEVTBL.ASM
 mapinittbl:	; DEVTBL.ASM
 edit:		; EDIT.ASM
 efectwrt:	; EFECT.ASM
-imo:		; IMO.ASM
-lamp:		; LAMP.ASM
 zonemaptbl:	; MAPTBL.LIB
 masin:		; MASIN.ASM
-playload:	; SAVE.ASM
-save:		; SAVE.ASM
 contwrt:	; SCORE.ASM
 score:		; SCORE.ASM
 scoreinit:	; SCORE.ASM
@@ -136,13 +132,10 @@ scddirtbl:	; SCDTBL.LIB
 scdtbl:		; SCDTBL.LIB
 scdtblwk:	; SCDTBL.LIB
 scdtblwk2:	; SCDTBL.LIB
-shooter:	; SHOOTER.ASM
 play01:		; SPACT.ASM
 play02:		; SPACT.ASM
 sprmapset:	; SPRSCR.ASM
 sprscr:		; SPRSCR.ASM
-staff:		; STAFF.ASM
-yukai:		; YUKAI.ASM
 zone1scd:	; ZONESCD.LIB
 zone2scd:	; ZONESCD.LIB
 zone3scd:	; ZONESCD.LIB

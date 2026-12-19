@@ -11,7 +11,7 @@ sisoo.xposi_m	equ	$30	;4:
 sisoo.yposi_m	equ	$34	;4:
 sisoo.yspeed_m	equ	$38	;4:
 sisoo.rideon_time	equ	$38	;2:
-sisoo_flag	equ	$3a	;1:左下０，水平１，右下２
+sisoo.sisoo_flag	equ	$3a	;1:左下０，水平１，右下２
 				;　パターンナンバーとイコールになる。
 sisoo.actwkadr	equ	$3c	;4:
 sisoo.jumpflag	equ	$3c	;1: jumpflag
@@ -67,7 +67,7 @@ sisooinit:
 	beq.b	?jump				;
 	move.b	#2,patno(a0)			;
 ?jump:						;
-	move.b	patno(a0),sisoo_flag(a0)	;パターンナンバーをセット。
+	move.b	patno(a0),sisoo.sisoo_flag(a0)	;パターンナンバーをセット。
 
 ;-------------------------------
 ;
@@ -75,7 +75,7 @@ sisooinit:
 ;
 
 sisoomove:
-	move.b	sisoo_flag(a0),d1	;傾いている方向を取り出す。
+	move.b	sisoo.sisoo_flag(a0),d1	;傾いている方向を取り出す。
 	bsr.w	sisoosub2		;
 	lea	sisootbl,a2		;コリジョンテーブルのアドレス。
 	btst.b	#0,patno(a0)		;　但し、横２ドットおき。
@@ -113,7 +113,7 @@ sisooride:
 ; sisooride だけからコールされるのでプレイヤーは乗っている。
 
 sisoosub:
-	moveq	#2,d1		;デフォルトのsisoo_flag(右に傾いている)
+	moveq	#2,d1		;デフォルトのsisoo.sisoo_flag(右に傾いている)
 	lea	playerwk,a1	;		　　 ・・・・・
 	move.w	xposi(a0),d0	;プレイヤーと横位置の差の大きさをとる。
 	sub.w	xposi(a1),d0	;
@@ -129,20 +129,20 @@ sisoosub:
 ;-------------------------------
 ;
 ;	シーソー共通部分。②
-;	in	d1.w	sisoo_flag
-;			sisoo_flag は、鉄球に操作される。・・・①
-;			sisoo_flag は、patno と比較され、それより優先される。
+;	in	d1.w	sisoo.sisoo_flag
+;			sisoo.sisoo_flag は、鉄球に操作される。・・・①
+;			sisoo.sisoo_flag は、patno と比較され、それより優先される。
 
 sisoosub2:
 	move.b	patno(a0),d0	;
-	cmp.b	d1,d0		;sisoo_flag と patno を比較する。
+	cmp.b	d1,d0		;sisoo.sisoo_flag と patno を比較する。
 	beq.b	?end		;同じならば問題ない。
 	bcc.b	?jump3		;
 	addq.b	#2,d0		;ここを通ると、0 か 1 になる。
 ?jump3:
 	subq.b	#1,d0			;新しい傾きを計算する。
 	move.b	d0,patno(a0)		;
-	move.b	d1,sisoo_flag(a0)	;sisoo_flag は 記録しておく。
+	move.b	d1,sisoo.sisoo_flag(a0)	;sisoo.sisoo_flag は 記録しておく。
 	bclr.b	#af_lrrev,actflg(a0)	;patno から左右反転を判断する。
 	btst.b	#1,patno(a0)		;左に傾いたのか？
 	beq.b	?end			
@@ -172,7 +172,7 @@ sballinit:
 	btst.b	#cd_right,cddat(a0)	;左に傾いているのか。
 	beq.b	?jump			;
 	subi.w	#$28*2,xposi(a0)	;左に傾いている。
-	move.b	#2,sisoo_flag(a0)	;フラグも再設定。
+	move.b	#2,sisoo.sisoo_flag(a0)	;フラグも再設定。
 ?jump:
 
 ;-------------------------------
@@ -183,8 +183,8 @@ sballinit:
 sballwait:
 	move.l	sisoo.actwkadr(a0),a1		;本体のワークアドレス。
 	moveq	#0,d0			;
-	move.b	sisoo_flag(a0),d0	;本体とシーソーフラグを比較して、
-	sub.b	sisoo_flag(a1),d0	;①水平→傾き
+	move.b	sisoo.sisoo_flag(a0),d0	;本体とシーソーフラグを比較して、
+	sub.b	sisoo.sisoo_flag(a1),d0	;①水平→傾き
 	beq.b	?jump4			;②傾き→反転
 	bcc.b	?jump			;③変化せず	?jump4
 	neg.b	d0			;を求める。
@@ -210,9 +210,9 @@ sballwait:
 	addq.b	#word,r_no0(a0)		;アクションを進める。
 	bra.b	sballmove		
 
-?jump4:					;本体と sisoo_flag が同じ場合。
+?jump4:					;本体と sisoo.sisoo_flag が同じ場合。
 *	move.l	sisoo.actwkadr(a0),a1		
-	lea	sballtbl,a2		
+	lea	sisoo.sballtbl,a2		
 	moveq	#0,d0			;　　 傾き： 左　平　右
 	move.b	patno(a1),d0		;本体のpatno　0 , 1 & 2
 	move.w	#$28,d2			;中心からの距離の大きさ。
@@ -252,7 +252,7 @@ sballmove:
 ?down:	;降下
 	bsr.w	speedset	;移動。
 	move.l	sisoo.actwkadr(a0),a1	;シーソーのアドレス。
-	lea	sballtbl,a2	;
+	lea	sisoo.sballtbl,a2	;
 	moveq	#0,d0		
 	move.b	patno(a1),d0	;0,1,2
 	move.w	xposi(a0),d1	;
@@ -276,8 +276,8 @@ sballmove:
 	bmi.b	?jump			;左
 	moveq	#0,d1			;右
 ?jump:					;
-	move.b	d1,sisoo_flag(a1)	;sisoo_fjagを統一する。
-	move.b	d1,sisoo_flag(a0)	;
+	move.b	d1,sisoo.sisoo_flag(a1)	;sisoo_fjagを統一する。
+	move.b	d1,sisoo.sisoo_flag(a0)	;
 	cmp.b	patno(a1),d1		;パターンナンバーと比較。
 	beq.b	?jump1			;同じならば問題はない。
 
@@ -302,7 +302,7 @@ sballmove:
 	subq.b	#word,r_no0(a0)		;ウエイトに変更。
 ?jump2:
 	rts
-sballtbl:
+sisoo.sballtbl:
 	dc.w	-$08,-$1c,-$2f,-$1c,-$08
 *	dc.l	-$080000,-$1be800,-$2ef000
 
@@ -391,7 +391,7 @@ sballsp1:
 ;	Uncompiled from here on
 ;
 ;	comment				@
-;	lea	sballtbl,a2
+;	lea	sisoo.sballtbl,a2
 ;	moveq	#0,d0
 ;	move.b	patno(a1),d0
 ;	move.w	xposi(a0),d1
@@ -409,7 +409,7 @@ sballsp1:
 ;					@
 ;
 ;	move.l	sisoo.actwkadr(a0),a1
-;	lea	sballtbl,a2
+;	lea	sisoo.sballtbl,a2
 ;	moveq	#0,d0
 ;	move.b	patno(a1),d0
 ;	move.w	xposi(a0),d1

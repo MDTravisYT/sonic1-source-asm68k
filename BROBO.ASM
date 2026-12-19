@@ -23,7 +23,7 @@ brobo_move_tbl:
 	dc.w	broboinit-brobo_move_tbl
 	dc.w	brobomove-brobo_move_tbl
 	dc.w	bhimomove-brobo_move_tbl
-	dc.w	btamamove-brobo_move_tbl
+	dc.w	bomb.btamamove-brobo_move_tbl
 broboinit:
 	addq.b	#word,r_no0(a0)
 	move.l	#brobopat,patbase(a0)
@@ -158,7 +158,7 @@ bhimo_0:
 ?worknai:
 	dbra	d1,?loop
 	move.b	#word*3,r_no0(a0)
-btamamove:
+bomb.btamamove:
 	bsr.w	speedset2
 	addi.w	#$18,yspeed(a0)
 	lea	brobochg,a1

@@ -282,7 +282,7 @@ xlength		equ	$32
 xlength_m	equ	$34
 yturi_flag	equ	$36
 yturi_timer	equ	$38
-xposi_mm	equ	$3a
+turi.xposi_mm	equ	$3a
 ;------------------------------------------------------------------------------
 yturi:
 	moveq	#0,d0
@@ -326,7 +326,7 @@ yturiinit:
 	move.w	#$0300,sproffset(a1)
 	move.b	#af_scra,actflg(a1)
 	move.w	xposi(a1),turi.xposi_m(a1)
-	move.w	xposi(a0),xposi_mm(a1)
+	move.w	xposi(a0),turi.xposi_mm(a1)
 	move.b	userflag(a0),userflag(a1)
 	move.b	#$40/2,sprhsize(a1)
 	move.w	d2,xlength_m(a1)
@@ -370,7 +370,7 @@ yturimove3:
 	bsr.w	actionsub
 *	bra.w	yturifoutchk
 yturifoutchk:
-	move.w	xposi_mm(a0),d0
+	move.w	turi.xposi_mm(a0),d0
 	andi.w	#$ff80,d0
 	move.w	scra_h_posit,d1
 	subi.w	#$0080,d1

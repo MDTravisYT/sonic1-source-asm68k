@@ -9,7 +9,7 @@
 
 *	globals	on
 
-movetimer	equ	$30
+fun.movetimer	equ	$30
 moveflag	equ	$32
 ;------------------------------------------------------------------------------
 fun:
@@ -30,12 +30,12 @@ funinit:
 funmove:
 	btst.b	#1,userflag(a0)
 	bne.b	?jump2
-	subq.w	#1,movetimer(a0)
+	subq.w	#1,fun.movetimer(a0)
 	bpl.b	?jump2
-	move.w	#2*60,movetimer(a0)
+	move.w	#2*60,fun.movetimer(a0)
 	bchg.b	#0,moveflag(a0)
 	beq.b	?jump2
-	move.w	#3*60,movetimer(a0)
+	move.w	#3*60,fun.movetimer(a0)
 ?jump2:
 	tst.b	moveflag(a0)
 	bne.w	?end
