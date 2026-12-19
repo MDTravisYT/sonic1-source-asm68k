@@ -126,6 +126,7 @@
 	include	DATA/DATA3.ASM	; Level sprite assets
 	include	DATA/DATA4.ASM	; Level data assets part 1
 	include	DATA/DATA5.ASM	; Level data assets part 2
+	include	DATA/DATA6.ASM	; Character graphics
 
 ;	Placeholder externs
 asettbl:	; ACTTBL.ASM
@@ -147,20 +148,6 @@ zone4scd:	; ZONESCD.LIB
 zone5scd:	; ZONESCD.LIB
 zone6scd:	; ZONESCD.LIB
 
-boss1cg:
-boss2cg:
-masincg:
-bfirecg:
-endblkcg:
-endplaycg:
-rogocg:
-edchaoscg:
-endbosscg:
-staffcg:
-b7legcg:
-pistoncg:
-boss7cg:
-endhanacg:
 takicg:
 yogancg1:
 yogancg2:
