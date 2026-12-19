@@ -147,7 +147,7 @@ memcopy	macro	xx,yy,zz
 ;-------------------------------------------------------
 ravdma	macro	xx,yy,zz,nn
 	lea	vdp_cmd,a5
-	ifne	(nn=2)
+	ifeq	(nn=2)
 	move.w	#($80+15)*256+nn,(a5)
 	endif
 	move.l	#(($80+20)*$100+((zz)/$100))*$10000+($80+19)*$100+(((zz))&$ff),(a5)
@@ -159,7 +159,7 @@ ravdma	macro	xx,yy,zz,nn
 	move.w	#$4000+($3fff&((yy))),(a5)
 	move.w	#$80+(((yy))>>14),dmastack
 	move.w	dmastack,(a5)
-	ifne	(nn=2)
+	ifeq	(nn=2)
 	move.w	#($80+15)*256+2,(a5)
 	endif
 	endm
@@ -174,7 +174,7 @@ ravdma	macro	xx,yy,zz,nn
 
 racdma	macro	xx,yy,zz,nn
 	lea	vdp_cmd,a5
-	ifne	(nn=2)
+	ifeq	(nn=2)
 	move.w	#($80+15)*256+nn,(a5)
 	endif
 	move.l	#(($80+20)*$100+((zz)/$100))*$10000+($80+19)*$100+(((zz))&$ff),(a5)
@@ -185,7 +185,7 @@ racdma	macro	xx,yy,zz,nn
 	move.w	#$c000+yy,(a5)
 	move.w	#$0080,dmastack
 	move.w	dmastack,(a5)
-	ifne	(nn=2)
+	ifeq	(nn=2)
 	move.w	#($80+15)*256+2,(a5)
 	endif
 	endm
@@ -200,7 +200,7 @@ racdma	macro	xx,yy,zz,nn
 
 filldma	macro	xx,yy,zz,nn
 	lea	vdp_cmd,a5
-	ifne	(nn=2)
+	ifeq	(nn=2)
 	move.w	#($80+15)*256+nn,(a5)
 	endif
 	move.l	#(($80+20)*$100+(((yy)-1)/$100))*$10000+($80+19)*$100+(((yy)-1)&$ff),(a5)
@@ -211,7 +211,7 @@ filldma	macro	xx,yy,zz,nn
 	move.w	(a5),d1
 	btst.l	#1,d1
 	bne.b	?loop\@
-	ifne	(nn=2)
+	ifeq	(nn=2)
 	move.w	#($80+15)*256+2,(a5)
 	endif
 	endm
@@ -225,7 +225,7 @@ filldma	macro	xx,yy,zz,nn
 ;-------------------------------------------------------
 copydma	macro	xx,yy,zz,nn
 	lea	vdp_cmd,a5
-	ifne	(nn=2)
+	ifeq	(nn=2)
 	move.w	#($80+15)*256+nn,(a5)
 	endif
 	move.l	#(($80+20)*$100+((zz)/$100))*$10000+($80+19)*$100+(((zz))&$ff),(a5)
@@ -240,7 +240,7 @@ copydma	macro	xx,yy,zz,nn
 	btst.l	#1,d1
 	bne.b	?loop\@
 
-	ifne	(nn=2)
+	ifeq	(nn=2)
 	move.w	#($80+15)*256+2,(a5)
 	endif
 	endm

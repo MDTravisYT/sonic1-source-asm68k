@@ -45,7 +45,7 @@ nouse_int:
 trap:
 	nop
 	nop
-	bra	error
+	bra.s	error
 ;------------------------------------------------------------------------------
 start:
 	include	icd_blk4.prg
