@@ -14,7 +14,7 @@ dai2.xposi_m	equ	$34
 dai2timer	equ	$36
 dai2flag	equ	$38
 dai2.moveoffset	equ	$3a
-switchno	equ	$3c
+dai2.switchno	equ	$3c
 
 *	globals	on
 ;------------------------------------------------------------------------------
@@ -94,7 +94,7 @@ dai2init:
 	move.b	userflag(a0),d0
 	bpl.b	?end
 	andi.b	#$0f,d0
-	move.b	d0,switchno(a0)
+	move.b	d0,dai2.switchno(a0)
 	move.b	#5,userflag(a0)
 	cmpi.b	#7,patno(a0)
 	bne.b	?jump3
@@ -211,7 +211,7 @@ dai2_swu:
 	bne.b	?jump2
 	cmpi.w	#$100,stageno
 	bne.b	?jump00
-	cmpi.b	#3,switchno(a0)
+	cmpi.b	#3,dai2.switchno(a0)
 	bne.b	?jump00
 	clr.b	waterstop
 	move.w	playerwk+xposi,d0
@@ -221,7 +221,7 @@ dai2_swu:
 ?jump00:
 	lea	switchflag,a2
 	moveq	#0,d0
-	move.b	switchno(a0),d0
+	move.b	dai2.switchno(a0),d0
 	btst.b	#0,(a2,d0.w)
 	beq.b	?end
 	cmpi.w	#$100,stageno
@@ -258,7 +258,7 @@ dai2_swu:
 dai2_swd:
 *	cmpi.w	#$100,stageno
 *	bne.b	?jump00
-*	cmpi.b	#3,switchno(a0)
+*	cmpi.b	#3,dai2.switchno(a0)
 *	bne.b	?jump00
 *	clr.b	waterstop
 *	move.w	playerwk+xposi,d0
@@ -270,7 +270,7 @@ dai2_swd:
 	bne.b	?jump2
 	lea	switchflag,a2
 	moveq	#0,d0
-	move.b	switchno(a0),d0
+	move.b	dai2.switchno(a0),d0
 	tst.b	(a2,d0.w)
 	bpl.b	?end
 	move.b	#1,dai2flag(a0)
@@ -324,7 +324,7 @@ dai2_swl:
 	bne.b	?jump2
 	lea	switchflag,a2
 	moveq	#0,d0
-	move.b	switchno(a0),d0
+	move.b	dai2.switchno(a0),d0
 	btst.b	#0,(a2,d0.w)
 	beq.b	?end
 	move.b	#1,dai2flag(a0)
@@ -358,7 +358,7 @@ dai2_swr:
 	bne.b	?jump2
 	lea	switchflag,a2
 	moveq	#0,d0
-	move.b	switchno(a0),d0
+	move.b	dai2.switchno(a0),d0
 	tst.b	(a2,d0.w)
 	bpl.b	?end
 	move.b	#1,dai2flag(a0)

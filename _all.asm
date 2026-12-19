@@ -78,6 +78,8 @@
 	include	SISOO.ASM	; SLZ seesaw
 	include	BROBO.ASM	; Walking bomb enemy
 	include	UNI.ASM		; Orbinaut enemy
+	include	YARI.ASM	; LZ Harpoon code
+	include	DAI3.ASM	; LZ water surface blocks
 
 ;	Placeholder externs
 asettbl:	; ACTTBL.ASM
@@ -101,7 +103,6 @@ bten:		; BTEN.ASM
 piston:		; B7ETC.ASM
 playdamageset:	; COLI.ASM
 playdieset:	; COLI.ASM
-dai3:		; DAI3.ASM
 dai4:		; DAI4.ASM
 divdevtbl:	; DEVTBL.ASM
 mapinittbl:	; DEVTBL.ASM
@@ -145,7 +146,6 @@ play02:		; SPACT.ASM
 sprmapset:	; SPRSCR.ASM
 sprscr:		; SPRSCR.ASM
 staff:		; STAFF.ASM
-yari:		; YARI.ASM
 yukae:		; YUKAE.ASM
 yukai:		; YUKAI.ASM
 zone1scd:	; ZONESCD.LIB
