@@ -91,10 +91,15 @@
 	include	MAWARU.ASM	; SBZ wheel that grabs Sonic
 	include	HAGURUMA.ASM	; SBZ disk that Sonic runs around
 	include	BELT.ASM	; SBZ conveyor belt collision
+	include	PATA.ASM	; SBZ spinning platforms & trap doors
+	include	NOKO.ASM	; SBZ spinning blades
+	include	DAI4.ASM	; SBZ block objects (large block) and giant platform (SBZ4)
+	include	YUKAE.ASM	; SBZ vanishing block platform code
+	include	ELE.ASM		; SBZ zapper
+	include	BELTC.ASM	; SBZ conveyor platforms
 
 ;	Placeholder externs
 asettbl:	; ACTTBL.ASM
-beltc:		; BELTC.ASM
 boss1:		; BOSS1.ASM
 btama:		; BOSS1.ASM
 boss2:		; BOSS2.ASM
@@ -112,18 +117,14 @@ piston:		; B7ETC.ASM
 pcol:		; COLI.ASM
 playdamageset:	; COLI.ASM
 playdieset:	; COLI.ASM
-dai4:		; DAI4.ASM
 divdevtbl:	; DEVTBL.ASM
 mapinittbl:	; DEVTBL.ASM
 edit:		; EDIT.ASM
 efectwrt:	; EFECT.ASM
-ele:		; ELE.ASM
 imo:		; IMO.ASM
 lamp:		; LAMP.ASM
 zonemaptbl:	; MAPTBL.LIB
 masin:		; MASIN.ASM
-noko:		; NOKO.ASM
-pata:		; PATA.ASM
 playload:	; SAVE.ASM
 save:		; SAVE.ASM
 contwrt:	; SCORE.ASM
@@ -141,7 +142,6 @@ play02:		; SPACT.ASM
 sprmapset:	; SPRSCR.ASM
 sprscr:		; SPRSCR.ASM
 staff:		; STAFF.ASM
-yukae:		; YUKAE.ASM
 yukai:		; YUKAI.ASM
 zone1scd:	; ZONESCD.LIB
 zone2scd:	; ZONESCD.LIB

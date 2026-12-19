@@ -9,16 +9,16 @@
 ;	.extern	frameoutchk,soundset
 
 kassyasound	equ	$2c		;2:
-frameoutflag	equ	$2e		;1:
+kassya.frameoutflag	equ	$2e		;1:
 kassya_no	equ	$2f		;1:
 kassya.xposi_m	equ	$30		;2:
 kassya.yposi_m	equ	$32		;2:
-movexposi	equ	$34		;2:
-moveyposi	equ	$36		;2:
-movecnt		equ	$38		;2:
-movecntadd	equ	$3a		;1:
+kassya.movexposi	equ	$34		;2:
+kassya.moveyposi	equ	$36		;2:
+kassya.movecnt	equ	$38		;2:
+kassya.movecntadd	equ	$3a		;1:
 kassya_flag	equ	$3b		;1:
-moveadr		equ	$3c		;4:
+kassya.moveadr	equ	$3c		;4:
 
 *	globals	on
 
@@ -42,7 +42,7 @@ kassyafoutchk:
 ?frameout:
 	cmpi.b	#2,stageno+1
 	bne.b	?jump2
-*	tst.b	frameoutflag(a0)
+*	tst.b	kassya.frameoutflag(a0)
 *	beq.b	?jump2
 	cmpi.w	#-$80,d0
 	bcc.b	?jump
@@ -83,33 +83,33 @@ kassyainit:
 	andi.w	#$0f*2,d0
 	lea	kassyapositbl(pc),a2
 	adda.w	(a2,d0.w),a2
-	move.w	(a2)+,movecnt(a0)
+	move.w	(a2)+,kassya.movecnt(a0)
 	move.w	(a2)+,kassya.xposi_m(a0)
-	move.l	a2,moveadr(a0)
+	move.l	a2,kassya.moveadr(a0)
 	andi.w	#$0f,d1
 	lsl.w	#2,d1
-	move.b	d1,movecnt(a0)
-	move.b	#4,movecntadd(a0)
+	move.b	d1,kassya.movecnt(a0)
+	move.b	#4,kassya.movecntadd(a0)
 	tst.b	kassyaflag
 	beq.b	?jump
 	move.b	#1,kassya_flag(a0)
-	neg.b	movecntadd(a0)
+	neg.b	kassya.movecntadd(a0)
 	moveq	#0,d1
-	move.b	movecnt(a0),d1
-	add.b	movecntadd(a0),d1
-	cmp.b	movecnt+1(a0),d1
+	move.b	kassya.movecnt(a0),d1
+	add.b	kassya.movecntadd(a0),d1
+	cmp.b	kassya.movecnt+1(a0),d1
 	bcs.b	?jump2
 	move.b	d1,d0
 	moveq	#0,d1
 	tst.b	d0
 	bpl.b	?jump2
-	move.b	movecnt+1(a0),d1
+	move.b	kassya.movecnt+1(a0),d1
 	subq.b	#4,d1
 ?jump2:
-	move.b	d1,movecnt(a0)
+	move.b	d1,kassya.movecnt(a0)
 ?jump:
-	move.w	0(a2,d1.w),movexposi(a0)
-	move.w	2(a2,d1.w),moveyposi(a0)
+	move.w	0(a2,d1.w),kassya.movexposi(a0)
+	move.w	2(a2,d1.w),kassya.moveyposi(a0)
 	bsr.w	kassyaspdset
 	bra.w	kassyadai
 kassyainit2:
@@ -144,7 +144,7 @@ kassyainit2:
 ;	move.w	(a2)+,xposi(a1)
 ;	move.w	(a2)+,yposi(a1)
 ;	move.w	d2,kassya.xposi_m(a1)
-;	move.b	d3,frameoutflag(a1)
+;	move.b	d3,kassya.frameoutflag(a1)
 ;	addq.b	#word*3,r_no0(a1)
 ;	move.l	#kassyapat,patbase(a1)
 ;	move.w	#$03f6,sproffset(a1)
@@ -170,7 +170,7 @@ kassyainit2:
 	move.w	(a2)+,yposi(a1)
 	move.w	(a2)+,d0
 	move.b	d0,userflag(a1)
-*	move.b	d3,frameoutflag(a1)
+*	move.b	d3,kassya.frameoutflag(a1)
 ?worknai2:
 	dbra	d1,?loop2
 	addq.l	#4,sp
@@ -236,32 +236,32 @@ kassyasub:
 	bne.b	?jump
 	move.b	#1,kassya_flag(a0)
 	move.b	#1,kassyaflag
-	neg.b	movecntadd(a0)
+	neg.b	kassya.movecntadd(a0)
 	bra.b	?jump1
 ?jump:
 	move.w	xposi(a0),d0
-	cmp.w	movexposi(a0),d0
+	cmp.w	kassya.movexposi(a0),d0
 	bne.b	?end
 	move.w	yposi(a0),d0
-	cmp.w	moveyposi(a0),d0
+	cmp.w	kassya.moveyposi(a0),d0
 	bne.b	?end
 ?jump1:
 	moveq	#0,d1
-	move.b	movecnt(a0),d1
-	add.b	movecntadd(a0),d1
-	cmp.b	movecnt+1(a0),d1
+	move.b	kassya.movecnt(a0),d1
+	add.b	kassya.movecntadd(a0),d1
+	cmp.b	kassya.movecnt+1(a0),d1
 	bcs.b	?jump2
 	move.b	d1,d0
 	moveq	#0,d1
 	tst.b	d0
 	bpl.b	?jump2
-	move.b	movecnt+1(a0),d1
+	move.b	kassya.movecnt+1(a0),d1
 	subq.b	#4,d1
 ?jump2:
-	move.b	d1,movecnt(a0)
-	movea.l	moveadr(a0),a1
-	move.w	0(a1,d1.w),movexposi(a0)
-	move.w	2(a1,d1.w),moveyposi(a0)
+	move.b	d1,kassya.movecnt(a0)
+	movea.l	kassya.moveadr(a0),a1
+	move.w	0(a1,d1.w),kassya.movexposi(a0)
+	move.w	2(a1,d1.w),kassya.moveyposi(a0)
 	bsr.w	kassyaspdset
 ?end:
 	bsr.w	speedset2
@@ -270,7 +270,7 @@ kassyaspdset:
 	moveq	#0,d0
 	move.w	#-$100,d2
 	move.w	xposi(a0),d0
-	sub.w	movexposi(a0),d0
+	sub.w	kassya.movexposi(a0),d0
 	bcc.b	?jump
 	neg.w	d0
 	neg.w	d2
@@ -278,7 +278,7 @@ kassyaspdset:
 	moveq	#0,d1
 	move.w	#-$100,d3
 	move.w	yposi(a0),d1
-	sub.w	moveyposi(a0),d1
+	sub.w	kassya.moveyposi(a0),d1
 	bcc.b	?jump2
 	neg.w	d1
 	neg.w	d3
@@ -287,7 +287,7 @@ kassyaspdset:
 	bcs.b	?yposi	*x>y
 ?xposi:
 	move.w	xposi(a0),d0
-	sub.w	movexposi(a0),d0
+	sub.w	kassya.movexposi(a0),d0
 	beq.b	?xposi2
 	ext.l	d0
 	asl.l	#8,d0
@@ -302,7 +302,7 @@ kassyaspdset:
 	rts
 ?yposi:
 	move.w	yposi(a0),d1
-	sub.w	moveyposi(a0),d1
+	sub.w	kassya.moveyposi(a0),d1
 	beq.b	?yposi2
 	ext.l	d1
 	asl.l	#8,d1
