@@ -123,6 +123,7 @@
 	include	DATA/DATA0.ASM	; Branding graphics
 	include	DATA/DATA1.ASM	; Player assets
 	include	DATA/DATA2.ASM	; Special Stage assets
+	include	DATA/DATA3.ASM	; Level sprite assets
 
 ;	Placeholder externs
 asettbl:	; ACTTBL.ASM
@@ -144,139 +145,43 @@ zone4scd:	; ZONESCD.LIB
 zone5scd:	; ZONESCD.LIB
 zone6scd:	; ZONESCD.LIB
 
-endhanacg:	; DATA/ENDCG.ASM
-staffcg:	; DATA/ENDCG.ASM
-contcg:		; DATA/ETCCG.ASM
-sdsoniccg:	; DATA/ETCCG.ASM
-zonecg:		; DATA/ETCCG.ASM
-enkeicg:	; DATA/ZONE1BLK.ASM (also exists in DATA/SPR3CG.ASM but not public)
-zone1blk:	; DATA/ZONE1BLK.ASM
-zone1map:	; DATA/ZONE1MAP.ASM
-takicg:
-himawaricg:
-hanacg:
-yogancg1:
-yogancg2:
-efirecg:
-bomcg:
-bigringcg:
-
-zone1cg:
-zone2cg:
 zone2blk:
 zone2map:
-zone3cg:
 zone3blk:
 zone3map:
-zone4cg:
 zone4blk:
 zone4map:
-zone5cg:
 zone5blk:
 zone5map:
-zone6cg:
 zone6blk:
 zone6map:
-savecg:
-scorecg:
-playnocg:
-ringcg:
-tencg:
-itemcg:
-yararecg:
-overcg:
-greencg:
-jyamacg:
-kanicg:
-hachicg:
-fishcg:
-kamerecg:
-musicg:
-togecg:
-jumpcg:
-jump2cg:
-burankocg:
-hashicg:
-togehcg2:
-tamacg:
-brkabecg:
-kagebcg:
-iwacg:
-sekichyucg:
-mizucg:
-suimencg:
-tetsukyucg:
-bencg:
-awacg:
-ugokudaicg:
-tobiracg:
-yacg:
-moguracg:
-boucg:
-yukabcg:
-kassyacg:
-kazaricg:
-ukabuiwacg:
-unicg:
-fish2cg:
-switchcg:
-ukuishicg:
-fecg:
-firecg:
-ochicg:
-yogancg:
-yadocg:
-batcg:
-imocg:
-swichcg:
-blockcg:
-brobocg:
-break4:
-kowarecg:
-sisoocg:
-senpukicg:
-hashiracg:
-burancocg:
-hassyacg:
-sballcg:
-arumacg:
-bobincg:
-fetamacg:
-tekyucg:
-spcg:
-door6cg:
-yukaicg:
-butacg:
-rkagecg:
-mawaricg:
-nokocg:
-fire6cg:
-dai6cg:
-yukaecg:
-yukagcg:
-yukahcg:
-elecg:
-pyukacg:
-yukafcg:
+zone1blk:
+zone1map:
+zone2cg:
+zone3cg:
+zone4cg:
+zone5cg:
+zone6cg:
 boss1cg:
 boss2cg:
 masincg:
 bfirecg:
-golecg:
-btencg:
-ebigringcg:
-usagicg:
-fliccg:
-pengcg:
-azarcg:
-risucg:
-fbutacg:
-niwacg:
-edchaoscg:
+zone1cg:
+endblkcg:
 endplaycg:
 rogocg:
+edchaoscg:
 endbosscg:
-boss7cg:
+staffcg:
 b7legcg:
 pistoncg:
-endblkcg:
+boss7cg:
+endhanacg:
+takicg:
+yogancg1:
+yogancg2:
+efirecg:
+bomcg:
+himawaricg:
+hanacg:
+bigringcg:
