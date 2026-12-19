@@ -24,7 +24,7 @@ player.mutekitimer	equ	$32
 player.speeduptimer	equ	$34
 
 footdir		equ	$36		;2: foot direction
-fcolflag	equ	$38		;1: foot colition flag
+player.fcolflag	equ	$38		;1: foot colition flag
 *yposi_m	equ	$38		;2: yposi master
 player.dietimer	equ	$3a		;2: die timer
 player.jumpflag	equ	$3c		;1: jumpflag
@@ -845,7 +845,7 @@ jumpchk:
 	bclr.b	#cd_push,cddat(a0)
 	addq.l	#4,sp
 	move.b	#1,player.jumpflag(a0)
-	clr.b	fcolflag(a0)
+	clr.b	player.fcolflag(a0)
 
 	move.w	#$a0,d0
 	jsr	soundset
@@ -972,7 +972,7 @@ keispd2:
 *プレイヤーが落下するかのチェック
 fallchk:
 	nop
-	tst.b	fcolflag(a0)
+	tst.b	player.fcolflag(a0)
 	bne.b	?end
 	tst.w	player.falltimer(a0)
 	bne.b	?jump
@@ -1043,7 +1043,7 @@ direcchg:
 ;					@
 *------------------------------------------------------------------------------
 *ジャンプ時のコリジョンチェック
-jumpdotmax	equ	-8
+player.jumpdotmax	equ	-8
 jumpcolchk:
 	move.w	xspeed(a0),d1
 	move.w	yspeed(a0),d2
@@ -1156,7 +1156,7 @@ jumpcol_l:
 *	addq.b	#8,d0
 *	neg.b	d0
 *	cmp.b	d0,d1
-*	cmpi.w	#jumpdotmax,d1
+*	cmpi.w	#player.jumpdotmax,d1
 *	blt.b	?jump4
 	add.w	d1,yposi(a0)
 	move.b	d3,direc(a0)
@@ -1238,7 +1238,7 @@ jumpcol_r:
 *	addq.b	#8,d0
 *	neg.b	d0
 *	cmp.b	d0,d1
-*	cmpi.w	#jumpdotmax,d1
+*	cmpi.w	#player.jumpdotmax,d1
 *	blt.b	?jump4
 	add.w	d1,yposi(a0)
 	move.b	d3,direc(a0)

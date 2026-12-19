@@ -86,6 +86,7 @@
 	include	MIZU.ASM	; LZ waterfall decorations
 	include	PLAYER.ASM	; Sonic object
 	include	PLAYSUB.ASM	; Sonic's bubbles when underwater, drowning countdown, shield, invincible sparkles
+	include	FCOL.ASM	; General stage tile collision routine, "foot colition"
 
 ;	Placeholder externs
 asettbl:	; ACTTBL.ASM
@@ -125,8 +126,6 @@ emycol_u:	; DIRCOL.ASM
 edit:		; EDIT.ASM
 efectwrt:	; EFECT.ASM
 ele:		; ELE.ASM
-fcol:		; FCOL.ASM
-scdcnv:		; FCOL.ASM
 haguruma:	; HAGURUMA.ASM
 imo:		; IMO.ASM
 lamp:		; LAMP.ASM
@@ -142,6 +141,10 @@ score:		; SCORE.ASM
 scoreinit:	; SCORE.ASM
 scoreset:	; SCORE.ASM
 scoreup:	; SCORE.ASM
+scddirtbl:	; SCDTBL.LIB
+scdtbl:		; SCDTBL.LIB
+scdtblwk:	; SCDTBL.LIB
+scdtblwk2:	; SCDTBL.LIB
 shooter:	; SHOOTER.ASM
 play01:		; SPACT.ASM
 play02:		; SPACT.ASM
