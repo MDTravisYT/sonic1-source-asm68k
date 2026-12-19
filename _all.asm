@@ -119,6 +119,9 @@
 	include	SCORE.ASM	; HUD object
 	include	EDIT.ASM	; Item placement mode code
 	include	DEVTBL.ASM	; Art list scripts ("PLCs")
+	
+	include	DATA/DATA0.ASM	; Branding graphics
+	include	DATA/DATA1.ASM	; Player assets
 
 ;	Placeholder externs
 asettbl:	; ACTTBL.ASM
@@ -147,18 +150,7 @@ contcg:		; DATA/ETCCG.ASM
 sdsoniccg:	; DATA/ETCCG.ASM
 zonecg:		; DATA/ETCCG.ASM
 metpat:		; DATA/METALCG.ASM
-playcg:		; DATA/PLAYCG.ASM
-playpat:	; DATA/PLAYPAT.ASM
-playwrtpat:	; DATA/PLAYWRT.ASM
-logocg:		; DATA/SEGA.ASM
-logomap:	; DATA/SEGA.ASM
 tilemap:	; DATA/TILECG.ASM
-titlecg:	; DATA/TITLECG.ASM
-titlemap:	; DATA/TITLECG.ASM
-titlesp:	; DATA/TITLECG.ASM
-tmcg:		; DATA/TITLECG.ASM
-tonderucg:	; DATA/TITLECG.ASM
-tonderumap:	; DATA/TITLECG.ASM
 enkeicg:	; DATA/ZONE1BLK.ASM (also exists in DATA/SPR3CG.ASM but not public)
 zone1blk:	; DATA/ZONE1BLK.ASM
 zone1map:	; DATA/ZONE1MAP.ASM
@@ -193,8 +185,6 @@ playnocg:
 ringcg:
 tencg:
 itemcg:
-bariacg:
-mutekicg:
 yararecg:
 overcg:
 greencg:
