@@ -166,6 +166,7 @@ mogurachg2:
 mogurachg3:
 	dc.b	04-1	;timer
 	dc.b	04,-1
+	even
 ;------------------------------------------------------------------------------
 mogurapat:
 	dc.w	mogurasp0-mogurapat

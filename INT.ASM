@@ -369,7 +369,9 @@ h_int:
 	clr.b	waterflag2
 	movem.l	d0-d7/a0-a6,-(sp)	;reg. push
 	bsr.w	gameint1sub
+	ifeq	testing		;	REMOVE WHEN SHIPPED
 	jsr	sound
+	endif
 	movem.l	(sp)+,d0-d7/a0-a6	;reg. pop
 	rte
 

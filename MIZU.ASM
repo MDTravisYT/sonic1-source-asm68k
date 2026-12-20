@@ -69,6 +69,7 @@ mizuchg:
 mizuchg0:
 	dc.b	06-1	;timer
 	dc.b	09,10,11,-1
+	even
 ;------------------------------------------------------------------------------
 mizupat:
 	dc.w	mizusp0-mizupat

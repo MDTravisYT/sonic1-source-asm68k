@@ -366,6 +366,7 @@ yoganc_move_tbl:
 yogancinittbl:
 	;	 40*40  80*40 100*40
 	dc.b	$80+22,$80+20,$80+21
+	even
 yogancinit:
 	addq.b	#word,r_no0(a0)
 	moveq	#0,d0
@@ -405,6 +406,7 @@ yogancpat:
 	dc.w	yogancsp0-yogancpat
 yogancsp0:
 	dc.b	$00
+	even
 
 ;	comment				@
 ;	dc.w	yogancsp0-yogancpat
@@ -455,6 +457,7 @@ yoganchg4:
 yoganchg5:
 	dc.b	03-1	;timer
 	dc.b	17,18,-1
+	even
 ;------------------------------------------------------------------------------
 yogan2chg:
 	dc.w	yogan2chg0-yogan2chg

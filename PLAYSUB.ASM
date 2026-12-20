@@ -806,6 +806,7 @@ backtosp6:
 	dc.b	$04
 backtosp7:
 	dc.b	$00,$08,$27,$30+$28
+	even
 
 ;------------------------------------------------------------------------------
 mizuhanechg:
@@ -813,6 +814,7 @@ mizuhanechg:
 mizuhanechg0:
 	dc.b	05-1	;timer
 	dc.b	00,01,02,-4
+	even
 ;------------------------------------------------------------------------------
 mizuhanepat:
 	dc.w	mizuhanesp0-mizuhanepat
