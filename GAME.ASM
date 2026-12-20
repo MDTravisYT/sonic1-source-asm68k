@@ -120,7 +120,7 @@ game:
 	bne.b	?jump00
 	moveq	#6,d0
 ?jump00:
-	lea	soundtblg,a1
+	lea	soundtblg.l,a1
 	move.b	(a1,d0.w),d0
 	bsr.w	bgmset
 	move.b	#zone_act,actwk02
@@ -260,11 +260,11 @@ game:
 	bra.b	?jmp6
 ?jmp5:
 	moveq	#2,d0
-	jsr	divdevset
+	jsr	divdevset.l
 	moveq	#0,d0
 	move.b	stageno,d0
 	addi.w	#21,d0
-	jsr	divdevset
+	jsr	divdevset.l
 ?jmp6:
 	bclr.b	#7,gmmode
 gameloop:
@@ -609,7 +609,7 @@ watercoli:
 	andi.b	#$3f,d0
 	bne.b	?jump02
 	move.w	#$d0,d0
-	jsr	soundset
+	jsr	soundset.l
 ?jump02:
 	tst.b	waterstop.w
 	bne.w	?end
@@ -705,18 +705,20 @@ mizucoli:
 	andi.b	#$1f,d0			*$3f,d0
 	bne.b	?jump4
 	move.w	#$d0,d0
-	jsr	soundset
+	jsr	soundset.l
 ?jump4:
 	rts
 mizuflagtbl:
 	dc.b	$0a,$f5,$0a,$f6,$f5,$f4,$0b
 *	dc.b	$06,$f9,$06,$fa,$f9,$f8,$07
 *	dc.b	$06,$f9,$f9,$06,$fa,$f9,$f8,$07
+	even
 mizutbl:
 	dc.b	$02,$07
 	dc.b	$03,$4c,$4b,$08,$04
 *	dc.b	$02,$07,$4d
 *	dc.b	$03,$4c,$4b,$08,$04
+	even
 
 ;------------------------------------------------------------------------------
 swbuffer	equ	$80000

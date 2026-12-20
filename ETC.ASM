@@ -13,7 +13,7 @@ sync:
 	ei
 ?loop0:
 	tst.b	int_flg
-	bne	?loop0
+	bne.s	?loop0
 	rts
 
 ;-------------------------------------------------------

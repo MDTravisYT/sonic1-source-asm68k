@@ -72,7 +72,7 @@ adva:
 	lea	tmcg,a0			; tm cg set
 	bsr.w	bitdev
 
-	ldirvm	ascii,$680*$20,$29*$20/2
+	ldirvm	(ascii).l,$680*$20,$29*$20/2
 
 	move.b	#0,plflag
 	move.w	#0,editmode
