@@ -123,7 +123,7 @@ cont_tbl:
 	dc.w	$008a+20*02,$008a+20*13,$008a+20*01,$008a+20*14,$008a+20*00
 cont_init2:
 	movea.l	a0,a1
-	lea	cont_tbl,a2
+	lea	cont_tbl.l,a2
 	moveq	#0,d1
 	move.b	continue_suu,d1
 	subq.b	#2,d1
@@ -242,6 +242,7 @@ contplaychg:
 contplaychg0:
 	dc.b	05-1	;timer
 	dc.b	01,01,01,01,02,02,02,03,03,-1
+	even
 *------------------------------------------------------------------------------
 contpat:
 	dc.w	contsp0-contpat
