@@ -110,6 +110,7 @@ logomap:
 	dc.b	$51,$23,$10,$88,$bd,$22,$35,$0c,$8b,$83,$0c,$8b,$80,$fb,$ef,$be
 	dc.b	$fb,$ef,$be,$fb,$ef,$be,$fb,$ef,$be,$fb,$ef,$be,$fb,$ef,$be,$fa
 	dc.b	$e0,$22,$02,$3f,$c0
+	even
 
 
 ;	comment				@

@@ -64,7 +64,7 @@ spgame:
 	bsr.w	bgmset			; bgm set
 
 	move.w	#0,swbufcnt
-	lea	replaytbl,a1
+	lea	replaytbl.l,a1
 *	moveq	#0,d0
 *	move.b	stageno,d0
 	moveq	#6,d0
@@ -160,7 +160,7 @@ spgameloop2:
 	mulu	#10,d0
 	move.w	d0,ringbonus
 	move.w	#$8e,d0			; zone clear bgm set
-	jsr	soundset		; sound set
+	jsr	soundset.l		; sound set
 	memclr	actwk00,$2000/4-1
 	move.b	#spclear_act,actwk17
 spgameloop3:
@@ -587,6 +587,7 @@ spbgscr2:
 
 spbgscrtbl:
 	dc.b	10-1,5*8,3*8,2*8,5*8,3*8,2*8,6*8,3*8,1*8,2*8
+	even
 spbgscrtbl2:
 	dc.b	07-1,6*8,6*8,6*8,5*8,3*8,3*8,3*8
 spbgscrtbl3:
@@ -600,6 +601,5 @@ spbgscrtbl3:
 	dc.b	1*8/2,02
 	dc.b	1*4/2,03
 	dc.b	1*4/2,-01
-	even
 
 ;------------------------------------------------------------------------------

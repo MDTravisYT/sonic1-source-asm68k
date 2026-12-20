@@ -539,6 +539,7 @@ titlecg:
 	dc.b	$ad,$da,$cb,$3c,$b5,$67,$29,$7f,$3e,$5a,$7f,$1d,$0a,$51,$2d,$23
 	dc.b	$2e,$79,$21,$68,$5c,$33,$26,$72,$fd,$e3,$75,$96,$b6,$fe,$f0,$b3
 	dc.b	$96,$6e,$05,$a1,$24,$b4,$2d,$4a,$4d,$44
+	even
 
 titlesp:
 	dc.w	$820d
@@ -997,6 +998,7 @@ tmcg:
 	dc.b	$ec,$fe,$35,$f9,$0d,$7e,$ab,$f6,$0b,$cb,$cb,$db,$dd,$fa,$07,$f0
 	dc.b	$17,$e5,$bf,$41,$f9,$69,$31,$26,$ac,$4b,$2f,$c8,$3f,$55,$fb,$0d
 	dc.b	$e0
+	even
 
 tonderumap:
 	dc.b	$08,$03

@@ -804,6 +804,7 @@ endblkcg:
 	dc.b	$5e,$c1,$3a,$d7,$f7,$93,$f4,$56,$7b,$d3,$a1,$dd,$fa,$3e,$db,$c8
 	dc.b	$1f,$c9,$6c,$1c,$4f,$2b,$31,$2b,$fe,$a3,$dd,$fc,$e1,$7c,$e1,$6a
 	dc.b	$95,$f8,$95,$67,$d8,$3d,$64,$b4,$a8,$a9,$00
+	even
 
 staffcg:
 	dc.w	$8060
