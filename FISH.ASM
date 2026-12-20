@@ -64,6 +64,7 @@ fishchg1:
 fishchg2:
 	dc.b	08-1	;timer
 	dc.b	00,-1
+	even
 ;------------------------------------------------------------------------------
 fishpat:
 	dc.w	fishsp0-fishpat

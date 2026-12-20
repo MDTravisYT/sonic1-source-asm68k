@@ -119,6 +119,7 @@ bariacg:
 	dc.b	$8f,$23,$20,$40,$81,$22,$22,$22,$22,$09,$7d,$53,$d1,$d3,$c1,$df
 	dc.b	$b1,$df,$b5,$69,$b5,$a9,$d5,$af,$9d,$af,$9b,$52,$6d,$49,$b5,$26
 	dc.b	$d7,$86,$bc,$35,$e0
+	even
 
 mutekicg:
 	dc.w	$0024
@@ -153,6 +154,7 @@ mutekicg:
 	dc.b	$f2,$eb,$87,$a6,$10,$cf,$9a,$98,$43,$74,$7d,$7a,$43,$26,$8d,$57
 	dc.b	$94,$aa,$aa,$94,$b8,$6a,$18,$2a,$f3,$ce,$95,$ca,$d1,$a9,$84,$2c
 	dc.b	$fa,$28
+	even
 
 ;	comment				@
 ;mogakicg:

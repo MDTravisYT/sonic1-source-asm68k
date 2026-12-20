@@ -44,6 +44,7 @@ bobincg:
 	dc.b	$9c,$a5,$e8,$67,$e2,$ff,$06,$46,$2b,$e8,$00,$2f,$22,$7a,$90,$03
 	dc.b	$cb,$ce,$77,$cc,$bd,$7e,$dc,$da,$b3,$dc,$27,$51,$f8,$ff,$df,$7a
 	dc.b	$3f,$b1,$fd,$17,$f0,$ff,$59,$fc,$20
+	even
 
 tekyucg:
 	dc.w	$0004
@@ -65,6 +66,7 @@ tekyucg:
 	dc.b	$ea,$e7,$ee,$5c,$fe,$4d,$ef,$d1,$9a,$10,$8e,$f3,$c6,$d6,$1c,$43
 	dc.b	$06,$0b,$3e,$ae,$9d,$95,$f9,$8b,$fb,$93,$f7,$22,$3a,$15,$f9,$71
 	dc.b	$5f,$c1,$fb,$91,$06,$6f,$89,$a8,$17,$41,$82,$d7,$86,$0c,$00
+	even
 
 switchcg:
 	dc.w	$800c
@@ -104,3 +106,4 @@ switchcg:
 	dc.b	$8f,$d4,$7e,$5d,$a5,$6a,$48,$19,$5d,$4e,$bf,$aa,$ca,$71,$6f,$a7
 	dc.b	$4c,$9a,$05,$f7,$fb,$2d,$d4,$00,$fc,$bf,$31,$cc,$7e,$5b,$e5,$24
 	dc.b	$a5,$d8,$71,$45,$af,$ef,$25,$a7,$ce,$1e,$7e,$e1,$05,$c0
+	even

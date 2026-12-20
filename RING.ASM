@@ -477,6 +477,7 @@ ringsp7:
 
 ringsp8:
 	dc.b	$00
+	even
 ;------------------------------------------------------------------------------
 bigringpat:
 	dc.w	bigringsp0-bigringpat

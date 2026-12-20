@@ -15,6 +15,7 @@ greencg:
 	dc.b	$9b,$0f,$63,$99,$7f,$de,$b9,$95,$3f,$5d,$58,$d0,$d0,$d0,$d0,$d7
 	dc.b	$eb,$ad,$7f,$3b,$f0,$08,$fe,$69,$0d,$dd,$f1,$1f,$5f,$f3,$ff,$01
 	dc.b	$fe,$ff,$e1,$75,$7e,$09,$aa,$11,$5c,$d0,$e1,$e9,$fe,$03,$fc,$00
+	even
 
 burankocg:
 	dc.w	$800e
@@ -57,6 +58,7 @@ burankocg:
 	dc.b	$79,$6e,$bd,$a9,$8b,$1d,$45,$8e,$2c,$71,$63,$db,$e5,$bf,$0f,$f4
 	dc.b	$84,$0b,$e6,$b3,$0f,$cf,$0f,$a0,$bc,$3a,$d8,$15,$77,$1c,$0e,$43
 	dc.b	$a0,$30,$80,$a2,$ee,$59,$2e,$2d,$3f,$d3,$b5,$d0
+	even
 
 hashicg:
 	dc.w	$000a
@@ -90,6 +92,7 @@ hashicg:
 	dc.b	$56,$fe,$7d,$ef,$2c,$1f,$4c,$30,$54,$c3,$05,$4c,$30,$54,$c3,$05
 	dc.b	$4b,$ff,$00,$87,$c9,$a8,$7c,$9a,$87,$c9,$a8,$fe,$81,$17,$77,$77
 	dc.b	$6f,$fc,$02,$1f,$26,$a1,$f2,$6a,$1e,$80
+	even
 
 movecg:
 	dc.w	$8004
@@ -107,6 +110,7 @@ movecg:
 	dc.b	$6e,$df,$e8,$4f,$f3,$cf,$ea,$3e,$fc,$97,$f0,$27,$e1,$9f,$d8,$cf
 	dc.b	$c3,$6f,$d9,$7e,$10,$00,$0e,$fd,$b7,$e1,$7b,$f6,$ef,$e1,$cf,$c3
 	dc.b	$bf,$e7,$a0
+	even
 
 tamacg:
 	dc.w	$8026
@@ -151,6 +155,7 @@ tamacg:
 	dc.b	$57,$ab,$a5,$ba,$bf,$18,$a4,$ed,$27,$ab,$23,$d9,$30,$8f,$6e,$9f
 	dc.b	$71,$c9,$e9,$52,$fe,$ab,$1c,$5f,$ab,$27,$69,$4e,$96,$ea,$ce,$98
 	dc.b	$4b,$00
+	even
 
 togecg:
 	dc.w	$8008
@@ -172,6 +177,7 @@ togecg:
 	dc.b	$33,$7f,$a7,$fd,$77,$d5,$ff,$10,$bf,$df,$7e,$c7,$df,$bf,$fd,$47
 	dc.b	$e8,$7b,$3f,$33,$b3,$d0,$3f,$c0,$f4,$02,$a0,$79,$a4,$0d,$4a,$cb
 	dc.b	$9a,$c0,$ac,$d2,$1e,$4b,$81,$9d,$01,$fe,$83,$49,$c0
+	even
 
 togehcg:
 	dc.w	$802c
@@ -223,6 +229,7 @@ togehcg:
 	dc.b	$27,$9d,$44,$23,$b8,$85,$f4,$db,$de,$b9,$f5,$56,$db,$63,$a4,$87
 	dc.b	$49,$14,$bf,$1e,$2f,$fc,$3c,$ea,$21,$08,$b0,$84,$21,$b7,$bd,$73
 	dc.b	$ea,$ac
+	even
 
 togehcg2:
 	dc.w	$8012
@@ -260,6 +267,7 @@ togehcg2:
 	dc.b	$13,$8b,$0e,$2e,$46,$0a,$1c,$38,$2b,$1f,$d0,$43,$06,$db,$25,$3f
 	dc.b	$b1,$61,$8d,$b9,$7b,$c5,$2e,$5f,$87,$a9,$36,$05,$69,$eb,$b0,$e5
 	dc.b	$f2,$5a,$7e,$91,$60
+	even
 
 jyamacg:
 	dc.w	$8018
@@ -305,6 +313,7 @@ jyamacg:
 	dc.b	$40,$01,$e9,$f3,$9c,$28,$69,$5d,$57,$cd,$23,$e6,$97,$cc,$27,$e4
 	dc.b	$a4,$e9,$e1,$b2,$1e,$00,$18,$9a,$6d,$b3,$66,$7c,$d3,$4b,$c7,$6a
 	dc.b	$67,$fa,$00
+	even
 
 ;	comment				@
 ;jyamacg:
@@ -366,6 +375,7 @@ brkabecg:
 	dc.b	$00,$34,$05,$af,$1f,$86,$fd,$20,$4e,$18,$cf,$df,$da,$be,$7f,$4e
 	dc.b	$00,$7e,$c2,$7d,$6e,$9f,$af,$e5,$ef,$e0,$98,$b4,$5e,$03,$33,$8c
 	dc.b	$cb,$f5,$8b,$5f,$c0,$05,$e3,$fc,$18,$b7,$59,$c3,$f9,$7b,$c0,$00
+	even
 
 ;	comment				@
 ;brkabecg:
@@ -421,3 +431,4 @@ kagebcg:
 	dc.b	$3d,$17,$f8,$1a,$de,$b3,$58,$f4,$3d,$01,$35,$f4,$7e,$57,$5f,$a5
 	dc.b	$d0,$9e,$69,$13,$13,$0f,$91,$31,$30,$47,$cc,$f9,$cf,$c2,$0b,$dd
 	dc.b	$e5,$09,$af,$a0,$26,$be,$8b,$dd,$e5,$0e,$50,$0e,$50,$00
+	even

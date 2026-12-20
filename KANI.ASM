@@ -210,6 +210,7 @@ kanichg6:
 kanichg7:
 	dc.b	02-1	;timer
 	dc.b	05,06,-1
+	even
 ;------------------------------------------------------------------------------
 kanipat:
 	dc.w	kanisp0-kanipat

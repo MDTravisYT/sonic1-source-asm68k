@@ -134,6 +134,7 @@ zone3blk:
 	dc.b	$5c,$fc,$ba,$59,$75,$32,$ee,$65,$d6,$cb,$bd,$b7,$73,$6e,$a6,$dd
 	dc.b	$ed,$ba,$d9,$76,$32,$f0,$65,$da,$cb,$c5,$b7,$87,$26,$dd,$8d,$bc
 	dc.b	$5b,$76,$ff
+	even
 
 zone3cg:
 	dc.w	$8297
@@ -810,3 +811,4 @@ zone3cg:
 	dc.b	$a9,$85,$d5,$4e,$d5,$fd,$4a,$fe,$a7,$0f,$d4,$e3,$cd,$4f,$fc,$fe
 	dc.b	$a7,$52,$fe,$a4,$6a,$17,$d3,$f7,$24,$92,$49,$27,$1f,$dc,$d7,$f7
 	dc.b	$24,$92,$47,$f2,$56,$ff,$e1,$f3,$00
+	even

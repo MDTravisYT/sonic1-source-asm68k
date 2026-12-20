@@ -1,6 +1,6 @@
 ;	Main includes for everything
 
-testing = 0	; REMOVE WHEN SHIPPED
+testing = 1	; REMOVE WHEN SHIPPED
 
 	include	_newmacro.asm	; ASM68K replicas of built-in 2500 A.D. macros
 

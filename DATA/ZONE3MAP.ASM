@@ -381,3 +381,4 @@ zone3map:
 	dc.b	$ff,$f8,$fc,$ff,$f8,$fc,$55,$55,$ff,$f8,$fc,$ff,$f8,$fc,$ff,$f8
 	dc.b	$fc,$ff,$f8,$fc,$ff,$f8,$fc,$ff,$f8,$fc,$00,$f0,$01,$ff,$f8,$fc
 	dc.b	$55,$00,$ff,$f8,$fc,$ff,$f8,$fc,$ff,$f8,$2e,$00,$f0,$00,$00,$00
+	even

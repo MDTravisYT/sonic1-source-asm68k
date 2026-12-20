@@ -681,3 +681,4 @@ zone6map:
 	dc.b	$f8,$fc,$ff,$f8,$fc,$ff,$f8,$fc,$ff,$f8,$fc,$ff,$f8,$fc,$ff,$f8
 	dc.b	$fc,$ff,$f8,$fc,$00,$f0,$01,$55,$01,$ff,$f8,$fc,$ff,$f8,$fc,$ff
 	dc.b	$f8,$fc,$ff,$f8,$29,$00,$f0,$00,$00,$00,$00,$00,$00,$00,$00,$00
+	even
