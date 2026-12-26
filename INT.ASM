@@ -446,7 +446,7 @@ h_int2:
 
 	end
 
-	move.w	#windowwk.and.$ffff,windowad
+	move.w	#windowwk&$ffff,windowad
 
 	move.l	a0,-(sp)
 	move.w	windowad,a0

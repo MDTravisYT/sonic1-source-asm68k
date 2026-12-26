@@ -263,7 +263,7 @@ spmapset:
 
 ;	comment				@
 ;spmap	macro	xx,yy
-;	dc.l	xx,(($3fff.and.yy)+$4000)*$10000+(($1c000.and.yy).shr.14)
+;	dc.l	xx,(($3fff&yy)+$4000)*$10000+(($1c000&yy).shr.14)
 ;	endm
 ;*$244
 ;*$280	tile

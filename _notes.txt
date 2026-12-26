@@ -10,3 +10,5 @@ set      = equ
 globals	on = ??? (commented out for now)
 globals	off = ??? (commented out for now)
 equ	$ = equ	*
+.and.    = &
+defl	= ??? (made equ for now)
