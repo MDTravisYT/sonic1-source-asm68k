@@ -1,5 +1,10 @@
 @echo off
+cls
 
 if not exist _built mkdir _built
-IF EXIST "_built\SONIC.BIN" DEL "_built\SONIC.BIN" >NUL
-"_buildtools\asm68k.exe" /k /p /o ae-,c+ _all.asm, "_built\SONIC.BIN", , "_built\SONIC.LST" > "_built\SONIC.LOG"
+if not exist _built\_obj mkdir _built\_obj
+
+call "_buildtools\68k" file1
+call "_buildtools\68k" file2
+
+"_buildtools\psylink" /p @link.l,_built\sonic.bin
