@@ -618,6 +618,7 @@ boss1sp2	equ	*
 
 	dc.b	$e4,$04,$00,$00,$f4
 	dc.b	$ec,$0d,$00,$35,$ec
+	even
 
 boss1sp3	equ	*
 ; B05              Ｈサイズ 056 Ｖサイズ 024
@@ -626,6 +627,7 @@ boss1sp3	equ	*
 	dc.b	$e4,$08,$00,$3d,$f4
 	dc.b	$ec,$09,$00,$40,$ec
 	dc.b	$ec,$05,$00,$46,$04
+	even
 
 boss1sp4	equ	*
 ; B06              Ｈサイズ 056 Ｖサイズ 024

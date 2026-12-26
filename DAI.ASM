@@ -270,6 +270,7 @@ daisp4	equ	*
 	dc.b	$f8,$0f,$00,$08,$d0
 	dc.b	$f8,$0f,$00,$08,$f0
 	dc.b	$f8,$0f,$00,$08,$10
+	even
 
 udaipat:
 	dc.w	udaisp0-udaipat
