@@ -6,3 +6,4 @@ list off = nolist
 list on  = list
 .extern  = xref
 .public  = xdef
+set      = equ
