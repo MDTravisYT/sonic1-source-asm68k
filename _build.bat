@@ -1,12 +1,23 @@
 @echo off
 cls
 
+SET M68K="_buildtools\68k.bat"
+SET LINK="_buildtools\psylink.exe"
+
 if not exist _built mkdir _built
 if not exist _built\_obj mkdir _built\_obj
 
-call "_buildtools\68k.bat" MAIN
-call "_buildtools\68k.bat" INT
-call "_buildtools\68k.bat" IO
-call "_buildtools\68k.bat" COLOR
+call %M68K% MAIN
+call %M68K% INT
+call %M68K% IO
+call %M68K% COLOR
+call %M68K% ETC
+call %M68K% LOGO
+call %M68K% ADVA
+call %M68K% GAME
+call %M68K% SPGAME
+call %M68K% CONT
+call %M68K% ENDING
+call %M68K% ENDDEMO
 
-rem "_buildtools\psylink.exe" /p @link.l,_built\SONIC.BIN
+rem %LINK% /p @link.l,_built\SONIC.BIN

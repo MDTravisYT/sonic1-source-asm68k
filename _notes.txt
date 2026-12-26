@@ -7,3 +7,6 @@ list on  = list
 .extern  = xref
 .public  = xdef
 set      = equ
+globals	on = ??? (commented out for now)
+globals	off = ??? (commented out for now)
+equ	$ = equ	*
