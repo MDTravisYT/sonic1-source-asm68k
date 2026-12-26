@@ -89,6 +89,7 @@ logocg:
 	dc.b	$66,$cc,$75,$db,$7a,$0f,$10,$f1,$2a,$f7,$78,$eb,$b0,$73,$54,$f7
 	dc.b	$7a,$89,$4c,$3d,$f9,$dd,$40,$00,$0e,$2b,$d4,$4a,$33,$a2,$bd,$44
 	dc.b	$fb,$7a,$89,$4c,$3d,$fa,$00
+	even
 
 logomap:
 	dc.b	$07,$0f
@@ -110,6 +111,7 @@ logomap:
 	dc.b	$51,$23,$10,$88,$bd,$22,$35,$0c,$8b,$83,$0c,$8b,$80,$fb,$ef,$be
 	dc.b	$fb,$ef,$be,$fb,$ef,$be,$fb,$ef,$be,$fb,$ef,$be,$fb,$ef,$be,$fa
 	dc.b	$e0,$22,$02,$3f,$c0
+	even
 
 
 ;	comment				@

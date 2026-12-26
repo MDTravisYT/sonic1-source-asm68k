@@ -834,5 +834,6 @@ plw87	equ	*
 
 	dc.b	$f4,$f6
 	dc.b	$25,$06
+	even
 
 

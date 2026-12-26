@@ -119,10 +119,10 @@ sec4	group	org($6b000) ; acttbl
 	include	"_built\_obj\SCORE.OBJ"
 	include	"_built\_obj\EDIT.OBJ"
 	include	"_built\_obj\DEVTBL.OBJ"
-	include	"_built\_obj\data\DATA0.OBJ"
 
 	section.w	data,sec2
 	
+	include	"_built\_obj\data\DATA0.OBJ"
 	include	"_built\_obj\data\DATA1.OBJ"
 	include	"_built\_obj\data\DATA2.OBJ"
 	include	"_built\_obj\data\DATA3.OBJ"

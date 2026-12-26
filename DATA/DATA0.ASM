@@ -1,6 +1,6 @@
 *	org	$34000
 
-	section	main
+	section	data
 
 *	include	asciicg.asm
 	include	data\sega.asm

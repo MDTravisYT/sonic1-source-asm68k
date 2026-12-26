@@ -574,5 +574,6 @@ zone5map:
 	dc.b	$fc,$ff,$f8,$fc,$ff,$f8,$fc,$ff,$f8,$fc,$ff,$f8,$fc,$ff,$f8,$fc
 	dc.b	$ff,$f8,$fc,$ff,$f8,$fc,$aa,$02,$00,$f0,$01,$ff,$f8,$fc,$ff,$f8
 	dc.b	$fc,$ff,$f8,$fc,$ff,$f8,$82,$00,$f0,$00,$00,$00,$00,$00,$00,$00
+	even
 
 
