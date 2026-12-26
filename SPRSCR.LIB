@@ -45,6 +45,7 @@ rotmaptbl0:
 	dc.b	$df,$7d,$f7,$df,$7d,$f7,$df,$7d,$f7,$df,$7d,$f7,$df,$7d,$f7,$df
 	dc.b	$7d,$f7,$df,$7d,$f7,$df,$7d,$f7,$df,$7d,$f7,$df,$7d,$f7,$df,$7d
 	dc.b	$f7,$df,$4f,$f8
+	even
 
 rotmaptbl1:
 	dc.b	$0b,$0f
@@ -115,6 +116,7 @@ rotmaptbl1:
 	dc.b	$f1,$d0,$00,$00,$08,$48,$1f,$73,$91,$e0,$00,$00,$08,$80,$1f,$73
 	dc.b	$91,$f0,$00,$00,$08,$c0,$1f,$72,$0a,$72,$7e,$09,$c0,$1f,$7d,$f7
 	dc.b	$df,$7d,$f7,$df,$7d,$f7,$df,$7d,$f7,$df,$43,$f8
+	even
 
 rotmaptbl2:
 	dc.b	$0b,$07
@@ -174,6 +176,7 @@ rotmaptbl2:
 	dc.b	$00,$44,$00,$00,$03,$af,$b9,$c8,$02,$79,$c9,$e7,$27,$7d,$f7,$df
 	dc.b	$7d,$f7,$df,$7d,$f7,$df,$7d,$f7,$df,$7d,$f7,$df,$7d,$f7,$df,$7d
 	dc.b	$f7,$df,$7d,$f7,$d3,$fe
+	even
 
 rotmaptbl3:
 	dc.b	$0b,$0f
@@ -257,6 +260,7 @@ rotmaptbl3:
 	dc.b	$63,$ed,$72,$1c,$1e,$94,$44,$90,$03,$ef,$be,$fb,$ef,$be,$fb,$ef
 	dc.b	$be,$fb,$ef,$be,$fb,$ef,$be,$fb,$ef,$be,$fb,$ef,$be,$fb,$ef,$be
 	dc.b	$fb,$ef,$b5,$fc
+	even
 
 rotmaptbl4:
 	dc.b	$0b,$0f
@@ -337,6 +341,7 @@ rotmaptbl4:
 	dc.b	$00,$b3,$ee,$72,$00,$36,$00,$00,$00,$bb,$ee,$72,$00,$4e,$9c,$9d
 	dc.b	$39,$3b,$ef,$be,$fb,$ef,$be,$fb,$ef,$be,$fb,$ef,$be,$fb,$ef,$be
 	dc.b	$fb,$ef,$be,$fb,$ef,$be,$fb,$df,$c0
+	even
 
 rotmaptbl5:
 	dc.b	$0b,$0f
@@ -389,6 +394,7 @@ rotmaptbl5:
 	dc.b	$7d,$f7,$df,$7d,$f7,$df,$7d,$f7,$df,$7d,$f7,$df,$7d,$f7,$df,$7d
 	dc.b	$f7,$df,$7d,$f7,$df,$7d,$f7,$df,$7d,$f7,$df,$7d,$f7,$df,$7d,$f7
 	dc.b	$df,$7d,$f7,$df,$7d,$f7,$df,$7d,$f6,$7f,$80
+	even
 
 
 ;	comment				@

@@ -153,6 +153,9 @@ scrinit:
 ;	sound initial
 ;-------------------------------------------------------
 soundinit:
+	ifne	testing		;	REMOVE WHEN SHIPPED
+	rts
+	endif
 ;	rts
 	nop
 

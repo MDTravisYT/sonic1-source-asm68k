@@ -607,6 +607,7 @@ lampchg:
 ?attack2:
 	dc.b	02-1
 	dc.b	01,02,01,03,-1
+	even
 ;-------------------------------
 lamppat:
 	dc.w	lamp_smp00-lamppat	;赤
@@ -630,6 +631,7 @@ lamp_smp02	equ	*	; B06              Ｈサイズ 016 Ｖサイズ 016
 lamp_smp03	equ	*	; B06              Ｈサイズ 016 Ｖサイズ 016
 	dc.b	$01		;輝くランプ②
 	dc.b	$f8,$05,$10,$72,$f8
+	even
 
 ;------------------------------------------------------------------------------
 ;	マップ　テーブル
@@ -645,6 +647,7 @@ onibichg:
 ?attack:
 	dc.b	01-1
 	dc.b	06,05,01,05,07,05,01,05,-1
+	even
 onibipat:
 	dc.w	onibi_smp00-onibipat
 	dc.w	onibi_smp01-onibipat
@@ -708,5 +711,6 @@ onibi_smp09	equ	*	; BB05             Ｈサイズ 032 Ｖサイズ 032
 
 onibi_smp10	equ	*	; BB11             Ｈサイズ 016 Ｖサイズ 016
 	dc.b	$00
+	even
 
 
