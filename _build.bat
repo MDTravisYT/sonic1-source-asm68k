@@ -4,7 +4,6 @@ cls
 if not exist _built mkdir _built
 if not exist _built\_obj mkdir _built\_obj
 
-call "_buildtools\68k" file1
-call "_buildtools\68k" file2
+"_buildtools\68k.bat" MAIN
 
-"_buildtools\psylink" /p @link.l,_built\sonic.bin
+rem "_buildtools\psylink.exe" /p @link.l,_built\SONIC.BIN

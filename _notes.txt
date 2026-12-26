@@ -1,0 +1,8 @@
+2500ad to asm68k compatibility replace stuffs
+
+CREATE SECTIONS IN THE FILES
+
+list off = nolist
+list on  = list
+.extern  = xref
+.public  = xdef
