@@ -109,6 +109,10 @@ mdiceret:
 	ei
 	rte
 icemsgwrt:
+	ifne	testing		;	REMOVE WHEN SHIPPED
+	move.w	#$82*256+%00110000,(vdp_cmd)	;scroll_a base address = 0c000h
+	move.w	#$84*256+%00000111,(vdp_cmd)	;scroll_b base address = 0e000h
+	endif
 	lea	vdp_data,a6
 	svram	sprbbase		; $0040
 	lea	ascii,a0		; ascii cg set

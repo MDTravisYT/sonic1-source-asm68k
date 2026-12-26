@@ -375,6 +375,7 @@ scr_ring:
 	rts
 scr_ringtbl:
 	dc.b	66,67,68,69,00
+	even
 ;------------------------------------------------------------------------------
 scr_bobin:
 	subq.b	#1,2(a0)
@@ -396,6 +397,7 @@ scr_bobin:
 	rts
 scr_bobintbl:
 	dc.b	50,51,50,51,00
+	even
 ;------------------------------------------------------------------------------
 scr_1up:
 	subq.b	#1,2(a0)
@@ -415,6 +417,7 @@ scr_1up:
 	rts
 scr_1uptbl:
 	dc.b	70,71,72,73,00
+	even
 ;------------------------------------------------------------------------------
 scr_revers:
 	subq.b	#1,2(a0)
@@ -436,6 +439,7 @@ scr_revers:
 	rts
 scr_reverstbl:
 	dc.b	43,49,43,49,00
+	even
 ;------------------------------------------------------------------------------
 scr_houseki:
 	subq.b	#1,2(a0)
@@ -458,6 +462,7 @@ scr_houseki:
 	rts
 scr_housekitbl:
 	dc.b	70,71,72,73,00
+	even
 ;------------------------------------------------------------------------------
 scr_break:
 	subq.b	#1,2(a0)
@@ -478,6 +483,7 @@ scr_break:
 	rts
 scr_breaktbl:
 	dc.b	75,76,77,78,75,76,77,78,00
+	even
 
 ;------------------------------------------------------------------------------
 ;------------------------------------------------------------------------------
@@ -638,6 +644,7 @@ scrpattbl:
 	dclw	0,breakpat,$65f0	;76:
 	dclw	0,breakpat,$25f0	;77:
 	dclw	0,breakpat,$45f0	;78:
+	even
 
 sp1uppat:
 warppat:
@@ -662,6 +669,7 @@ golesp1	equ	*
 
 derusp2	equ	*
 	dc.b	$00
+	even
 
 breakpat:
 sphashpat:
@@ -695,6 +703,7 @@ koukasp3	equ	*
 	dc.b	$01
 
 	dc.b	$f4,$0a,$10,$00,$f4
+	even
 
 spuppat:
 	dc.w	spupsp0-spuppat
@@ -710,6 +719,7 @@ spupsp1	equ	*
 	dc.b	$01
 
 	dc.b	$f4,$0a,$00,$12,$f4
+	even
 
 spdownpat:
 	dc.w	spdownsp0-spdownpat
@@ -725,6 +735,7 @@ spdownsp1	equ	*
 	dc.b	$01
 
 	dc.b	$f4,$0a,$00,$12,$f4
+	even
 
 
 hous0pat:
@@ -760,6 +771,7 @@ sphoussp3	equ	*
 	dc.b	$01
 
 	dc.b	$f8,$05,$00,$0c,$f8
+	even
 
 
 	end
