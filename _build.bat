@@ -133,4 +133,4 @@ call %M68K% TBL
 
 call %M68K% ACTTBL
 
-rem %LINK% /p @_link.l,_built\SONIC.BIN
+%LINK% /p @_link.l,_built\SONIC.BIN

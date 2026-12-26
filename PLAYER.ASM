@@ -5,7 +5,7 @@
 	
 	section	main
 
-*	xdef	play00,playwrt,patchgmain,jumpcolchk,jumpcolsub
+	xdef	play00,playwrt,patchgmain,jumpcolchk,jumpcolsub,ballset
 	xref	actionsub,frameout,speedset,speedset2,fcol,pcol,plairset
 	xref	soundset,scroll,sinset,playpat,atan,playcg,sqr,bgmset
 	xref	playwrtpat,playdieset,emycol_d,actwkchk,divdevset

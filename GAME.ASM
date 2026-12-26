@@ -22,7 +22,7 @@
 	xref	end4demo,end5demo,end6demo,end7demo
 
 falltimer	equ	$3e		;2: fall timer
-*	xdef	game
+	xdef	game,replaytbl,swbufset,sysdirinit,sysdircnt,syspatchg,sysdircnt
 ;	globals	on
 
 ;-------------------------------------------------------

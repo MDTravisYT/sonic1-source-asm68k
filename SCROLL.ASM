@@ -12,8 +12,8 @@
 	xref	bitdev,bitdevr,colorset,colorset2,soundset,boxwrt,bgmset
 	xref	alldevset,divdevset,divdevset2,playload,awasintbl
 	xref	mapinittbl,zonemaptbl,scrchk,unlze,mapdevr
-*	xdef scr_set,scroll,scrollwrt,mapwrt,vramadrset,mapinit,mapset
-*	xdef	playset,mapwrt2,scrollwrtadva
+	xdef scr_set,scroll,scrollwrt,mapwrt,vramadrset,mapinit,mapset
+	xdef	mapwrt2,scrollwrtadva	; MDT: removed playset
 ;	globals	on
 
 *********************************************************************** 
