@@ -299,9 +299,9 @@ edchaos2_act	equ	140
 ;	data label assign
 ;======================================================
 ; sound data
-sound	equ	$0071b4c
-pcm_end	equ	$00745dc
-pcm_top	equ	$0072e7c
+;sound	equ	$0071b4c
+;pcm_end	equ	$00745dc
+;pcm_top	equ	$0072e7c
 
 ;======================================================
 ;	ram assign ($ff0000 - $ff7fff)

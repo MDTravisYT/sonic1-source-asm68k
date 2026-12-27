@@ -12,7 +12,7 @@
 	xref	sync,divdevtbl,playpat
 	xref	baku,bakuda,coscnt,cosse,cossng
 	xref	bakul,bakudal,coscntl,cossel,cossngl
-*	xref	pcm_dt,pcm_end,pcm_top
+	xref	sound,pcm_end,pcm_top
 
 ;-------------------------------------------------------
 ;	io port initial

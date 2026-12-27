@@ -11,6 +11,7 @@
 
 	xref	swread,random,scoreset,scrollwrt,action,patset,spbgcnt	*,sound
 	xref	efectwrt,scrollwrtadva,bitdevi,bitdevi2
+	xref	sound,pcm_end,pcm_top
 	xdef v_int,h_int,inte
 
 ;-------------------------------------------------------

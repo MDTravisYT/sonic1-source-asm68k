@@ -3,7 +3,7 @@ sec1	group	org($00000) ; main
 sec2	group	org($1e700) ; data
 sec3	group	org($62900) ; tbl
 sec4	group	org($6b000) ; acttbl
-; add more for sound driver later
+sec5	group	org($71990) ; sound_top
 
 	section.w	main,sec1
 
@@ -137,3 +137,35 @@ sec4	group	org($6b000) ; acttbl
 	section.w	acttbl,sec4
 
 	include	"_built\_obj\ACTTBL.OBJ"
+
+	section.w	soundtop,sec5
+
+	include	"_built\_obj\SOUND\HEGTB.OBJ"
+	include	"_built\_obj\SOUND\HEGCNT.OBJ"
+	include	"_built\_obj\SOUND\HEGPSG.OBJ"
+	include	"_built\_obj\SOUND\HEGCMD.OBJ"
+	include	"_built\_obj\SOUND\HEGPCM.OBJ"
+	include	"_built\_obj\SOUND\HEGSNG81.OBJ"
+	include	"_built\_obj\SOUND\HEGSNG82.OBJ"
+	include	"_built\_obj\SOUND\HEGSNG83.OBJ"
+	include	"_built\_obj\SOUND\HEGSNG84.OBJ"
+	include	"_built\_obj\SOUND\HEGSNG85.OBJ"
+	include	"_built\_obj\SOUND\HEGSNG86.OBJ"
+	include	"_built\_obj\SOUND\HEGSNG87.OBJ"
+	include	"_built\_obj\SOUND\HEGSNG88.OBJ"
+	include	"_built\_obj\SOUND\HEGSNG89.OBJ"
+	include	"_built\_obj\SOUND\HEGSNG8A.OBJ"
+	include	"_built\_obj\SOUND\HEGSNG8B.OBJ"
+	include	"_built\_obj\SOUND\HEGSNG8C.OBJ"
+	include	"_built\_obj\SOUND\HEGSNG8D.OBJ"
+	include	"_built\_obj\SOUND\HEGSNG8E.OBJ"
+	include	"_built\_obj\SOUND\HEGSNG8F.OBJ"
+	include	"_built\_obj\SOUND\HEGSNG90.OBJ"
+	include	"_built\_obj\SOUND\HEGSNG91.OBJ"
+	include	"_built\_obj\SOUND\HEGSNG92.OBJ"
+	include	"_built\_obj\SOUND\HEGSNG93.OBJ"
+	include	"_built\_obj\SOUND\HEGSETB.OBJ"
+	include	"_built\_obj\SOUND\HEGSE1.OBJ"
+	include	"_built\_obj\SOUND\HEGSE2.OBJ"
+	include	"_built\_obj\SOUND\HEGSE3.OBJ"
+	include	"_built\_obj\SOUND\HEGBSE.OBJ"

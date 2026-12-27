@@ -7,6 +7,7 @@ SET LINK="_buildtools\psylink.exe"
 if not exist _built mkdir _built
 if not exist _built\_obj mkdir _built\_obj
 if not exist _built\_obj\data mkdir _built\_obj\data
+if not exist _built\_obj\sound mkdir _built\_obj\sound
 
 call %M68K% MAIN
 call %M68K% INT
@@ -132,5 +133,35 @@ call %M68K% DATA\DATA6
 call %M68K% TBL
 
 call %M68K% ACTTBL
+
+call %M68K% SOUND\HEGTB
+call %M68K% SOUND\HEGCNT
+call %M68K% SOUND\HEGPSG
+call %M68K% SOUND\HEGCMD
+call %M68K% SOUND\HEGPCM
+call %M68K% SOUND\HEGSNG81
+call %M68K% SOUND\HEGSNG82
+call %M68K% SOUND\HEGSNG83
+call %M68K% SOUND\HEGSNG84
+call %M68K% SOUND\HEGSNG85
+call %M68K% SOUND\HEGSNG86
+call %M68K% SOUND\HEGSNG87
+call %M68K% SOUND\HEGSNG88
+call %M68K% SOUND\HEGSNG89
+call %M68K% SOUND\HEGSNG8A
+call %M68K% SOUND\HEGSNG8B
+call %M68K% SOUND\HEGSNG8C
+call %M68K% SOUND\HEGSNG8D
+call %M68K% SOUND\HEGSNG8E
+call %M68K% SOUND\HEGSNG8F
+call %M68K% SOUND\HEGSNG90
+call %M68K% SOUND\HEGSNG91
+call %M68K% SOUND\HEGSNG92
+call %M68K% SOUND\HEGSNG93
+call %M68K% SOUND\HEGSETB
+call %M68K% SOUND\HEGSE1
+call %M68K% SOUND\HEGSE2
+call %M68K% SOUND\HEGSE3
+call %M68K% SOUND\HEGBSE
 
 %LINK% /p /m @_link.l,_built\SONIC.BIN,_built\SONIC.SYM,_built\SONIC.MAP
