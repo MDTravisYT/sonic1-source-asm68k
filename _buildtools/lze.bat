@@ -1,0 +1,1 @@
+"_buildtools\koscmp" %1.bin %1.lze

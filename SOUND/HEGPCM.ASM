@@ -16,8 +16,9 @@
 ;	      INCLUDE FILE		;
 ;=======================================;
 pcm_top	EQU	*
-;	include	SOUND\pcm\HEGDR.hhh
-	include	SOUND\pcm\HEGDR.TBL
+;	include	_built\_obj\SOUND\pcm\HEGDR.hhh
+	incbin	_built\_obj\SOUND\pcm\HEGDR.lze
+	even
 pcm_end	EQU	*
 
 

@@ -2,12 +2,23 @@
 cls
 
 SET M68K="_buildtools\68k.bat"
+SET Z80="_buildtools\z80.bat"
 SET LINK="_buildtools\psylink.exe"
+SET LZE="_buildtools\lze.bat"
 
 if not exist _built mkdir _built
 if not exist _built\_obj mkdir _built\_obj
 if not exist _built\_obj\data mkdir _built\_obj\data
 if not exist _built\_obj\sound mkdir _built\_obj\sound
+if not exist _built\_obj\sound\pcm mkdir _built\_obj\sound\pcm
+
+call %Z80% SOUND\PCM\HEGDR
+call %Z80% SOUND\PCM\HEGDT
+call %Z80% SOUND\PCM\HEGVT
+
+%LINK% /p /m @_linkz80.l,_built\_obj\SOUND\PCM\HEGDR.BIN,_built\_obj\SOUND\PCM\HEGDR.SYM,_built\_obj\SOUND\PCM\HEGDR.MAP
+
+call %LZE% _built\_obj\SOUND\PCM\HEGDR
 
 call %M68K% MAIN
 call %M68K% INT
