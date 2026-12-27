@@ -16,9 +16,9 @@
 	xdef 	addrtb
 	xdef	bgmtb,envetb,prtb
 	xref	S81,S82,S83,S84,S85,S86,S87,S88,S89,S8A,S8B,S8C,S8D,S8E,S8F
-	xref	S90,S91,S92,S93,S94,S95,S96,S97
+	xref	S90,S91,S92,S93,S94,S95,S96,S97,se_top
 
-	ifeq	prg
+	if	prg
 	xref  sound
 	xref  setb
 	xref  backtb
@@ -136,337 +136,337 @@ bgmtb:
 ;					;
 ;=======================================;
 prtb:
-	ifeq	lstno>081H-1
+	if	lstno>081H-1
 		DC.B	PR81
 	endif
-	ifeq	lstno>082H-1
+	if	lstno>082H-1
 		DC.B	PR82
 	endif
-	ifeq	lstno>083H-1
+	if	lstno>083H-1
 		DC.B	PR83
 	endif
-	ifeq	lstno>084H-1
+	if	lstno>084H-1
 		DC.B	PR84
 	endif
-	ifeq	lstno>085H-1
+	if	lstno>085H-1
 		DC.B	PR85
 	endif
-	ifeq	lstno>086H-1
+	if	lstno>086H-1
 		DC.B	PR86
 	endif
-	ifeq	lstno>087H-1
+	if	lstno>087H-1
 		DC.B	PR87
 	endif
-	ifeq	lstno>088H-1
+	if	lstno>088H-1
 		DC.B	PR88
 	endif
-	ifeq	lstno>089H-1
+	if	lstno>089H-1
 		DC.B	PR89
 	endif
-	ifeq	lstno>08AH-1
+	if	lstno>08AH-1
 		DC.B	PR8A
 	endif
-	ifeq	lstno>08BH-1
+	if	lstno>08BH-1
 		DC.B	PR8B
 	endif
-	ifeq	lstno>08CH-1
+	if	lstno>08CH-1
 		DC.B	PR8C
 	endif
-	ifeq	lstno>08DH-1
+	if	lstno>08DH-1
 		DC.B	PR8D
 	endif
-	ifeq	lstno>08EH-1
+	if	lstno>08EH-1
 		DC.B	PR8E
 	endif
-	ifeq	lstno>08FH-1
+	if	lstno>08FH-1
 		DC.B	PR8F
 	endif
-	ifeq	lstno>090H-1
+	if	lstno>090H-1
 		DC.B	PR90
 	endif
-	ifeq	lstno>091H-1
+	if	lstno>091H-1
 		DC.B	PR91
 	endif
-	ifeq	lstno>092H-1
+	if	lstno>092H-1
 		DC.B	PR92
 	endif
-	ifeq	lstno>093H-1
+	if	lstno>093H-1
 		DC.B	PR93
 	endif
-	ifeq	lstno>094H-1
+	if	lstno>094H-1
 		DC.B	PR94
 	endif
-	ifeq	lstno>095H-1
+	if	lstno>095H-1
 		DC.B	PR95
 	endif
-	ifeq	lstno>096H-1
+	if	lstno>096H-1
 		DC.B	PR96
 	endif
-	ifeq	lstno>097H-1
+	if	lstno>097H-1
 		DC.B	PR97
 	endif
-	ifeq	lstno>098H-1
+	if	lstno>098H-1
 		DC.B	PR98
 	endif
-	ifeq	lstno>099H-1
+	if	lstno>099H-1
 		DC.B	PR99
 	endif
-	ifeq	lstno>09AH-1
+	if	lstno>09AH-1
 		DC.B	PR9A
 	endif
-	ifeq	lstno>09BH-1
+	if	lstno>09BH-1
 		DC.B	PR9B
 	endif
-	ifeq	lstno>09CH-1
+	if	lstno>09CH-1
 		DC.B	PR9C
 	endif
-	ifeq	lstno>09DH-1
+	if	lstno>09DH-1
 		DC.B	PR9D
 	endif
-	ifeq	lstno>09EH-1
+	if	lstno>09EH-1
 		DC.B	PR9E
 	endif
-	ifeq	lstno>09FH-1
+	if	lstno>09FH-1
 		DC.B	PR9F
 	endif
-	ifeq	lstno>0A0H-1
+	if	lstno>0A0H-1
 		DC.B	PRA0
 	endif
-	ifeq	lstno>0A1H-1
+	if	lstno>0A1H-1
 		DC.B	PRA1
 	endif
-	ifeq	lstno>0A2H-1
+	if	lstno>0A2H-1
 		DC.B	PRA2
 	endif
-	ifeq	lstno>0A3H-1
+	if	lstno>0A3H-1
 		DC.B	PRA3
 	endif
-	ifeq	lstno>0A4H-1
+	if	lstno>0A4H-1
 		DC.B	PRA4
 	endif
-	ifeq	lstno>0A5H-1
+	if	lstno>0A5H-1
 		DC.B	PRA5
 	endif
-	ifeq	lstno>0A6H-1
+	if	lstno>0A6H-1
 		DC.B	PRA6
 	endif
-	ifeq	lstno>0A7H-1
+	if	lstno>0A7H-1
 		DC.B	PRA7
 	endif
-	ifeq	lstno>0A8H-1
+	if	lstno>0A8H-1
 		DC.B	PRA8
 	endif
-	ifeq	lstno>0A9H-1
+	if	lstno>0A9H-1
 		DC.B	PRA9
 	endif
-	ifeq	lstno>0AAH-1
+	if	lstno>0AAH-1
 		DC.B	PRAA
 	endif
-	ifeq	lstno>0ABH-1
+	if	lstno>0ABH-1
 		DC.B	PRAB
 	endif
-	ifeq	lstno>0ACH-1
+	if	lstno>0ACH-1
 		DC.B	PRAC
 	endif
-	ifeq	lstno>0ADH-1
+	if	lstno>0ADH-1
 		DC.B	PRAD
 	endif
-	ifeq	lstno>0AEH-1
+	if	lstno>0AEH-1
 		DC.B	PRAE
 	endif
-	ifeq	lstno>0AFH-1
+	if	lstno>0AFH-1
 		DC.B	PRAF
 	endif
-	ifeq	lstno>0B0H-1
+	if	lstno>0B0H-1
 		DC.B	PRB0
 	endif
-	ifeq	lstno>0B1H-1
+	if	lstno>0B1H-1
 		DC.B	PRB1
 	endif
-	ifeq	lstno>0B2H-1
+	if	lstno>0B2H-1
 		DC.B	PRB2
 	endif
-	ifeq	lstno>0B3H-1
+	if	lstno>0B3H-1
 		DC.B	PRB3
 	endif
-	ifeq	lstno>0B4H-1
+	if	lstno>0B4H-1
 		DC.B	PRB4
 	endif
-	ifeq	lstno>0B5H-1
+	if	lstno>0B5H-1
 		DC.B	PRB5
 	endif
-	ifeq	lstno>0B6H-1
+	if	lstno>0B6H-1
 		DC.B	PRB6
 	endif
-	ifeq	lstno>0B7H-1
+	if	lstno>0B7H-1
 		DC.B	PRB7
 	endif
-	ifeq	lstno>0B8H-1
+	if	lstno>0B8H-1
 		DC.B	PRB8
 	endif
-	ifeq	lstno>0B9H-1
+	if	lstno>0B9H-1
 		DC.B	PRB9
 	endif
-	ifeq	lstno>0BAH-1
+	if	lstno>0BAH-1
 		DC.B	PRBA
 	endif
-	ifeq	lstno>0BBH-1
+	if	lstno>0BBH-1
 		DC.B	PRBB
 	endif
-	ifeq	lstno>0BCH-1
+	if	lstno>0BCH-1
 		DC.B	PRBC
 	endif
-	ifeq	lstno>0BDH-1
+	if	lstno>0BDH-1
 		DC.B	PRBD
 	endif
-	ifeq	lstno>0BEH-1
+	if	lstno>0BEH-1
 		DC.B	PRBE
 	endif
-	ifeq	lstno>0BFH-1
+	if	lstno>0BFH-1
 		DC.B	PRBF
 	endif
-	ifeq	lstno>0C0H-1
+	if	lstno>0C0H-1
 		DC.B	PRC0
 	endif
-	ifeq	lstno>0C1H-1
+	if	lstno>0C1H-1
 		DC.B	PRC1
 	endif
-	ifeq	lstno>0C2H-1
+	if	lstno>0C2H-1
 		DC.B	PRC2
 	endif
-	ifeq	lstno>0C3H-1
+	if	lstno>0C3H-1
 		DC.B	PRC3
 	endif
-	ifeq	lstno>0C4H-1
+	if	lstno>0C4H-1
 		DC.B	PRC4
 	endif
-	ifeq	lstno>0C5H-1
+	if	lstno>0C5H-1
 		DC.B	PRC5
 	endif
-	ifeq	lstno>0C6H-1
+	if	lstno>0C6H-1
 		DC.B	PRC6
 	endif
-	ifeq	lstno>0C7H-1
+	if	lstno>0C7H-1
 		DC.B	PRC7
 	endif
-	ifeq	lstno>0C8H-1
+	if	lstno>0C8H-1
 		DC.B	PRC8
 	endif
-	ifeq	lstno>0C9H-1
+	if	lstno>0C9H-1
 		DC.B	PRC9
 	endif
-	ifeq	lstno>0CAH-1
+	if	lstno>0CAH-1
 		DC.B	PRCA
 	endif
-	ifeq	lstno>0CBH-1
+	if	lstno>0CBH-1
 		DC.B	PRCB
 	endif
-	ifeq	lstno>0CCH-1
+	if	lstno>0CCH-1
 		DC.B	PRCC
 	endif
-	ifeq	lstno>0CDH-1
+	if	lstno>0CDH-1
 		DC.B	PRCD
 	endif
-	ifeq	lstno>0CEH-1
+	if	lstno>0CEH-1
 		DC.B	PRCE
 	endif
-	ifeq	lstno>0CFH-1
+	if	lstno>0CFH-1
 		DC.B	PRCF
 	endif
-	ifeq	lstno>0D0H-1
+	if	lstno>0D0H-1
 		DC.B	PRD0
 	endif
-	ifeq	lstno>0D1H-1
+	if	lstno>0D1H-1
 		DC.B	PRD1
 	endif
-	ifeq	lstno>0D2H-1
+	if	lstno>0D2H-1
 		DC.B	PRD2
 	endif
-	ifeq	lstno>0D3H-1
+	if	lstno>0D3H-1
 		DC.B	PRD3
 	endif
-	ifeq	lstno>0D4H-1
+	if	lstno>0D4H-1
 		DC.B	PRD4
 	endif
-	ifeq	lstno>0D5H-1
+	if	lstno>0D5H-1
 		DC.B	PRD5
 	endif
-	ifeq	lstno>0D6H-1
+	if	lstno>0D6H-1
 		DC.B	PRD6
 	endif
-	ifeq	lstno>0D7H-1
+	if	lstno>0D7H-1
 		DC.B	PRD7
 	endif
-	ifeq	lstno>0D8H-1
+	if	lstno>0D8H-1
 		DC.B	PRD8
 	endif
-	ifeq	lstno>0D9H-1
+	if	lstno>0D9H-1
 		DC.B	PRD9
 	endif
-	ifeq	lstno>0DAH-1
+	if	lstno>0DAH-1
 		DC.B	PRDA
 	endif
-	ifeq	lstno>0DBH-1
+	if	lstno>0DBH-1
 		DC.B	PRDB
 	endif
-	ifeq	lstno>0DCH-1
+	if	lstno>0DCH-1
 		DC.B	PRDC
 	endif
-	ifeq	lstno>0DDH-1
+	if	lstno>0DDH-1
 		DC.B	PRDD
 	endif
-	ifeq	lstno>0DEH-1
+	if	lstno>0DEH-1
 		DC.B	PRDE
 	endif
-	ifeq	lstno>0DFH-1
+	if	lstno>0DFH-1
 		DC.B	PRDF
 	endif
-	ifeq	lstno>0E0H-1
+	if	lstno>0E0H-1
 		DC.B	PRE0
 	endif
-	ifeq	lstno>0E1H-1
+	if	lstno>0E1H-1
 		DC.B	PRE1
 	endif
-	ifeq	lstno>0E2H-1
+	if	lstno>0E2H-1
 		DC.B	PRE2
 	endif
-	ifeq	lstno>0E3H-1
+	if	lstno>0E3H-1
 		DC.B	PRE3
 	endif
-	ifeq	lstno>0E4H-1
+	if	lstno>0E4H-1
 		DC.B	PRE4
 	endif
-	ifeq	lstno>0E5H-1
+	if	lstno>0E5H-1
 		DC.B	PRE5
 	endif
-	ifeq	lstno>0E6H-1
+	if	lstno>0E6H-1
 		DC.B	PRE6
 	endif
-	ifeq	lstno>0E7H-1
+	if	lstno>0E7H-1
 		DC.B	PRE7
 	endif
-	ifeq	lstno>0E8H-1
+	if	lstno>0E8H-1
 		DC.B	PRE8
 	endif
-	ifeq	lstno>0E9H-1
+	if	lstno>0E9H-1
 		DC.B	PRE9
 	endif
-	ifeq	lstno>0EAH-1
+	if	lstno>0EAH-1
 		DC.B	PREA
 	endif
-	ifeq	lstno>0EBH-1
+	if	lstno>0EBH-1
 		DC.B	PREB
 	endif
-	ifeq	lstno>0ECH-1
+	if	lstno>0ECH-1
 		DC.B	PREC
 	endif
-	ifeq	lstno>0EDH-1
+	if	lstno>0EDH-1
 		DC.B	PRED
 	endif
-	ifeq	lstno>0EEH-1
+	if	lstno>0EEH-1
 		DC.B	PREE
 	endif
-	ifeq	lstno>0EFH-1
+	if	lstno>0EFH-1
 		DC.B	PREF
 	endif
 

@@ -15,7 +15,7 @@
 	
 	section	soundtop
 
-voicemode	equ	off
+voicemode	equ	on
 
 	ifeq	prg
 	xref	bgmtb,setb,backtb

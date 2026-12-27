@@ -29,9 +29,9 @@ sound_top	EQU	$70000		; adrtb address (sound top address)
 ;sound_top	EQU	$70000		; adrtb addr (sound top addr for prg)
 sound_top	EQU	$71990		; adrtb addr (sound top addr for prg)
 	endif
-se_top		EQU	$78000		; develop ver use
-control_top	EQU	$7e000		; control top address
-voice_top	EQU	$79688		; voice top address
+;se_top		EQU	$78000		; develop ver use
+;control_top	EQU	$7e000		; control top address
+;voice_top	EQU	$79688		; voice top address
 
 ;=======================================;
 ;	     ADDRTB ASSIGN		;
