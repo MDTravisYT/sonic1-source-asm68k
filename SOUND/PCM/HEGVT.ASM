@@ -20,7 +20,8 @@
 ;=======================================;
 
 ;	ORG	VDT_TOP
-	SECTION	VDT_TOP
+	xdef	SEGATOP
+	SECTION	soundtop
 
 ;================  SEGA  ===============;
 

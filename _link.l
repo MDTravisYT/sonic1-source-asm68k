@@ -169,3 +169,5 @@ sec5	group	org($71990) ; sound_top
 	include	"_built\_obj\SOUND\HEGSE2.OBJ"
 	include	"_built\_obj\SOUND\HEGSE3.OBJ"
 	include	"_built\_obj\SOUND\HEGBSE.OBJ"
+	
+	include	"_built\_obj\SOUND\PCM\HEGVT.OBJ"
