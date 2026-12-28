@@ -67,9 +67,7 @@ startinit:			;power_on initial
 	bcc.b	?loop0
 	movea.l	#cs_dataadr,a1
 	cmp.w	(a1),d1
-	ifeq	testing		;	REMOVE WHEN SHIPPED
 ;	bne.w	cs_error
-	endif
 *	nop
 *	nop
 
